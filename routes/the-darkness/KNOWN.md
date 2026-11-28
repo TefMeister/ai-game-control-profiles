@@ -228,3 +228,23 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 
 ### Tool ideas
 - 2026-11-28: a level jump to a quiet place with ammunition for shooting tests (the developer doorway, `dk_place.py`).
+
+## Learned 2026-11-28 late (riding the Creeping Dark on the pretend headset)
+
+- **The newest save (the cage) sits under a bright lamp: the Darkness does not come out there** (the button reached
+  the game; nothing showed). Use the level jump to `NY3_Mansion` instead.
+- **NY3_Mansion starts on a sunny beach**: skip the boat film with B, then wait about 90 s for the scripted darkening
+  ("the sun shall fall into darkness"). After that the Quest's Y brings the Darkness out (yellow glow).
+- **The Creeping Dark: the left trigger (the pad's RB) with the Darkness out.** It set off at once twice, the second
+  ride running on about 45 s with the trigger let go after 4 s; then the level restarted from the beach start.
+  After that restart the power did not fire again in five tries over three minutes (cause not known).
+- During the ride the picture is low over the ground with the player's arms at the bottom; the snake itself is not
+  seen in front of the view.
+- `dk_place.py --keep` switched VR Bench off as it ended, so the kept game took no presses (fix pending in the game
+  repo). Check that a press shows as a `quest pad` line in the game's log before trusting a run.
+- The bridge's own pad (`bridge_pad`) works in a level but its presses land late (a D-pad press changed the power a
+  few seconds afterwards): too slow for menus; use VR Bench presses where they exist.
+
+### Tool ideas
+- 2026-11-28: a level-ready check for NY3_Mansion that waits for the darkening (picture brightness through the bridge)
+  instead of a fixed 90 s wait.
