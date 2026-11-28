@@ -209,3 +209,22 @@ START showed, was lost) > A on the save notice > A on CONTINUE > the opening car
 did not turn the view, also not in a control with the game window given the focus for 2 s: that ride does not take the
 look on the flat build, so it says nothing about input from behind. Walking in a level from behind is still to be
 checked. The window close (WM_CLOSE by message) ended it within 1 s.
+
+## Learned 2026-11-28 (firing a gun on the pretend headset)
+
+- The newest save starts in a cage with two enemies behind bars: they shoot, and a player standing still is dead in
+  about three minutes (the death film, then the checkpoint again). Keep a test run shorter than that.
+- The right trigger with empty hands draws the pistols by itself; the next pulls fire. The guns are put away again
+  after a few seconds without firing. The pistols hold few rounds in this save (the counter showed 2): a handful of
+  shots per run.
+- The left trigger fired no gun (4 pulls).
+- `dk_shoot.py <yaw> <pitch> [r|l|both|none] [shots] [--down M]` (the game repo's build-scripts) holds both pretend
+  controllers at chosen angles and pulls a trigger; `dk_shoot.py pass` frees them (do it before closing).
+- A pretend controller held level makes the pistols point at the floor: the hand pose was lined up for a real
+  controller, whose handle axis points up when held like a gun.
+- Bullet marks cannot be judged from pictures here (the view sways a little and the floor texture is pocked): read the
+  `[SHOT]` lines in the game's log instead (`shot.log=N` through the bridge).
+- The bridge's variables for a test (`shot.*`) appear only after the first shot of the run.
+
+### Tool ideas
+- 2026-11-28: a level jump to a quiet place with ammunition for shooting tests (the developer doorway, `dk_place.py`).
