@@ -32,6 +32,8 @@ Only game facts: no paths, machine names or people.
 - 2026-10-17: The game never asked for a game pad while being played (0 asks a second), so walking through a virtual pad does nothing; keyboard walking works.
 - 2026-11-27: 2026-11-27: Through the Hard Reset VR add-on's bridge, the weapon-mode keys go in as key codes: in tap 0xdd (next mode, ]) and in tap 0xdb (previous, [); the bridge has no names for the bracket keys. A mode change shows in the add-on log within a second; the morph animation swaps parts at about 0.9 s.
 
+- 2026-11-28: On the OpenXR Simulator the main menu is driven by the arrow keys: Down highlights the next row, Enter takes it, Escape goes back one level. "New game" opens a mode list (New campaign, EX mode, Heroic mode, Survival mode) and then a difficulty list; nothing starts until a difficulty is picked.
+
 ## Save spot
 
 - 2026-10-17: "Resume game" starts in the alley at the start of the first level, facing down the street.
@@ -58,6 +60,8 @@ Only game facts: no paths, machine names or people.
 
 - 2026-10-17: Clicking "Resume game" while the controller aim was steering the mouse: no effect, many times.
 - 2026-10-17: Clicking "Resume game" right after the main menu appeared: no effect; the same click a few seconds later worked.
+
+- 2026-11-28: On the OpenXR Simulator, mouse clicks aimed at "Resume game" (window x 0.497, y 0.321 and 0.359; also 0.586, 0.319 from 2026-11-27) opened "New game" or did nothing. Use the arrow keys.
 
 ## Tool ideas
 
