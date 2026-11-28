@@ -34,6 +34,10 @@ Only game facts: no paths, machine names or people.
 
 - 2026-11-28: On the OpenXR Simulator the main menu is driven by the arrow keys: Down highlights the next row, Enter takes it, Escape goes back one level. "New game" opens a mode list (New campaign, EX mode, Heroic mode, Survival mode) and then a difficulty list; nothing starts until a difficulty is picked.
 
+- 2026-11-28: Escape on the main menu opens "Are you sure you want to quit the game?" (Exit / Cancel); Escape again cancels it.
+- 2026-11-28: The main menu ignores keys for its first few seconds after it appears.
+- 2026-11-28: With the Hard Reset VR add-on's log, the screens are told apart by draws a second: intro logos about 360, the main menu's 3D scene 13,000-20,000, a level load under 1,000.
+
 ## Save spot
 
 - 2026-10-17: "Resume game" starts in the alley at the start of the first level, facing down the street.
@@ -53,6 +57,9 @@ Only game facts: no paths, machine names or people.
 - 2026-10-17: Sending the window a close message (WM_CLOSE) removes the window but leaves the game running with no window, so only a force-close ends it. Quit through the console instead.
 - 2026-11-24: An admin window in front (Task Manager) blocks every synthetic click and cursor move (SetCursorPos fails): the game must be in front, or the window under the click must not be an admin one.
 - 2026-11-27: 2026-11-27: The console command start_level <level> typed at the main menu crashes the game (an 'internal application error' box; the game then exits by itself). Back up the saves before trying level commands.
+
+- 2026-11-28: With the game BEHIND other windows (still on the monitor), the user's own mouse pointer passing over that part of the screen hovers the game's menu and moves the selection, so keyboard steps land on the wrong row. Park the window past the screen edge while driving menus.
+- 2026-11-28: Blind Enter presses timed for a game in front walked through New game -> New campaign -> a difficulty and started a new campaign, which overwrote the save. Never press Enter without knowing the screen.
 
 ## What failed
 
