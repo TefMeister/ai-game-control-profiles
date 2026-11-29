@@ -138,6 +138,8 @@ this page is the short, growing list of what works, read before the game starts.
 
 - 2026-11-26, with the headset in use (Quest 3, Virtual Desktop): the window's own close message closes the
   game cleanly here too; the process leaves within a minute. Three times in one session, no hang.
+- 2026-11-29, headset in use: a window search by the class `via` found nothing; the close message sent to the
+  process's own main window handle (`(Get-Process re8).MainWindowHandle`) closed it, gone in 13 s. Use the handle.
 - 2026-11-26: a motion controller that is put down keeps reporting its spot for about 6 s, then reports the
   position 0 0 0 until it is picked up, while the VR layer still counts the controllers as in use: the hand
   jumps to the face. Anything that reads controller positions should treat 0 0 0 as "asleep".
