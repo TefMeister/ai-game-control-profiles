@@ -53,6 +53,7 @@ same route gave about 157.
   normal Steam start works again; the direct start stays useful as a control.
 - 2026-11-24: OpenXR Simulator (fork v1.5.1, 2026-11-24): its preview window opens squashed (~970x120); and the MCP capture_screenshot/validate_stereo time out (they wait for screenshot_status.<id>.json, the runtime writes screenshot.bmp + screenshot_status.json). Use staging/mad-max/tools/simshot.py OUT.png --disparity (MONO / STEREO / SHIFTED BUT FLAT verdict; mono baseline b002 = 0 px +-1).
 - 2026-11-24 (mmvr b013-b014): with two draws per frame, quit by first setting stereo_draws=1 in mmvr\mmvr.ini (re-read every 2 s), then the menu route; the menus crashed with two draws before b013. The +0xf28a8a crash can also hit ~45 s after launch (1 of 2 b014 launches): relaunch once.
+- 2026-11-29 (Gold Digger, from the collector's run cards): a hung MadMax.exe does not go away on its own. b005's hung copy (pid 13368) stayed alive for 73 min behind every later launch on 2026-11-24, holding ~3 GB and its own VR session. After a hang, end it, and before every launch check that no MadMax.exe is left (`Get-Process MadMax -ErrorAction SilentlyContinue`).
 
 ## Tool ideas
 
