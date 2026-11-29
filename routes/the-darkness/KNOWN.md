@@ -248,3 +248,20 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 ### Tool ideas
 - 2026-11-28: a level-ready check for NY3_Mansion that waits for the darkening (picture brightness through the bridge)
   instead of a fixed 90 s wait.
+
+## Learned 2026-11-29 (one pistol and the left-hand dock on the pretend headset)
+
+- In NY3_Mansion the pistols stay out for at least 20 s without firing (the "put away after a few seconds" above was
+  the cage save). Two right-trigger pulls bring them out; fire once more before a picture to be sure.
+- `dk_dock.py <right x> <right yaw> <left x> <squeeze 0|1> [seconds] [--lt]` (the game repo's build-scripts) holds both
+  pretend controllers in view, the pistol pitched up 60 degrees so it shows, with the left grip squeezed or not; the
+  controllers stay where they were put until `dk_dock.py pass` (do it before closing).
+- A left-grip squeeze 3 s after the first shots of a run did nothing once; later squeezes worked (4 of 5).
+- The bridge's own picture (`shot`) at 0.3 scale is enough to see which hand holds a pistol.
+- In this build the bridge has no memory read: a number in the game's memory needs its own readout in the mod.
+- Five level jumps in a row (`dk_place.py --keep`, about 85 s each) all reached the beach; closing by the window took
+  under 1 s every time.
+
+### Tool ideas
+- 2026-11-29: `dk_place.py` could take the build's log folder and print the newest log's path when it ends (the log
+  number changes from run to run).
