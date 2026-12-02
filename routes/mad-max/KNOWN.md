@@ -51,3 +51,28 @@ same route gave about 157.
   `234140` beside it (Steam running). Started through Steam's launcher, the Steam overlay loops our headset link and
   the game window went black; started directly, it did not (2026-10-15). Fixed in our build the same day, so a
   normal Steam start works again; the direct start stays useful as a control.
+- 2026-11-24: OpenXR Simulator (fork v1.5.1, 2026-11-24): its preview window opens squashed (~970x120); and the MCP capture_screenshot/validate_stereo time out (they wait for screenshot_status.<id>.json, the runtime writes screenshot.bmp + screenshot_status.json). Use staging/mad-max/tools/simshot.py OUT.png --disparity (MONO / STEREO / SHIFTED BUT FLAT verdict; mono baseline b002 = 0 px +-1).
+- 2026-11-24 (mmvr b013-b014): with two draws per frame, quit by first setting stereo_draws=1 in mmvr\mmvr.ini (re-read every 2 s), then the menu route; the menus crashed with two draws before b013. The +0xf28a8a crash can also hit ~45 s after launch (1 of 2 b014 launches): relaunch once.
+- 2026-11-29 (Gold Digger, from the collector's run cards): a hung MadMax.exe does not go away on its own. b005's hung copy (pid 13368) stayed alive for 73 min behind every later launch on 2026-11-24, holding ~3 GB and its own VR session. After a hang, end it, and before every launch check that no MadMax.exe is left (`Get-Process MadMax -ErrorAction SilentlyContinue`).
+
+## Tool ideas
+
+- 2026-11-24: 2026-11-24: Move-o-matiC hold reached Mad Max's menus but not gameplay, while keybd_event(SCANCODE) after SetForegroundWindow did. Find the difference (focus timing? VK=0 in SendInput?) and add it as a key_input option.
+- 2026-11-24: 2026-11-24: Move-o-matiC hold reached Mad Max's menus but not gameplay, while keybd_event(SCANCODE) after SetForegroundWindow did. Find the difference (focus timing? VK=0 in SendInput?) and add it as a key_input option.
+- 2026-11-24: 2026-11-24: simshot.py (simulator picture + disparity verdict without the MCP) belongs in tools/vrbench or openxr-sim.py; and report the MCP/runtime screenshot-status mismatch to the simulator fork.
+- 2026-11-24: mmvr switches are live (ini re-read every 120 frames): flip one, wait for the "switches now" log line, then simshot.py - a whole bisect in one launch. A small script that does "set key, wait for the log line, take a picture" would save the hand-written loop.
+
+## Menus
+
+- 2026-11-24: GOG copy (2026-11-24, C:/Workshop games/Mad Max): start MadMax.exe directly from its folder, DETACHED (PowerShell Start-Process). Started as a bash background job it dies when the shell command ends (looked like the game quitting on its own at ~75 s). Window: /windowed /widthW=1280 /heightW=720 gives a 1280x720 client on an unchanged 1920x1080 screen [measured]. Effects off on the same line: /motionblur=0 /posteffects=0 /heathaze=0 /edgefade=0. Title at ~70 s; Enter -> main menu ~8 s; RESUME GAME -> playable ~60 s.
+- 2026-11-24: GOG main menu: RESUME GAME / NEW GAME / LOAD GAME / SETTINGS / CREDITS / EXIT GAME (no WBPLAY, no DLC row): EXIT GAME is Down x5, one Enter quits with no confirm (process gone in <2 s). Pause menu -> EXIT TO MAIN MENU is Down x3, Enter, Enter, ~25 s. With NO save, Enter at the title starts the new-game opening film directly. GOG writes no settings.ini; settings live in Saves/Settings.sav (binary).
+
+
+## Save spot
+
+- 2026-11-24: GOG: Documents/WB Games/Mad Max/Backup Saves/GameSave03.sav (+ Settings.sav) copied into Saves/ resumes in the car outside a camp, objective 'Scout the camp from the lookout point' (2026-11-24).
+
+
+## Controls
+
+- 2026-11-24: In GAMEPLAY, Menu-o-matiC press (tap) and Move-o-matiC hold did NOT reach the game (Esc, n=2); menus took them. What works everywhere: SetForegroundWindow, then keybd_event with KEYEVENTF_SCANCODE held 300 ms: staging/mad-max/tools/mmkeys.py (e.g. mmkeys.py esc down down down enter). The game opens NO network sockets in gameplay, so the engine's HTTP dev console is not listening in retail [measured 2026-11-24].
