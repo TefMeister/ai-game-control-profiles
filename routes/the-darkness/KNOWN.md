@@ -294,3 +294,18 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
   should bump into the body, each other or the gun; `pass` frees them.
 - The pistol is put away again by itself after a while without firing (once within about 30 s in NY3_Mansion): draw
   it again right before a test that needs it in hand (`gun.model_a` 124 = held, 0 = not).
+
+## Learned 2026-12-02 night (the Darkness heads, pretend headset)
+
+- With the Darkness out, the two heads sit about 19-23 game units (about inches) from a pretend hand at rest. The
+  pretend left hand reaches them about 0.5 m ahead of the eyes, 0.15-0.45 m to a side, at eye height (3 units at the
+  closest); the 47-bone head is on the left, the 48-bone head on the right.
+- A head's sway is big: a test move of 5 units cannot be read against it; 20 is unmistakable.
+- A sweep of pretend-hand spots with a bridge reading at each (0.8 s a spot) works from a script: the bridge's Python
+  client (`bridge_client.Bridge`, `request("get ...")`) beside the VR Bench hand writes. A loop of hand moves with no
+  reading in between tells nothing.
+- Frame rate in NY3_Mansion with the Darkness out, the pretend headset: about 111 game frames a second (3 x 10 s).
+
+### Tool ideas
+- 2026-12-02: `dk_touch.py at <right> <up> <forward>`: the left hand at any spot from the eyes (written as a scratch
+  twin this session; to go into the game repo's script).
