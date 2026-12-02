@@ -283,3 +283,14 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 ### Tool ideas
 - 2026-12-02: a "view" helper that sets the pretend head to a named camera spot (front, right-low, below) and waits
   until the picture has changed, then puts the head back: three hand-typed poses and a fixed wait today.
+
+## Learned 2026-12-02 evening (the Darkness out, hands put where they bump)
+
+- NY3_Mansion: the scripted darkening ("the sun shall fall into darkness") came about 25 s after the level was live
+  and was done within about a minute; a short Y tap (0.15 s; held 0.3 s opens the power wheel) then brings the
+  Darkness out: the two heads at the shoulders and four tentacles above.
+- The heads animate all the time: before / after pictures of a head need a big change to be read.
+- `dk_touch.py <gun|hand|chest|face|rface|open>` (the game repo's build-scripts) holds the pretend hands where they
+  should bump into the body, each other or the gun; `pass` frees them.
+- The pistol is put away again by itself after a while without firing (once within about 30 s in NY3_Mansion): draw
+  it again right before a test that needs it in hand (`gun.model_a` 124 = held, 0 = not).
