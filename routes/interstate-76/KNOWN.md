@@ -10,10 +10,34 @@ Only game facts: no paths, machine names or people.
 
 ## Menus
 
+- 2026-12-01: (I26): settings live in %APPDATA%/I26/shell.cfg, which the game reads at start and did not rewrite on a --quit-after exit. Needs [shell] version=13 or older-version defaults are forced back. Graphic Detail bytes are [shell] graphics=PackedByteArray(16 bytes), default 5,1,0,1,1,1,1,2,2,1,1,1,3,2,1,1 (byte 0xd = rear mirror 0 off/1 low/2 high).
+- 2026-12-01: (I26): Esc opens the pad, items Abort Mission/Play Options/Graphic Detail/Audio Control/Control Configuration/Mouse Options/Exit; Enter on Abort Mission opens Replay/Abort Mission/Exit Game; Exit Game asks Yes/No (Yes first). Blind in VR one Enter sometimes acted twice (Replay).
+
 ## Controls
+
+- 2026-12-01: (I26): --hold-throttle drives forward on its own; I76_NO_SCRIPT_CAM=1 keeps the mission script off the camera; --mute, --skip-movies, --skip-cutscenes work.
+- 2026-12-01: (I26 VR, OpenXR Simulator): head yaw is set with the simulator MCP set_head_pose (negative yaw = right). The simulator's own screenshot / validate_stereo timed out this run; Menu-o-matiC look on the window titled Simulator works (both eyes side by side).
+- 2026-12-02: (I26 VR, simulator): the seated recentre makes the current head yaw 'forward', so set turns relative to it (from a recentred 53, yaw 106 looked 53 degrees left).
 
 ## Leaving
 
+- 2026-12-02: (I26 VR): WM_CLOSE sent to the window titled 'I26 (DEBUG)' alone logs 'quit: window close request' and exits with code 0 in about a second, VR session running (simulator, n=1).
+
 ## Hazards
 
+- 2026-12-01: (I26): Godot's --windowed --resolution WxH is ignored (window came up 1920x1082 over the whole screen, project mode is fullscreen). The working fixed window is shell.cfg [port] resolution="1280x720" with no window flags on the command line: measured client 1280x720, windowed. VSync is on by default with no env switch: [port] vsync=false.
+- 2026-12-01: (I26) every run logs: boot_splash.png has no loader (fixed 2026-12-02: run `godot --headless --path game --import` once after a fresh clone, as upstream's DEVELOPMENT.md says), Ground102_Color missing (a ground texture fetched by the fork's tools/fetch-ground.sh, a Linux script: not run here yet, so one ground looks plainer than intended), and a handful of leaked Vulkan RIDs at exit (harmless).
+- 2026-12-01: (I26 VR): launching through WinGet's godot / godot_console LINK breaks the .NET build: a '.NET assemblies not found' box (it looks for GodotSharp beside the link), then a crash (0xC0000005) once OK is pressed. Launch the real exe in the WinGet Packages folder.
+- 2026-12-01: (I26 VR): in VR no 2D layer is drawn (pause menu, end menu, HUD text): neither eye shows it and the desktop window stops updating. Menus can only be driven blind until the panel (VR-DESIGN step d) exists.
+- 2026-12-01: (I26 VR): the OpenXR Simulator's preview is a top-level window of the GAME's process and ends the XR session on WM_CLOSE. Close the game only through the window titled 'I26 (DEBUG)', never the process's main window or taskkill without /F.
+- 2026-12-02: (I26 VR): Godot switches viewport object picking off while rendering stereo (log warning). Cockpit buttons cannot be mouse-picked in VR; they need a ray from hand or head.
+- 2026-12-02: (I26 VR, this PC): the OpenXR Simulator MCP's perf_live_summary needs openxr_sim_frametime.exe, which is not built here; read the frame rate from the simulator window's title instead.
+
 ## Tool ideas
+
+- 2026-12-01: staging/interstate-76/fp_run.sh (one profiled run on Windows) and fp_verdict.py (CPU or GPU verdict and comparison table from the logs) - candidates for the fork's tools/ once proven.
+- 2026-12-01: State-o-matiC said 'still' for a game-owned error box; a 'dialog' verdict (class #32770 owned by the game pid, its text read) is designed in interstate-76 engine-research/2026-12-01-live-use-checker-design.md, with a live checker that proves the Collector, rider, logs and State-o-matiC are engaged during a run.
+
+## What failed
+
+- 2026-12-01: (I26 VR): a window close request quits flat or before the XR session runs (4.9 s), but with the session running it logs 'vr: session stopping', frames go unpaced (~450 fps) and the process never exits (simulator): a forced end is then the only way out. Settled 2026-12-02: that close went to the simulator's preview window; see Leaving. A robustness patch (quit on runtime EXITING, 30 fps hold after STOPPING, a Windows watchdog) waits in staging.
