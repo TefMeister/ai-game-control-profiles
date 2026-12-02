@@ -466,3 +466,17 @@ So the person can keep using the PC while a session drives the game. All of this
 - A new game opens on a storybook scene, then control starts with Ethan already carrying Rose. Walking is slow while he carries her.
 - On the stairs a short scene plays by itself (he pats her). The carry ends at the crib upstairs: put her down, a short scene, then walking is faster.
 - After a fresh install the game shows its Initial Settings first, and the music is at its default volume again (the mute lived in the system save).
+
+## 2026-12-02: the fresh install (REFramework nightly) on the OpenXR Simulator, robot hands
+
+- It runs on the simulator with VR Bench with its settings untouched (no rendering-technique change needed on the
+  nightly), about 50 pictures a second `[verified-live 2026-12-02, n=2 launches]`.
+- Into the newest save with nobody at the PC and the window never brought forward: VR Bench A (title), A (Continue),
+  left stick up for half a second (Yes), A, wait 30 s, A (the chapter card). The presses reach the game from behind
+  other windows. visceral-re8-vr `dev-archive/rebuild2/tools/sim/robot_boot.sh` does it.
+- Both pretend controllers are kept alive by one process from a command file (`puppet.py`: glides, taps, grips); a
+  controller rewritten with a 2 mm wobble never counts as asleep.
+- The simulator's head stands at 0, 1.7, 0 facing -z; the mod's ammo pouch is then at about -0.20, 1.08, -0.02.
+  Hands held at about 0.05, 1.62, -0.50 are in the picture; lower than 1.45 they are out of it.
+- The game's own close (the window's close message, `close_village.py`) works on the simulator on the nightly too.
+- The save's room (the typewriter house) is dark: brighten a picture about 2x before reading it.
