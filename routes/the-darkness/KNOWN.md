@@ -265,3 +265,21 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 ### Tool ideas
 - 2026-11-29: `dk_place.py` could take the build's log folder and print the newest log's path when it ends (the log
   number changes from run to run).
+
+## Learned 2026-12-02 (looking at the held gun on the pretend headset)
+
+- **Moving the pretend head moves the body's own spots with it** (the hip and shoulder holster spots follow the head).
+  A left-hip squeeze with the head moved 0.55 m to the side gave nothing. Put the head back at the standing spot
+  (0, 1.7, 0, looking ahead) before any squeeze at a body spot; move it only for pictures.
+- **Good views of a gun held 12 cm below the eyes and 38 cm ahead, pitched up 60 degrees:** from its right side, a bit
+  low: head (0.5, 1.42, -0.4), turned 90 degrees left, 10 up: the whole gun, the grip and the magazine well. Straight
+  on, the arms hide it. From below (0.17, 1.25, -0.3, 75 up) the grip's bottom shows, but the eyes see very different
+  pictures that close.
+- **A head pose takes about a second to show** in the bridge's picture: wait 1.5 s after setting one before the picture.
+- The level darkens by itself (the scripted "the time of darkness comes"); pictures taken after it are dark: brighten the
+  crop before judging. The bridge's picture is both eyes side by side; the right half is the right eye.
+- The bridge's own picture works whatever the window grab shows, in a level too (eight in a row today).
+
+### Tool ideas
+- 2026-12-02: a "view" helper that sets the pretend head to a named camera spot (front, right-low, below) and waits
+  until the picture has changed, then puts the head back: three hand-typed poses and a fixed wait today.
