@@ -367,3 +367,33 @@ Only game facts: no paths, machine names or people.
 - The traversal-stutter fix mod (a version.dll loader with a script) is installed and on; stalls of 115-170 ms still
   come about every 80 s while running around the town (33 in 45 minutes).
 - The game shows a red edge on the picture after a hit (its hurt effect).
+
+## Learned 2026-12-03 (simulator, an unattended run in the town)
+
+- An enemy on demand: the town start has none, but the spawners are loaded (objects of class `/Script/Mai.MaiSpawner`,
+  e.g. `LyingFigure_SP_FW_C`). `Spawn()` on one makes its figure at the spawner's own place, hidden and asleep; on the
+  figure (`GetSpawnedActor`): `SetActorHiddenInGame(false)`, `SetActorTickEnabled(true)`, `SetActorEnableCollision(true)`,
+  `K2_SetActorLocation` (z about the pawn's), `EnableActor()`, and `EnableBehaviorTree()` on its controller. It then
+  walks its patrol at about 1.1 m/s and did not attack. The spawner cannot be moved; `Despawn` did not remove the figure;
+  `MoveToLocation` on its controller moves nothing.
+- God mode: `SHDebug_Character_Health_GodMode` on the pawn's `Health` component (a toggle; the console's `god` does
+  nothing). The call answers; whether a hit is ignored was not seen.
+- The game's functions take object and struct arguments through the connector, but NOT a class argument
+  ("Unsupported property type: ClassProperty"): actors cannot be spawned by class that way; use the spawners.
+- Paused without knowing: `GameplayStatics.IsGamePaused(pawn)` says it. The "controller disconnected" box comes back
+  after head turns on the simulator; a plain Enter IN PLAY also pauses, with no pause-menu object to close. Order that
+  works: `ReturnToGame()` on the pause menu if there is one, else `SetGamePaused(pawn, false)`. Never press Enter
+  "to be safe" in play. A paused game still draws: frozen enemies and identical frames are the sign.
+- While paused the simulator's eye is the game's own camera, 1.45 m behind James, with no hands: a different picture
+  from play.
+- Turning the simulator's head turns James's body with it (the pawn's yaw follows).
+- The hurt red in play is a post-process material owned by the pawn's `Health` component (parent
+  `PostprocessingDamage_Heavy`); the inventory's red border is a separate widget set.
+- The warp's "moving" bar is one number for every distance: a walker at 6 to 7 m is under it on the simulator (clean
+  made-up pictures), within about 4 m it is over it.
+
+## Tool ideas (2026-12-03)
+- State-o-matiC: a "paused" verdict for this game from `IsGamePaused` (asked for 2026-11-22 too).
+- The live checker should be able to take a game that is already running (this game is started by its own launcher).
+- A `mark made-up frames` switch in the mod's after-the-warp pass (one number in its settings file) instead of a
+  hand-edited shader file: every warp test needs it.
