@@ -45,6 +45,9 @@
    "wait": "autosave_warning"
   },
   {
+   "sleep": 1.0
+  },
+  {
    "play": [
     [
      0.376,
@@ -10549,7 +10552,8 @@
  },
  "setup_notes": [
   "Windowed 1280x720 needs the Steam launch options: windowed width=1280 height=720 (NO dashes on windowed; measured 2026-09-29: borderless window at the top-left, desktop left at 1920x1080). '-windowed' is ignored and '-width 1280 -height 720' switches the whole screen to 1280x720 fullscreen.",
-  "2026-09-29 (Tefa): both videos before play (the pre-gameplay video and the one before the back alley with the gate) skip with Enter; the last wait re-presses Enter every 3 s until the HUD shows."
+  "2026-09-29 (Tefa): both videos before play (the pre-gameplay video and the one before the back alley with the gate) skip with Enter; the last wait re-presses Enter every 3 s until the HUD shows.",
+  "2026-12-03 (Build PC): a 1 s pause after the autosave warning shows: on a fast PC the Enter came before the box took keys and was lost."
  ],
  "brief": {
   "why": "Get from a closed game to Alex in the city, in your control, with no help, so every test starts the same way.",
