@@ -407,3 +407,24 @@ Only game facts: no paths, machine names or people.
   still answers while it is up. The reload puts James about 1.8 m from the save's spot.
 - A screen recording of the simulator's window is only as good as the screen: a minimised window or a window switcher
   over it records the desktop. Check the window's size before every recording.
+
+## Learned 2026-12-03
+
+- The town start (save slot 0) has no enemies, but their spawners are loaded: a Lying Figure can be woken and placed anywhere
+  (the spawner's Spawn, then show, tick, collision, EnableActor and the controller's EnableBehaviorTree). Placed a few
+  metres from James it walks slowly, sometimes towards him, sometimes away, about 0.4 to 0.8 m in a second. Left alone
+  it walks up to James and kills him: park it far off between tests. Placed on the bench beside the road it stands still.
+- A reload at the town start puts James about 1.8 m from where he stood before. For a repeatable view put him back on
+  one spot (K2_SetActorLocation on the pawn works in play).
+- On the OpenXR Simulator the view can be turned with the simulator's head yaw; James's own rotation stays 0. Hand
+  places sent to the simulator are in its own room, not relative to the head: with the head turned 90 degrees left, x is
+  still left / right in the view and z = -0.42 is in front of the face.
+- The "controller disconnected" box comes up now and then after simulated hand moves or head turns and pauses the game:
+  ask GameplayStatics.IsGamePaused before every measurement.
+- The connector's /api/player answers {"pawn": {"address", "class"}}: the field is "class", not "className" (the object
+  search answers "className").
+- The console command quit through the connector (/api/console/command) closes the game cleanly within a few seconds.
+
+## Tool ideas
+- 2026-12-03: a "stage" step for measurement scripts: put the pawn on a named spot and turn the simulator's head before
+  every series, so a reload cannot move the scene under a comparison.
