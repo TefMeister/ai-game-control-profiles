@@ -321,3 +321,18 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
   `Content/Gui/CubeWnd.xcr` (INGAME_ITEM). A long gun has to come from the story (a level whose enemies drop one).
 - NY3_Mansion: the beach is bright for about 90 s after the boat film (B skips it), then the scripted darkening; only
   after it does Y bring the Darkness out.
+
+## Learned 2026-12-03 afternoon (the pretend headset, VR build b073 / b075)
+
+- **Every gun can be put in Jackie's hands without the story:** the VR build's give switch calls the game's own pickup
+  by template name (bridge `give.item <n>`, `give.set 1` = the five long guns, `give.set 2` = all 14; launch switch
+  `DK_GIVE=long`). This is the unlock-everything route. All 14 names given in NY3_Mansion with no crash.
+- A new long gun goes straight into the right hand by itself; the SMG is dual-wielded by the game (one in each hand).
+- **The game runs TWO player characters** (the one it plays and the one it draws): anything done "once per character"
+  must remember both, or it repeats every tick.
+- The pistol's handle is hidden under Jackie's sleeve from the eyes and from the side: a picture of the magazine well
+  needs another angle (from below) or is left to the person in the headset.
+- After a moment the beach darkens to night (the scripted darkening): pictures after it need brightening to read.
+- Tools: `dk_parts.py catch` (left grip at the well + B, pull down, push back) and `dk_parts.py eject grip|free` (B
+  with the left hand on the front grip or free) in the game repo's build-scripts.
+- Tool idea (2026-12-03): a "look from below" head pose for pictures of the magazine well.
