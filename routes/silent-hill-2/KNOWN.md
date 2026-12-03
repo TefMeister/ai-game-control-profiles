@@ -397,3 +397,13 @@ Only game facts: no paths, machine names or people.
 - The live checker should be able to take a game that is already running (this game is started by its own launcher).
 - A `mark made-up frames` switch in the mod's after-the-warp pass (one number in its settings file) instead of a
   hand-edited shader file: every warp test needs it.
+
+## Learned 2026-12-03 (later, simulator)
+
+- Correction to the lines above: the woken Lying Figure DOES attack. Left alone it walked up to James and killed him
+  within about four minutes, and `SHDebug_Character_Health_GodMode` called once did not protect him. Park the figure
+  far away (40 m) whenever it is not being filmed.
+- The death screen ("YOU DIED, press any button to play") passes on a VR trigger pull, not on Enter. The player object
+  still answers while it is up. The reload puts James about 1.8 m from the save's spot.
+- A screen recording of the simulator's window is only as good as the screen: a minimised window or a window switcher
+  over it records the desktop. Check the window's size before every recording.
