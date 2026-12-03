@@ -428,3 +428,22 @@ Only game facts: no paths, machine names or people.
 ## Tool ideas
 - 2026-12-03: a "stage" step for measurement scripts: put the pawn on a named spot and turn the simulator's head before
   every series, so a reload cannot move the scene under a comparison.
+
+## Learned 2026-12-03 (late: frame rate without the frame warp)
+
+- Switching Lumen's bounce light off (`r.Lumen.DiffuseIndirect.Allow 0`) is the largest single saving (about a quarter
+  of the frame) and looks right in the prison, but under open sky the whole fog disappears: the fog is lit by it.
+  The main menu scene goes too bright with it off. Never switch it off everywhere.
+- The game's weather controller is `AtmospheresCtrl_C` (found by the static `PostprocessingCtrlActor.GetAtmosphereController`);
+  it owns the sky light and the fog and puts values written to them straight back (`SetIntensity` on its sky light,
+  `SetVolumetricFogEmissive` on its fog: no effect). `r.SkylightIntensityMultiplier` does nothing here either.
+- Its fog component tells places apart: `VolumetricFogExtinctionScale` 2.32 at the town start, 0.29 in the prison gun room.
+- The flashlight is `Flashlight_BP_C` (a `SHFlashlight`): `LightMain`, `VeryCloseSpotlight`, `CloseLight`, `BackLight`.
+  The game writes their brightness itself (a fade-in when it comes on, a flicker near monsters): a value set once is
+  gone within minutes. `SetCastShadows(false)` on `LightMain` stays. The town start save has no flashlight yet.
+- `r.ScreenPercentage` written at start is put back to the DLSS level's own value; set it once in play.
+- Frame-time readings on PRESS ANY BUTTON TO PLAY look plausible and are not gameplay: reach play with `toplay.py`
+  (the mod repo's recon folder of 2026-12-03b) and take one look. Importing `toplay` as a module runs it.
+- A one-setting-at-a-time sweep drifted by 3 ms over ten minutes with every value back: trust A/B/A only.
+- The simulator's frame time read about 10% better than the real headset in the same room (2026-12-03).
+- Tool idea: `toplay.py` needs a main guard and a "stop at the main menu" option.
