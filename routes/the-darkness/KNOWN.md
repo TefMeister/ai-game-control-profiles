@@ -309,3 +309,15 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 ### Tool ideas
 - 2026-12-02: `dk_touch.py at <right> <up> <forward>`: the left hand at any spot from the eyes (written as a scratch
   twin this session; to go into the game repo's script).
+
+## Learned 2026-12-03 (the pretend headset, VR build b070 / b071)
+
+- **In a level, the Quest's Y is on the LEFT controller** (the Darkness out / in); a Y "pressed" on the right controller
+  does nothing. X is left too, A and B right.
+- **The menu button (left controller): a tap opens the journal, held 0.8 s opens the pause menu.** In the pause menu
+  the left X takes the developer doorway (when the build runs with the developer-menu switch).
+- **The developer menu's item commands give nothing from the pause-menu doorway:** `cl_additem("weapon_ShgCombat")`
+  and `cmd_forced(giveall)` ran without an error and the inventory did not change. The weapon template names are in
+  `Content/Gui/CubeWnd.xcr` (INGAME_ITEM). A long gun has to come from the story (a level whose enemies drop one).
+- NY3_Mansion: the beach is bright for about 90 s after the boat film (B skips it), then the scripted darkening; only
+  after it does Y bring the Darkness out.
