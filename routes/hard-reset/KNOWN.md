@@ -17,6 +17,7 @@ Only game facts: no paths, machine names or people.
 - 2026-11-27: With the Hard Reset VR add-on's HUD panel on (d3d9_hud.txt), the main menu is drawn small on a floating panel and mouse hover did not reach it. What worked: the bridge's `switch aim off` and `switch hud off`, bring the game window to the front, then a real click at 0.497, 0.322 of the client area for "Resume game". The bridge's `in click` and `in move` did not move the game's menu pointer, nor did the cursor moved with the window behind. Arrow keys do not move the main-menu highlight.
 - 2026-11-27: 2026-11-27: Main menu after a restart: three Enters, then the first Resume game click about 2 s after the menu appears was ignored again; a second click about 3 min later loaded the level at once. Click, look, click again.
 - 2026-11-27: 2026-11-27: The main menu panel sits right of centre: its items are at x 0.586 of the window; New game y 0.28, Resume game y 0.319, Load game 0.36, Profile 0.40; Back in the submenus at x 0.586, y 0.55. A click at x 0.497 can land on the wrong item.
+- 2026-12-03: On the OpenXR Simulator the pause menu (Escape) showed no highlight after an arrow key in pictures; nothing was pressed blind. Its items: Load game, Restart level, Options, Profile, Return to main menu, and Return to game at the bottom.
 
 ## Controls
 
@@ -60,6 +61,7 @@ Only game facts: no paths, machine names or people.
 
 - 2026-11-28: With the game BEHIND other windows (still on the monitor), the user's own mouse pointer passing over that part of the screen hovers the game's menu and moves the selection, so keyboard steps land on the wrong row. Park the window past the screen edge while driving menus.
 - 2026-11-28: Blind Enter presses timed for a game in front walked through New game -> New campaign -> a difficulty and started a new campaign, which overwrote the save. Never press Enter without knowing the screen.
+- 2026-12-03: With the Hard Reset VR add-on's side-by-side window (two eyes with black bars above and below), State-o-matiC calls gameplay "cutscene" (letterbox sign). Trust the add-on's log (a 'weapon: morph' line, the aim answering) or a bridge picture.
 
 ## What failed
 
@@ -75,3 +77,4 @@ Only game facts: no paths, machine names or people.
 - 2026-10-17: A check that reads the mod's log to see whether play has started must read only lines written since this launch: the log keeps old runs, so an old "in play" line looks like a new one.
 - 2026-10-17: VR Bench adds a new Controls line on every run, so this file fills with repeats; it should replace its own earlier line about the same thing.
 - 2026-10-17: Menu-o-matiC's `click` jumps the cursor without any movement; some menus may need a small movement first (not what was wrong here, but worth a switch).
+- 2026-12-03: State-o-matiC: a side-by-side VR mirror (two eyes, black bars) should not count as letterbox; a per-game 'sbs' hint in states.json, or the game's own log as a sign.
