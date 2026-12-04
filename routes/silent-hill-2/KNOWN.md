@@ -447,3 +447,11 @@ Only game facts: no paths, machine names or people.
 - A one-setting-at-a-time sweep drifted by 3 ms over ten minutes with every value back: trust A/B/A only.
 - The simulator's frame time read about 10% better than the real headset in the same room (2026-12-03).
 - Tool idea: `toplay.py` needs a main guard and a "stop at the main menu" option.
+- 2026-12-04: `r.Lumen.ScreenProbeGather 0` and `r.Lumen.IrradianceFieldGather 1` crash the game at once. Never set them.
+- 2026-12-04: almost every lamp in the prison has a designer's draw distance of 5 to 20 m (`MaxDrawDistance` on the
+  light); `r.LightMaxDrawDistanceScale` scales them all (0.05 switches a room's lamps off, 3 costs about 0.5 ms).
+- 2026-12-04: moving James with `K2_SetActorLocation` by a guessed offset lands him inside walls; a line trace first.
+- 2026-12-04: a sweep of 55 engine settings in a foggy yard found nothing over 0.3 ms except the bounce light (3.5 ms),
+  the fog's depth slices (`r.VolumetricFog.GridSizeZ` 148 -> 96, 1 ms) and hardware ray tracing (+2 ms when on).
+- 2026-12-04: after a crash the game leaves `CrashReportClient.exe` (close its window) and sometimes an orphan
+  `crashpad_handler.exe`; the next start works with them gone.
