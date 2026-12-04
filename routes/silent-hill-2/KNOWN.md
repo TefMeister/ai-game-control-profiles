@@ -455,3 +455,21 @@ Only game facts: no paths, machine names or people.
   the fog's depth slices (`r.VolumetricFog.GridSizeZ` 148 -> 96, 1 ms) and hardware ray tracing (+2 ms when on).
 - 2026-12-04: after a crash the game leaves `CrashReportClient.exe` (close its window) and sometimes an orphan
   `crashpad_handler.exe`; the next start works with them gone.
+
+## Learned 2026-12-04 (simulator with VR Bench: the button layer and the holster spots by the robot)
+
+- With VR Bench switched on for the game (`vrbench.py start <the game's exe>`), the simulator's pretend controllers
+  reach the VR mod's button layer and its hands can be put anywhere: hand poses, grips, triggers, face buttons, the
+  menu button. Without it the mod's pad hook is never polled on the simulator.
+- A grab at a body spot by the robot: put the hand into the spot FIRST, press the grip in a second step (0.5 s later).
+  Hand and grip written in one step: the press is seen a frame before the hand arrives and the grab is missed.
+- The left controller's menu button reaches the game's pad as ONE short START pulse (about 16 ms) at the moment the
+  button is LET GO after a short press, and as nothing after a press of about 0.6 s; the injector's own action
+  (`/actions/default/in/SystemButton`) is down for as long as the button is.
+- The pause menu's widget class (`InGameMenuWidget_BP_C`) is unloaded some seconds after the menu closes and loaded at
+  another address at the next pause: never keep its address. The widget itself lingers after closing (10 s to a
+  minute) and answers `IsInViewport()` false while it lingers, true while the menu is on screen.
+- Save slot 3 (the prison gun room) has the flashlight, every weapon, the health drink and the syringe; the town start
+  has no flashlight yet (the equipment list holds the radio only).
+- A component placed on a controller or the head by the injector's attachment reads its OLD place through the
+  connector (the placement is applied for the picture and taken back): judge by the picture, not by the read.
