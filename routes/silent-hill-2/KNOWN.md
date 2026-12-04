@@ -473,3 +473,14 @@ Only game facts: no paths, machine names or people.
   has no flashlight yet (the equipment list holds the radio only).
 - A component placed on a controller or the head by the injector's attachment reads its OLD place through the
   connector (the placement is applied for the picture and taken back): judge by the picture, not by the read.
+- The game's own ammo read-out is the widget `RangedWeaponDetails_Widget_C` in its HUD (rounds in the gun | rounds
+  carried), shown only in the aim stance. A second copy made with the widget library draws nothing until its
+  `OwnerCharacterPlay` is set and `ProcessEquippedWeaponModifiedEvent(the weapon manager)` is called; it hides itself
+  after its `NotificationTime` (2 s).
+- A lookup of an object by its full name that FAILS walks every object: about 85 ms with 185,000 objects. Never in a
+  per-frame check. A native parent class lists the instances of its blueprint children (the pause menu:
+  `SHInGameMenuWidget`).
+- With VR Bench on, the game's "Your controller has been disconnected" box can come up by itself and pause the game:
+  keep VR Bench off for frame-time sweeps, and check for the pause after a sweep.
+- The volumetric fog costs about 3.4 ms of a 16 ms frame in the street and about 1 ms in the prison gun room
+  (simulator, 4096 x 2240).
