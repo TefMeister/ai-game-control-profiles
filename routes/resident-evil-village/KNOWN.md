@@ -480,3 +480,23 @@ So the person can keep using the PC while a session drives the game. All of this
   Hands held at about 0.05, 1.62, -0.50 are in the picture; lower than 1.45 they are out of it.
 - The game's own close (the window's close message, `close_village.py`) works on the simulator on the nightly too.
 - The save's room (the typewriter house) is dark: brighten a picture about 2x before reading it.
+
+### 2026-12-05: the saves, flying the simulator's head, the puppet hand (rebuild 2, b206)
+
+- **Saves on 2026-12-05:** "Continue" / the autosave is the snow walk before the village, EMPTY hands. Load Game slot 1,
+  "Village - Church" (dated 2026-12-01), has the LEMI in hand in the typewriter house: `robot_boot_slot.sh 1` loads it
+  (title A, stick up, A, stick down once, A, A, 38 s, A). There is no all-guns save any more (Tefa).
+- **Never start the game while it runs:** a second copy starts on top (seen once). Both start scripts refuse now; close
+  with `tools/close-game.sh` (the plain .ps1 is refused as a script file on this PC).
+- **The simulator's head as a camera** `[measured 2026-12-05]`: `head_pose_command.json` (x y z metres, yaw pitch roll
+  radians); yaw 0 looks down -z, positive yaw turns LEFT, positive pitch looks UP; where it is now is in
+  `runtime_status.json`. The picture file holds both eyes side by side, each slanted outward: a thing straight ahead
+  is in the RIGHT eye's half.
+- A head that jumps more than 25 cm in one frame is taken for a headset re-centre (the view snaps back), and a moving
+  head makes the mod's body follow it. With the mod's fly switch on (`evp.json` "fly": true, kept fresh by the app or
+  by `tools/sim/evp.py run`) the head flies freely and hands, gun and body stay put.
+- `tools/sim/evp.py`: `set puppet=1 lg=1 move=mag-insert step=0`, `set cmd=take` / `cmd=letgo`, `state`, `head x,y,z,yaw,pitch`.
+- Two windows belong to the game on the simulator: the game's own ("Resident Evil Village", class `via`) and the
+  simulator's preview ("OpenXR Simulator ..."); the process's main window is the PREVIEW, not the game.
+- Tool idea (2026-12-05): a `glide` verb in `evp.py` (the head moved in small steps) instead of the throw-away script
+  used for the tests.
