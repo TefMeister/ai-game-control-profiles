@@ -484,3 +484,29 @@ Only game facts: no paths, machine names or people.
   keep VR Bench off for frame-time sweeps, and check for the pause after a sweep.
 - The volumetric fog costs about 3.4 ms of a 16 ms frame in the street and about 1 ms in the prison gun room
   (simulator, 4096 x 2240).
+
+## Learned 2026-12-05 (simulator: the two eyes' light)
+
+- Continue loads the slot the game last used, not the newest slot file: with a prison save loaded the night before, the
+  town save copied over the newest slot still gave the prison. The town save copied over every slot (all backed up
+  first) gave the town.
+- Both eyes can be compared on the simulator from its own capture (both eyes side by side). Far things sit 0.2425 of
+  one eye's width further left in the right eye's picture than in the left's (the simulator's field of view).
+- With both eyes drawn in one frame, a load or a jump of the player of 60 m or more leaves one eye lit differently
+  (brighter with brighter fog, or dark near the ground) and it does not heal by itself. `r.AOGlobalDistanceFieldForceFullUpdate 1`
+  for a moment, then `r.Lumen.RadianceCache.ForceFullUpdate 1` for a moment, levels them. Before any picture
+  comparison between the eyes, or after moving the player by `K2_SetActorLocation`, do that first.
+- A jump of 240 m by `K2_SetActorLocation` and back is safe at the town start (the player does not die) and is the
+  quick way to make that fault on purpose.
+- `r.Lumen.ScreenProbeGather.GatherOctahedronResolutionScale 2` makes the whole scene several times brighter;
+  `r.Lumen.ScreenProbeGather.IntegrationTileClassification 0` makes it nearly black. Neither crashes.
+- The console's `ShowFlag.*` settings and `r.PostProcessing.DisableMaterials` change nothing in this build.
+- The game does not start under Nsight's capture launcher (it hangs with no window); PIX cannot attach to a game it
+  did not start.
+- The UEVR connector's list of console settings (`/api/console/cvars`) answers with an error in this game; ask for a
+  setting by its full name instead.
+
+## Tool ideas (2026-12-05)
+- The save-swap tool should write the wanted slot over every slot (or find the slot Continue will take).
+- A `stage` step that levels the two eyes' light (the two refreshes above) before any measurement that compares eyes.
+
