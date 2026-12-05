@@ -510,3 +510,23 @@ Only game facts: no paths, machine names or people.
 - The save-swap tool should write the wanted slot over every slot (or find the slot Continue will take).
 - A `stage` step that levels the two eyes' light (the two refreshes above) before any measurement that compares eyes.
 
+
+## Learned 2026-12-05 (evening: DLSS per eye, the double picture, the restroom mirror)
+
+- The game runs DLSS as two features, one per eye, two evaluates a frame (each eye its own history), with the injector's
+  native stereo fix on or off. Colour and depth are the double-wide inner picture (right eye at x = one eye's inner width),
+  motion vectors a full-size texture per eye, the output a texture per eye written at 0,0. A size change re-creates both.
+- The double picture in the main menu restroom (real headset, Godlike, lean back and left) stays with DLSS OFF at the same
+  inner size: it is not DLSS. It shows after every start and sometimes clears by itself minutes in. The pretend headset
+  (2048 x 2194 per eye) never shows it.
+- The restroom's mirror over the sinks is a fake mirror: actor `FakeToiletMirror_B_C_0`, component `SHFakeMirrorComponent`
+  (a scene capture into `FakeMirrorRT`), captured by the game's own code: `Deactivate` and tick off do not stop it. Its
+  `TextureTarget` set to null stops it (the mirror then draws the engine's missing-texture pink); `SetActorHiddenInGame`
+  hides it. In the left eye it shows a picture that moves with the head.
+- Enter posted at the warning screen can land on CONTINUE and load the save: to stop at the main menu, let the person
+  press at the warning, or post one Enter and check before any second key.
+- `r.TemporalAASamples` does not stop DLSS's jitter (the DLSS plugin keeps its own sequence).
+
+## Tool ideas (2026-12-05 evening)
+- A "show me the eye" dump: one eye's final picture saved to a file on a key or a file trigger, so faults only the real
+  headset shows (the double picture) can be looked at by the session, not only described.
