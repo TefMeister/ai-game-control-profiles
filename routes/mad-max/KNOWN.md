@@ -51,3 +51,4 @@ same route gave about 157.
   `234140` beside it (Steam running). Started through Steam's launcher, the Steam overlay loops our headset link and
   the game window went black; started directly, it did not (2026-10-15). Fixed in our build the same day, so a
   normal Steam start works again; the direct start stays useful as a control.
+- 2026-12-05: with the VR mod's pad switch on, the motion controllers are the game's Xbox pad (Darkness layout): A passes the title and selects, the menu button held = START (pause), Quest X = B (back). A normal window close (WM_CLOSE) quits the game cleanly in a few seconds.
