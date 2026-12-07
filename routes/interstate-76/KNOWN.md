@@ -20,6 +20,9 @@ Only game facts: no paths, machine names or people.
 - 2026-12-02: (I26 VR, simulator): the seated recentre makes the current head yaw 'forward', so set turns relative to it (from a recentred 53, yaw 106 looked 53 degrees left).
 - 2026-12-07: (I26 VR, simulator + VR Bench): the simulator presents Touch controllers (oculus/touch_controller) and I26's action map binds grip, trigger and the grip pose for both hands there. VR Bench plays the hands from %LOCALAPPDATA%/VRBench/input.json (one held state, rewritten per step; quaternion x,y,z,w; -Z is the controller's forward; roll +30 = top to the left). staging/interstate-76/tilt_drive.py drives a tilt-steering test (--move for the run on open road); vrbench start <Godot exe> before the launch, vrbench stop after.
 - 2026-12-07: (I26 VR tilt steering, I26-VR c64906a): right grip squeezed + roll 30 degrees = steer 0.318 at the defaults; right trigger throttle, left trigger brake; I76_TILT_LOG=1 logs it every 2 s and I76_INPUT_LOG=<file> logs sent and car steer per tick. Start a steering test after the mission's own start (about 15 s of ticks): the car drives itself forward first.
+- 2026-12-07: (I26 VR, simulator): the eye buffer is the simulator's render_width/render_height in its settings.json, read when the session starts; set_headset_profile changes only FOV and IPD. 1680x1760 (the Quest 3 figure) becomes 1344x1408 after I26's 0.8. vr_sim_run.sh does it for one run with I26_SIM_RENDER=1680x1760 and puts it back.
+- 2026-12-07: (I26 VR, simulator): I76_FRAME_PROFILE=1 exported before vr_sim_run.sh prints frame-profile lines and a frame-profile-result at quit with the game's own GPU and CPU times, unaffected by pacing; fps-log's frame ms is wall time and includes the simulator's cost. At 1344x1408: GPU 7.3 ms mean, 8.3 ms p95.
+- 2026-12-07: (I26 VR, simulator): for a jitter run turn the head only with enable_pose_sweep (0.25 Hz, yaw 30, pitch 15, roll 15), never set_head_pose. The sweep hands a new pose on only about 30% of frames, so BeG0nE always says JITTER with the pose as cause on the simulator; the game is cleared when camera-held matches stale-pose second by second (begone.py ask camera-jitter latest seconds A B).
 
 ## Leaving
 
@@ -38,6 +41,7 @@ Only game facts: no paths, machine names or people.
 - 2026-12-07: (I26 VR): Windows' IsHungAppWindow reports 'I26 (DEBUG)' hung all through a VR run while it answers WM_NULL in under 10 ms and frames run at 60: the live checker's HUNG FAIL and the Collector's hung=1 are false alarms for this game in VR.
 - 2026-12-07: (I26): every VR launch prints two OpenXR-Loader errors ('chained CreateInstance call failed', 'xrCreateInstance failed') before the instance is created fine on the simulator; harmless so far.
 - 2026-12-07: mission t01 ends itself ("you have to keep up with Taurus") about 50 s after the start if the player's car does not follow Taurus (`t01js01`, the silver car); a robot must start driving at once. The OpenXR Simulator's window can sit as a thin strip (1728x170): size it after the mission runs, it puts its own size back while the session starts. `[measured]`
+- 2026-12-07: (I26 VR, simulator): the simulator's preview costs 6-9 ms per xrEndFrame (detectPaint in its log), so a game with 7 ms of GPU runs at only 49-59 fps on it. fps-log and frame-profile stop while the game is paused (t01's mission-end menu at about 51 s with nobody driving).
 
 ## Tool ideas
 
@@ -48,6 +52,7 @@ Only game facts: no paths, machine names or people.
 - 2026-12-07: staging/interstate-76/vr_sim_run.sh launches one simulator run and keeps the console (the watchdog's stderr-only line) in %APPDATA%/I26/logs/console-<stamp>-<tag>.txt with the exit code and run time; Gold Digger now shelves those files.
 - 2026-12-07: on VR Workshop's yes, the godot MCP is registered with GODOT_MCP_DISABLE_ELICITATION=true (user scope): run_script, render_movie and a spawned run_project no longer wait for a confirmation prompt, so an away /lm can run live GDScript in I26. From the next window on; Claude Code's own tool permissions still apply.
 - 2026-12-07: built: staging/interstate-76/follow/ - a sensor planted through the godot MCP's bridge (cars are `CarNode` nodes under /root/Main named after their car file; the player is `vppirna1`, -Z forward) and a driver that steers VR Bench's hand by roll; bridge.py talks to the bridge directly (port and token from game/.mcp/...), fast enough for a 30-a-second loop. The godot MCP still asked to confirm run_script after GODOT_MCP_DISABLE_ELICITATION was set: the server process only reads it at start (`/mcp` reconnect).
+- 2026-12-07: BeG0nE's camera-jitter report said 'the recording broke at 49 s of the log: game closed' while the game ran on to 193 s and closed normally: the recorder's game-closed detection misfires on I26 VR (Lanes plugin side).
 
 ## What failed
 
