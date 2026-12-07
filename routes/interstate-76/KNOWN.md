@@ -37,6 +37,7 @@ Only game facts: no paths, machine names or people.
 - 2026-12-02: (I26 VR, this PC): the OpenXR Simulator MCP's perf_live_summary needs openxr_sim_frametime.exe, which is not built here; read the frame rate from the simulator window's title instead.
 - 2026-12-07: (I26 VR): Windows' IsHungAppWindow reports 'I26 (DEBUG)' hung all through a VR run while it answers WM_NULL in under 10 ms and frames run at 60: the live checker's HUNG FAIL and the Collector's hung=1 are false alarms for this game in VR.
 - 2026-12-07: (I26): every VR launch prints two OpenXR-Loader errors ('chained CreateInstance call failed', 'xrCreateInstance failed') before the instance is created fine on the simulator; harmless so far.
+- 2026-12-07: mission t01 ends itself ("you have to keep up with Taurus") about 50 s after the start if the player's car does not follow Taurus (`t01js01`, the silver car); a robot must start driving at once. The OpenXR Simulator's window can sit as a thin strip (1728x170): size it after the mission runs, it puts its own size back while the session starts. `[measured]`
 
 ## Tool ideas
 
@@ -46,6 +47,7 @@ Only game facts: no paths, machine names or people.
 - 2026-12-07: godot MCP live use on I26 (attach mode): run_project attach:true started in parallel with a 3 s delayed launch works in this .NET project (bridge up, get_ui_elements reads the live HUD and debug label). take_screenshot of a VR run is black (it grabs the XR eye buffer). run_script asks a confirmation prompt that an away /lm cannot answer (times out): register the server with GODOT_MCP_DISABLE_ELICITATION=true for /lm. After the game quits by itself the autoload stays in game/project.godot until stop_project; stop_project removes it but leaves a new game/.gitignore and game/.mcp/ (delete both).
 - 2026-12-07: staging/interstate-76/vr_sim_run.sh launches one simulator run and keeps the console (the watchdog's stderr-only line) in %APPDATA%/I26/logs/console-<stamp>-<tag>.txt with the exit code and run time; Gold Digger now shelves those files.
 - 2026-12-07: on VR Workshop's yes, the godot MCP is registered with GODOT_MCP_DISABLE_ELICITATION=true (user scope): run_script, render_movie and a spawned run_project no longer wait for a confirmation prompt, so an away /lm can run live GDScript in I26. From the next window on; Claude Code's own tool permissions still apply.
+- 2026-12-07: built: staging/interstate-76/follow/ - a sensor planted through the godot MCP's bridge (cars are `CarNode` nodes under /root/Main named after their car file; the player is `vppirna1`, -Z forward) and a driver that steers VR Bench's hand by roll; bridge.py talks to the bridge directly (port and token from game/.mcp/...), fast enough for a 30-a-second loop. The godot MCP still asked to confirm run_script after GODOT_MCP_DISABLE_ELICITATION was set: the server process only reads it at start (`/mcp` reconnect).
 
 ## What failed
 
