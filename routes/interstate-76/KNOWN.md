@@ -22,6 +22,7 @@ Only game facts: no paths, machine names or people.
 ## Leaving
 
 - 2026-12-02: (I26 VR): WM_CLOSE sent to the window titled 'I26 (DEBUG)' alone logs 'quit: window close request' and exits with code 0 in about a second, VR session running (simulator, n=1).
+- 2026-12-07: (I26 VR, build with the quit fix, simulator): WM_CLOSE to 'I26 (DEBUG)' logs 'quit: window close request' then 'exit watchdog: armed at the quit request ...' and exits code 0 in about 5 s (n=1). WM_CLOSE to the simulator's preview now ends the game too: the simulator pushes STOPPING, IDLE, EXITING; the game logs 'vr: session stopping', the 30-a-second hold line, 'vr: instance exiting with no quit asked ... quitting', and exits code 0 in about 1 s (n=1). The hold-only path (STOPPING with no EXITING) cannot be made on the simulator: its focus switch gives only VISIBLE/FOCUSED.
 
 ## Hazards
 
