@@ -18,6 +18,8 @@ Only game facts: no paths, machine names or people.
 - 2026-12-01: (I26): --hold-throttle drives forward on its own; I76_NO_SCRIPT_CAM=1 keeps the mission script off the camera; --mute, --skip-movies, --skip-cutscenes work.
 - 2026-12-01: (I26 VR, OpenXR Simulator): head yaw is set with the simulator MCP set_head_pose (negative yaw = right). The simulator's own screenshot / validate_stereo timed out this run; Menu-o-matiC look on the window titled Simulator works (both eyes side by side).
 - 2026-12-02: (I26 VR, simulator): the seated recentre makes the current head yaw 'forward', so set turns relative to it (from a recentred 53, yaw 106 looked 53 degrees left).
+- 2026-12-07: (I26 VR, simulator + VR Bench): the simulator presents Touch controllers (oculus/touch_controller) and I26's action map binds grip, trigger and the grip pose for both hands there. VR Bench plays the hands from %LOCALAPPDATA%/VRBench/input.json (one held state, rewritten per step; quaternion x,y,z,w; -Z is the controller's forward; roll +30 = top to the left). staging/interstate-76/tilt_drive.py drives a tilt-steering test (--move for the run on open road); vrbench start <Godot exe> before the launch, vrbench stop after.
+- 2026-12-07: (I26 VR tilt steering, I26-VR c64906a): right grip squeezed + roll 30 degrees = steer 0.318 at the defaults; right trigger throttle, left trigger brake; I76_TILT_LOG=1 logs it every 2 s and I76_INPUT_LOG=<file> logs sent and car steer per tick. Start a steering test after the mission's own start (about 15 s of ticks): the car drives itself forward first.
 
 ## Leaving
 
