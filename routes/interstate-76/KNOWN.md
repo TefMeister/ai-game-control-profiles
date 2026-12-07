@@ -32,12 +32,16 @@ Only game facts: no paths, machine names or people.
 - 2026-12-01: (I26 VR): the OpenXR Simulator's preview is a top-level window of the GAME's process and ends the XR session on WM_CLOSE. Close the game only through the window titled 'I26 (DEBUG)', never the process's main window or taskkill without /F.
 - 2026-12-02: (I26 VR): Godot switches viewport object picking off while rendering stereo (log warning). Cockpit buttons cannot be mouse-picked in VR; they need a ray from hand or head.
 - 2026-12-02: (I26 VR, this PC): the OpenXR Simulator MCP's perf_live_summary needs openxr_sim_frametime.exe, which is not built here; read the frame rate from the simulator window's title instead.
+- 2026-12-07: (I26 VR): Windows' IsHungAppWindow reports 'I26 (DEBUG)' hung all through a VR run while it answers WM_NULL in under 10 ms and frames run at 60: the live checker's HUNG FAIL and the Collector's hung=1 are false alarms for this game in VR.
+- 2026-12-07: (I26): every VR launch prints two OpenXR-Loader errors ('chained CreateInstance call failed', 'xrCreateInstance failed') before the instance is created fine on the simulator; harmless so far.
 
 ## Tool ideas
 
 - 2026-12-01: staging/interstate-76/fp_run.sh (one profiled run on Windows) and fp_verdict.py (CPU or GPU verdict and comparison table from the logs) - candidates for the fork's tools/ once proven.
 - 2026-12-01: State-o-matiC said 'still' for a game-owned error box; a 'dialog' verdict (class #32770 owned by the game pid, its text read) is designed in interstate-76 engine-research/2026-12-01-live-use-checker-design.md, with a live checker that proves the Collector, rider, logs and State-o-matiC are engaged during a run.
 - 2026-12-07: a live-game MCP for Godot: `godot` (godot-mcp-runtime by Erodenn, MIT, built from source under ~/Tools, Node.js LTS). I26 is launched by hand (simulator settings), so call its run_project with attach: true first, launch, use the runtime tools, then stop_project. While attached it adds an autoload to game/project.godot and `.mcp/` to .gitignore: never commit those. Its live script runs GDScript, not C#. Lanes' engine-mcp.py has no Godot route yet (RE Engine and Unreal only): worth adding.
+- 2026-12-07: godot MCP live use on I26 (attach mode): run_project attach:true started in parallel with a 3 s delayed launch works in this .NET project (bridge up, get_ui_elements reads the live HUD and debug label). take_screenshot of a VR run is black (it grabs the XR eye buffer). run_script asks a confirmation prompt that an away /lm cannot answer (times out): register the server with GODOT_MCP_DISABLE_ELICITATION=true for /lm. After the game quits by itself the autoload stays in game/project.godot until stop_project; stop_project removes it but leaves a new game/.gitignore and game/.mcp/ (delete both).
+- 2026-12-07: staging/interstate-76/vr_sim_run.sh launches one simulator run and keeps the console (the watchdog's stderr-only line) in %APPDATA%/I26/logs/console-<stamp>-<tag>.txt with the exit code and run time; Gold Digger now shelves those files.
 
 ## What failed
 
