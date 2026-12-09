@@ -538,3 +538,35 @@ Only game facts: no paths, machine names or people.
 - A "Your controller has been disconnected" box can come up on the pretend headset during scripted moves and pauses the game; Enter clears it. Look at a picture before trusting a measurement.
 - `tasklist` in its table form cuts image names at 25 letters ("SHProto-Win64-Shipping.ex"): a script that looks for the full name there never finds the game. Use `/FO CSV`.
 - The console `quit` through the connector closes the game cleanly (no crash folder).
+
+## Learned 2026-12-09 / 2026-12-10 (pretend headset, then worn)
+
+- Vaults, crawls and squeezes are actors of class `/Script/SHProto.SHTraversalBase` (`Obstacle_Base_Vault_BP_C`,
+  `Obstacle_Base_Crawl_BP_C`, `Obstacle_Base_Squeeze_BP_C`); each has a `TraversalObstacleComponent` with `Type`
+  (1 crawl, 2 squeeze, 3 vault, 4 climb), `IsEnabled`, `IsUnavailable`. Most window vaults read not enabled until the
+  glass is broken. The move playing now: the pawn's `Traversal` part, field `CurrentlyPlayingTraversal`.
+- A spot is used with the pad's A (interact), and only when James stands at it AND the view looks at it
+  (`RequiredViewDotProduct` 0.5). A teleport by coordinates puts him in a wall or on top of the obstacle (the spot's
+  root sits 70 cm behind its plane, and below the ground): walk him there. `SetControlRotation` through the connector
+  is accepted and changes nothing while the game is paused.
+- From the town start save (the autosave `EastCity_Start_A`), walking south: a short street cutscene fires at about
+  (-2799, 40156) after some 45 s; a scripted look-turn (`WoodenDoorLFEvent_BP_C_1`) comes about 25 s later; the
+  garage-door crawl is at about (-7305, 31050), a squeeze right behind it (from -7906 to -8081 along X, Y 30860); a
+  fence vault at (-9349, 41485). LOAD GAME: main menu, Down twice, Enter; the rows are the newest first.
+- The view part's `LookOperationLoc` (and its four siblings) returns an object. Skipping the call from a function
+  hook froze the game within 0.3 s. Let it run; `ResetLookOperation(Object)` cancels it, and answers yes only when
+  asked as the object that started the turn, which is the outer of the handle in the view part's
+  `LookOperation.OperationEvents`.
+- James's skeleton (388 bones) has `eye_l`, `eye_r`, `head_bn`, `cam`, `parent_cam`.
+- The console's `quit` under the real headset ends in a Windows crash reporter box (the run is reported as a crash);
+  the game's own menu quit does the same. Harmless so far, but a checker reads it as a crash.
+- Under the real headset the flat game window stops answering window messages for 10 s at a time while the game draws
+  normally; judge by the plugin's `alive:` line, not the window.
+- The connector's pad press: POST `/api/input/gamepad` with `{"buttons": {"a": true}, "duration": 0.3}`. In Git Bash
+  an argument that starts with `/Script/` is rewritten into a Windows path: pass the class without the first slash.
+
+## Tool ideas
+- 2026-12-10: the hands-off watcher (the mod's `dev-archive/recon/2026-12-09f-first-person/watch.py`) skips samples
+  for seconds at a time while a move plays (each look is several connector calls); a per-frame recorder inside the
+  plugin (James's place, facing, the camera's place, to a file while a traversal plays) would have told "he pressed
+  again" from "the move ran back by itself" at once.
