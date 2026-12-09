@@ -500,3 +500,18 @@ So the person can keep using the PC while a session drives the game. All of this
   simulator's preview ("OpenXR Simulator ..."); the process's main window is the PREVIEW, not the game.
 - Tool idea (2026-12-05): a `glide` verb in `evp.py` (the head moved in small steps) instead of the throw-away script
   used for the tests.
+
+## 2026-12-09: the simulator with Window View's layer, scripts loaded only at start, FIRE held
+
+- Window View's OpenXR layer loads into the game on the OpenXR Simulator too and makes its shared block, but its controller
+  actions are not attached there (`pointer_ready` 0): a robot stick click never switches its CONTROL mode on. A helper app
+  that asks "is Window View running?" by the block alone takes the simulator for the headset; ask for CONTROL mode instead.
+  To test a helper's controller buttons with nobody in the headset, write only the button fields of the block from outside
+  (Visceral RE8's `tools/sim/evpdrive.py`, FakePad); X / Y / A then answer only in the window clicked last (post it a click).
+- A REFramework Lua file put into `autorun` while the game runs is not picked up: put it in before the start (or restart).
+- The shot can be held: on the LEMI the gun's motion layer 0 goes 5 -> 1 (42 frames) on the trigger, the body's layers
+  1, 2, 9, 10 -> 2422 and 8 -> 3000 in the same frame; speed 0 and the frame written every frame hold it as long as wanted.
+- A float a game method returns comes back as a double through REFramework's native invoke here (get_EndFrame).
+
+### Tool ideas (2026-12-09)
+- evpdrive.py could also read the app's labels into a test log (it lists them already); a `--dump` that writes them.
