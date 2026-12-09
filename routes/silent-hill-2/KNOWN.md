@@ -530,3 +530,11 @@ Only game facts: no paths, machine names or people.
 ## Tool ideas (2026-12-05 evening)
 - A "show me the eye" dump: one eye's final picture saved to a file on a key or a file trigger, so faults only the real
   headset shows (the double picture) can be looked at by the session, not only described.
+
+## Learned 2026-12-09 (pretend headset, b063/b064)
+- Back to the main menu from play by keys through the connector (`/api/input/key`): Escape (pause: RESUME, LOAD, SETTINGS, TUTORIAL, MAIN MENU, EXIT GAME), Down x4 to MAIN MENU, Enter, a box "quit to main menu? unsaved progress will be lost" with NO marked: Left to YES, Enter. About 30 s later the main menu; Enter on CONTINUE; about 40 s; Enter at PRESS ANY BUTTON TO PLAY. A script for it: the mod repo's `dev-archive/recon/2026-12-09b-shared-map-live/reload.py`.
+- The console's `RestartLevel` does nothing visible here (James stayed put, nothing reloaded).
+- Teleporting James 100 m along +X from the town start's road leaves the map: a black void with only the hands lit. 8 m steps to 80 m stay on the road.
+- A "Your controller has been disconnected" box can come up on the pretend headset during scripted moves and pauses the game; Enter clears it. Look at a picture before trusting a measurement.
+- `tasklist` in its table form cuts image names at 25 letters ("SHProto-Win64-Shipping.ex"): a script that looks for the full name there never finds the game. Use `/FO CSV`.
+- The console `quit` through the connector closes the game cleanly (no crash folder).
