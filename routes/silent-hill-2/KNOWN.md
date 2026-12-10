@@ -628,3 +628,8 @@ Only game facts: no paths, machine names or people.
   was being pressed for 50 s because the load-screen line never came; two starts without that were clean. Unproven link.
 - Tool ideas: State-o-matiC "pad box up" as its own verdict from a log line too (the mod could write it); a `starts N`
   counter that books this crash by its address.
+- 2026-12-11 (later): driving the stick through the connector (`/api/input/gamepad`, 3 s) called the "controller
+  disconnected" box up about once per command (17 times in 10 minutes) and James moved 22 cm in all: a walk by the
+  connector's pad is not a walk until the box is cured. For the real headset: `launch.py headset` (recon of
+  2026-12-09f in the game repo) starts the game and stops at the main menu; three of three starts were clean.
+- The mod's own settings file sets the draw distance since 2026-12-11 (`r.ViewDistanceScale 2`, Tefa's word, worn).
