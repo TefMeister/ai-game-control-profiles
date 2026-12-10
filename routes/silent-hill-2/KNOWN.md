@@ -14,9 +14,20 @@ Only game facts: no paths, machine names or people.
 
 ## Save spot
 
+- 2026-12-10: every save file carries its place label in plain text near the top (`Autosave` / `SavePoint`, then a
+  name like `EastCity_Start_A`, `PrisonGunRoom`): `strings -n 8 SaveGameData_N.sav | head` names a slot without
+  loading it. Our named saves (the mod repo's `saveswap.py list`): `town-start-big-map` (James at the big map),
+  `prison-armory-all-weapons` (calm, the heaviest spot for the processor), `room-after-garage`,
+  `martins-street-savepoint`, `first-encounter-autosave-a` and `town-further-on-james-is-killed` (both the first
+  Lying Figure street: enemies, not for still tests). Slot numbers in older lines are out of date: use names.
+
 - 2026-10-24: Only one save, 'Continue' loads it: the prison armory with every weapon (a heavy spot, good for frame-rate tests).
 
 ## Hazards
+
+- 2026-12-10: frame TIMES read about 35 % high for an hour (12.4 -> 17 ms at the armory) while a heavy analysis
+  program ran beside the game. Before trusting a time, compare the base with the last known one; counts of draws
+  (the mod's `sh2vr_cmdcount.txt` log line) do not suffer from this.
 - 2026-11-06 (headset runtime, nobody wearing it): attach UEVR only once the warning screen is up (attached during the
   splash it hung and the game died). Ten 'Failed to initialize Framework' lines are normal before it comes up. Enter by
   PostMessage passes the warning and the 'press any button' in VR; the main menu's ContinueGame loads the save; 1 takes the
