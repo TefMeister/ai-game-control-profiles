@@ -570,3 +570,19 @@ Only game facts: no paths, machine names or people.
   for seconds at a time while a move plays (each look is several connector calls); a per-frame recorder inside the
   plugin (James's place, facing, the camera's place, to a file while a traversal plays) would have told "he pressed
   again" from "the move ran back by itself" at once.
+
+
+## Learned 2026-12-10 (pretend headset, frame-time tests)
+
+- The prison armory is limited by the processor's RHI thread, not the card: `r.ScreenPercentage` 30 to 87 gives the
+  same frame time there. A frame-time test of anything that is card work (light quality, inner size) reads as
+  "nothing" at this spot; use it for tests of how MUCH is drawn (shadows, lamps, objects). The town start is the
+  opposite: light on the processor, at the simulator's 90 Hz cap below about 100 % inner size.
+- James can be killed standing still at the town start (save slot 0): health 100 to 0 in 23 s during a long still
+  measurement; what hit him was not found. The mod's log line `watch: health N (was M)` is the quickest check.
+- Closing by the window's own close ends the run cleanly for the saves, but the live checker books it as a crash.
+
+## Tool ideas (2026-12-10)
+- State-o-matiC: a "died" verdict (a taught death screen; a health line in the game's log). It said "menu or
+  loading screen" ten seconds after James died.
+- A measuring batch (cheap.py, aba.py) should stop by itself when `watch: health` drops during it.
