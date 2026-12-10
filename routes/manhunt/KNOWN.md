@@ -24,3 +24,13 @@ Only game facts: no paths, machine names or people.
 ## Tool ideas
 
 - 2026-10-30: Try skipping the level's opening scene (Enter, Space or Esc while it plays): it is most of the ~2.5 min from launch to control (2026-10-30).
+
+## The OpenXR Simulator's window covers the game (folded from the inbox, note of 2026-10-14)
+
+- With the headset settings in, the simulator opens its preview at 100,100 (1300x415), over the game's window: screen
+  checkpoints then see the simulator, and Menu-o-matiC said `frozen` at the main menu and the save list
+  `[verified-live 2026-10-14, n=2]`. Move the simulator's window to the right of the game and give the game the front,
+  then `run ... --from <step>`; a small watcher doing the move as soon as the window appears made a full replay work
+  first time `[n=2]`.
+- At 1280x720 (registry `Video\Mode` 8, `Index` 7) the recorded 800x600 route still replayed to the level, every
+  checkpoint matched `[verified-live 2026-10-14, n=1]`.

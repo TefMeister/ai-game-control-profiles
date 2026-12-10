@@ -135,3 +135,24 @@ started (it did not take the front), REFramework's menu closed by Insert sent as
 on the left stick, pause by Start, Quit = Down x4 then A, the "Quit the game?" box has No highlighted: Up, A; back at
 the title the window close ended the game. Pictures from behind with PrintWindow (PW_RENDERFULLCONTENT). The Lua eval
 files answer from behind. The window came up 1920x1080 on this flat start.
+
+## Launch, the title flow and two hazards (folded from the inbox, notes of 2026-10-02 to 10-10)
+
+- **Start it with the game folder as the working directory.** RE2 reads and writes `re2_config.ini` in its WORKING
+  DIRECTORY, not beside `re2.exe`; started from elsewhere it makes a fresh config without `TargetPlatform=DirectX12`
+  and stays black before the title (with REFramework VR the log repeats `VR: Failed to get primary camera!`).
+  PowerShell `Start-Process -WorkingDirectory <game folder>` works `[verified-live 2026-10-03, n=6]`; a `cmd /c start`
+  from a Git-Bash shell hung the shell `[n=1]`. A closed game can linger a few seconds: wait for the process to exit
+  before launching again.
+- **Title to last save:** INSERT (REFramework overlay), ENTER, 6 s, SPACE (Story), 5 s, SPACE (Continue, the default
+  highlight), ~35 s; the log line `Found Player pl0000` marks gameplay `[verified-live 2026-10-10, n=4]`.
+- **Keys in play:** TAB opens and closes the inventory (inside it Q = the map tab, E = back to items); ESC opens and
+  closes the pause menu `[verified-live 2026-10-10, n=3 each]`. Closing: WM_CLOSE, the process is gone in 8-10 s `[n=3]`.
+- **Hazard: the game went back to the title by itself once**, 3.5 s after a shot with no key sent; the window was found
+  minimised (restore it, give it the front) and the save reloaded fine `[verified-live 2026-10-02, n=1]`. Check that the
+  window is not minimised before blaming a capture.
+- **Hazard: a held walk key against an obstacle does not walk** (the walk loop plays 2-5 frames and stops), so "shots
+  while walking" there are shots standing `[verified-live 2026-10-02, 7 reps]`. Turn first, or alternate W and S.
+- **From a script:** `reframework:is_key_down(0x60+n)` sees numpad presses; `app.ropeway.InputSystem.setForce(64, true)`
+  is a latch (held until set false); `setForce(256, true)` for 8 frames fires one real shot `[verified-live 2026-10-02,
+  n=19]`. Flat it ran at ~200 fps, so frame counts in logs are game frames.
