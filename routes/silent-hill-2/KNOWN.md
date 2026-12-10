@@ -606,3 +606,25 @@ Only game facts: no paths, machine names or people.
   every weapon; the spot further on from the town start where a still James is killed.
 - For any measurement longer than a minute, watch the mod's `watch: health` log line (the project's measure.py stops
   by itself when it drops).
+
+## 2026-12-11: paused without knowing, again; what now says so
+
+- The "controller disconnected" box came up 12+ times in one evening on the pretend headset (8 times in 5 minutes once)
+  and pauses the game each time. Enter at the box hides it but leaves the PAUSE MENU up: the game stays paused, at the
+  simulator's flat 90 pictures a second, and every timing reads 11.1 ms. Order that works, as before: Enter only
+  while the box is up, then `ReturnToGame()` on `InGameMenuWidget_BP_C`, then `SetGamePaused(pawn, false)`.
+- The mod (build 86 on) writes `paused yes` / `paused no` on its 5-second `alive:` line; `player.json` here names it,
+  and State-o-matiC answers **paused** from it (`state_o_matic.py watch "Silent Hill 2" --game silent-hill-2`). Ask it
+  before every reading and after every stretch.
+- The game's window title is `Silent Hill 2  ` (mixed case); a terminal's title can hold the same words: find the
+  window by the game's process, not by its title.
+- Changing `r.ScreenPercentage` while the game runs (58 -> 40) throws green speckles and purple flashes into the flat
+  window for about half a second. Harmless; do not do it while someone watches.
+- The pretend headset keeps its own flash incidents (`get_flicker_status`; frames per incident under its
+  `flicker_incidents` folder): look there before building a capture.
+- A fast picture series of the flat window without taking focus: `PrintWindow` with the full-content flag gave 10
+  different pictures a second at 1920x1080 (wincap.py in the game repo's recon folder of 2026-12-10i).
+- The start crash inside UEVR (exe+0x2ae8984, about 50 s after the pawn) came twice running, both times while Enter
+  was being pressed for 50 s because the load-screen line never came; two starts without that were clean. Unproven link.
+- Tool ideas: State-o-matiC "pad box up" as its own verdict from a log line too (the mod could write it); a `starts N`
+  counter that books this crash by its address.

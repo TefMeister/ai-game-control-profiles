@@ -3,5 +3,8 @@
  "window": "SILENT HILL 2",
  "log": "%APPDATA%/UnrealVRMod/SHProto-Win64-Shipping/log.txt",
  "health": "watch: health (\\d+) \\(was (\\d+)\\)",
- "note": "The VR mod's own log line (its watch recorder, since build 57): written whenever James's health changes. Health 0 = died. A load writes 'health 100 (was 0)' again."
+ "note": "The VR mod's own log line (its watch recorder, since build 57): written whenever James's health changes. Health 0 = died. A load writes 'health 100 (was 0)' again.",
+ "paused": "alive: .*paused yes|watch: the menu layer changed: .*follows the head true -> false",
+ "resumed": "alive: .*paused no|watch: the menu layer changed: .*follows the head false -> true",
+ "note_paused": "2026-12-10: up to build 85 the only sign is the watch recorder's menu-layer line (true -> false when the pause menu, the main menu or the inventory comes up; false -> true back in play; seen 5 times, one run). From the build that writes 'paused yes/no' on its 5-second alive line, that line is the sign."
 }
