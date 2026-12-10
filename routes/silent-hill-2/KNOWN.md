@@ -578,11 +578,18 @@ Only game facts: no paths, machine names or people.
   same frame time there. A frame-time test of anything that is card work (light quality, inner size) reads as
   "nothing" at this spot; use it for tests of how MUCH is drawn (shadows, lamps, objects). The town start is the
   opposite: light on the processor, at the simulator's 90 Hz cap below about 100 % inner size.
-- James can be killed standing still at the town start (save slot 0): health 100 to 0 in 23 s during a long still
-  measurement; what hit him was not found. The mod's log line `watch: health N (was M)` is the quickest check.
+- James can be killed standing still in the save that sat in slot 0 on 2026-12-10: health 100 to 0 in 23 s during a
+  long still measurement; what hit him was not found. That save is NOT the town start (the town start is the save
+  where James looks at the big map; this one is further on). The mod's log line `watch: health N (was M)` is the quickest check.
 - Closing by the window's own close ends the run cleanly for the saves, but the live checker books it as a crash.
 
 ## Tool ideas (2026-12-10)
 - State-o-matiC: a "died" verdict (a taught death screen; a health line in the game's log). It said "menu or
   loading screen" ten seconds after James died.
 - A measuring batch (cheap.py, aba.py) should stop by itself when `watch: health` drops during it.
+- Slot numbers do not stay put: the slots move as the game is played on, so "slots 0 and 1 the town start" (2026-11-22)
+  no longer holds. Start runs from our own NAMED saves: `saveswap.py list`, `saveswap.py start <name>`,
+  `saveswap.py keep <slot> <name> "<what>"` (the project's dev-archive/tools). Kept so far: the prison armory with
+  every weapon; the spot further on from the town start where a still James is killed.
+- For any measurement longer than a minute, watch the mod's `watch: health` log line (the project's measure.py stops
+  by itself when it drops).
