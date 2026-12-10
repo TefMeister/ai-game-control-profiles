@@ -1,0 +1,7 @@
+{
+ "project": "silent-hill-2-remake-vr",
+ "window": "SILENT HILL 2",
+ "log": "%APPDATA%/UnrealVRMod/SHProto-Win64-Shipping/log.txt",
+ "health": "watch: health (\\d+) \\(was (\\d+)\\)",
+ "note": "The VR mod's own log line (its watch recorder, since build 57): written whenever James's health changes. Health 0 = died. A load writes 'health 100 (was 0)' again."
+}
