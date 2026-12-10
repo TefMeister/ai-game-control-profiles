@@ -24,6 +24,7 @@ Only game facts: no paths, machine names or people.
 - 2026-10-24: Only one save, 'Continue' loads it: the prison armory with every weapon (a heavy spot, good for frame-rate tests).
 
 ## Hazards
+- **"Your controller has been disconnected" box (2026-12-10).** It comes up by itself now and then during unattended runs on the simulator (seen four times in two hours). While it is up the game sits at a flat 90 pictures a second (11.1 ms) whatever is switched, so every frame-time reading taken with it up is wrong; a timing run read 11.10 ms on nine lines in a row because of it. It is the game object `LostPadWidget_BP_C` (native class `/Script/GameBase.LostPadWidget`): its `IsVisible` is true while the box shows, and `IsInfoTypeDisconnected` says which kind. Enter dismisses it (the box says so) and changes nothing else in play. Why the pad drops is not known. `[verified-live 2026-12-10, n=4]`
 
 - 2026-12-10: frame TIMES read about 35 % high for an hour (12.4 -> 17 ms at the armory) while a heavy analysis
   program ran beside the game. Before trusting a time, compare the base with the last known one; counts of draws
@@ -92,6 +93,7 @@ Only game facts: no paths, machine names or people.
   in 67-75 s on the simulator.
 
 ## Tool ideas
+- 2026-12-10: State-o-matiC should name the controller-disconnected box as its own state ("pad box up": numbers only, the widget's `IsVisible` through the connector, no picture) and every timing tool should refuse a reading taken with it up. Done the same day for the frame-time tool of the Silent Hill 2 notes (it dismisses the box with Enter and takes the reading again); the general State-o-matiC rule is still to write.
 - 2026-11-22 (Tefa, after a headset crash in The Optimizer's tour): **State-o-matiC should see a crash**: a verdict "crashed" when the game's window is gone or hung AND an Unreal crash reporter (`CrashReportClient.exe`) window is up, or when the profile log's last lines carry the crash sign (`[Exception Handler]`), or a new `Saved/Crashes/UECC-*` folder appeared since the launch (this game writes it under `%LOCALAPPDATA%\SilentHill2\Saved\Crashes`; in 2 of 4 crashes the handler line was never written, the folder always was). A relaunch while that reporter window is still up failed: the game did not start in 3 minutes (12:57, the tour's first retry); close the reporter first.
 - 2026-11-22: a menu-start counter (launch, Enter through the warning by the connector, stop at `MainMenuWidget_BP_C /Engine/Transient`, read the crash sign and the dump, console quit, repeat N times) was written as a one-off script; worth a `starts N` command in the mod's launcher or The Optimizer. UEVR writes a fresh log.txt per start: read it whole, not from the old size.
 - 2026-11-21: The Optimizer (or the mod's launcher) should close a leftover crash reporter window before a relaunch.
