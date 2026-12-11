@@ -7,6 +7,7 @@ Only game facts: no paths, machine names or people.
 
 - 2026-10-24: Content warning (press any button) > main menu with CONTINUE highlighted first > loading > PRESS ANY BUTTON TO PLAY > gameplay. Enter gets past every one.
 - 2026-10-24: 2026-10-24: The main menu's own functions can be called through the UEVR MCP instead of the cursor: the live MainMenuWidget_BP_C (search 'MainMenuWidget_BP_C /Engine'), HasSlots() says whether a save exists, ContinueGame(Movie=null, NonSkippableLen=0) loads the newest save. In VR mode the window mirror does not draw the menu text, so the recorded checkpoints do not match; the functions are the reliable way.
+- 2026-12-11: into play from the main menu by the connector alone: Enter on CONTINUE, the pawn in 6 s, four Enters 8 s apart pass PRESS ANY BUTTON TO PLAY. State-o-matiC says 'vr' in play (the alive_log heartbeat) and 'paused' at the main menu.
 
 ## Controls
 
@@ -41,6 +42,7 @@ Only game facts: no paths, machine names or people.
 - 2026-10-24: 2026-10-24: With UEVR attached but no headset connected (Virtual Desktop runtime idle), UEVR logs 'Failed to initialize Framework on DirectX 12' over and over, and the PRESS ANY BUTTON TO PLAY screen takes no input at all (keys, clicks, gamepad). Either have the headset on, or launch with XR_RUNTIME_JSON pointing at the OpenXR Simulator's json so the simulator plays the headset.
 - 2026-10-24: 2026-10-24: Started straight from its exe (not through Steam) the game does not know the Steam user, writes a fresh profile in the SaveGames root and shows NO Continue (the menu is New Game first; a blind Enter opens the New Game settings). Fix: set SteamAppId=2124490 and SteamGameId=2124490 in the environment before starting the exe; then the save is found.
 - 2026-11-22: 2026-11-22: the game writes its own Raytracing=On back into GameUserSettings.ini at exit, and re-applies it on a load; our plugin holds ray tracing off from b038 (tuning.cpp). The plugin also switches two injector settings by itself after the picture is up: the frame warp at 10 s (VR_RenderingMethod 0 -> 3) and the ghosting fix at 20 s; config.txt holds only their starting values. A window on top of the game spoils a screen grab: put the game window topmost first (SetWindowPos, no activate).
+- 2026-12-11: 2026-12-11 (pretend headset, b087): the console quit through the connector closes the game in 3-4 s with no box, no dump and no crash folder, but the process ends with 0xC0000409 (the simulator's own close fault), so the collector's run card can read 'crashed'.
 
 ## What failed
 
