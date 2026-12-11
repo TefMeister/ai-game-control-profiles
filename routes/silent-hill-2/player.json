@@ -6,5 +6,8 @@
  "note": "The VR mod's own log line (its watch recorder, since build 57): written whenever James's health changes. Health 0 = died. A load writes 'health 100 (was 0)' again.",
  "paused": "alive: .*paused yes|watch: the menu layer changed: .*follows the head true -> false",
  "resumed": "alive: .*paused no|watch: the menu layer changed: .*follows the head false -> true",
- "note_paused": "2026-12-10: up to build 85 the only sign is the watch recorder's menu-layer line (true -> false when the pause menu, the main menu or the inventory comes up; false -> true back in play; seen 5 times, one run). From the build that writes 'paused yes/no' on its 5-second alive line, that line is the sign."
+ "note_paused": "2026-12-10: up to build 85 the only sign is the watch recorder's menu-layer line (true -> false when the pause menu, the main menu or the inventory comes up; false -> true back in play; seen 5 times, one run). From the build that writes 'paused yes/no' on its 5-second alive line, that line is the sign.",
+ "ready": "alive: .*pawn yes",
+ "ready_within_s": 300,
+ "note_ready": "2026-12-11 (Lanes F-361): the mod's 5-second alive line says 'pawn yes' once James is in play; the live checker says READY then, STUCK if not within 300 s (a start reaches play in about 2 minutes on the pretend headset)."
 }
