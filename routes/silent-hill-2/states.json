@@ -1,0 +1,10 @@
+{
+ "schema": "menu-o-matic/1",
+ "game": "Silent Hill 2",
+ "window": "Silent Hill 2",
+ "route": "states",
+ "steps": [],
+ "checkpoints": {},
+ "alive_log": "%APPDATA%/UnrealVRMod/SHProto-Win64-Shipping/log.txt",
+ "note": "alive_log: the VR plugin writes an 'alive: frame N, X ms avg' line every 5 s; while it is fresh State-o-matiC says 'vr', never 'frozen', when the desktop window stands still in VR (Lanes F-120, 2026-12-11)"
+}
