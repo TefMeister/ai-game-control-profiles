@@ -515,3 +515,18 @@ So the person can keep using the PC while a session drives the game. All of this
 
 ### Tool ideas (2026-12-09)
 - evpdrive.py could also read the app's labels into a test log (it lists them already); a `--dump` that writes them.
+
+## 2026-12-14: any gun into the robot's hand by script, joint facts, a see-inside sphere
+
+- **A gun given and taken in hand by script on rebuild 2** (no holster script there): `createItemCore` + `addItem` as before,
+  then on the player's `app.PlayerUpdaterFPS` `get_playerWeaponChange()`: `set_RequestedItem(item)` alone does nothing;
+  `equipWeapon(item, true)` after it puts the gun in the hand within a few seconds. `inv:findItems(id, false, false)`
+  hands back the `app.WeaponGunCore` itself. Visceral RE8 `tools/sim/q_gun.lua` + `gunsurvey.py` do all twelve guns.
+- `via.Joint.get_LocalEulerAngle` gives RADIANS; `get_BaseLocalPosition` gives a joint's bind place (a slide's rest even
+  when the gun is drawn with it back).
+- The game puts a held gun's part joints (Slide, Handle, Lever, Reload_Slider) back every game frame; a write at
+  PrepareRendering shows on every gun and a write that stops leaves the game's own place at once.
+- A mesh with one axis mirrored (scale -x) draws inside out: the near half is culled. A sphere done so shows what is in it.
+- The test ball's material (sm00_111_TestBall_A_Mat) has no opacity: BaseColor's alpha, ForceAlphaTest and Translucency
+  do not make it see-through.
+- The live checker says "crashed" when the game is closed by its window's own close.
