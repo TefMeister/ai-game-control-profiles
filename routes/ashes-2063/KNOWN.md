@@ -41,6 +41,20 @@ the stock engine with none of our files (fine for testing the tools, useless for
 - `+set` on an archived setting is written into the config file and stays for the next run: put test switches back
   on the command line every run (a "switch it off" comparison run left one off for the next run).
 
+- **Pictures of an OpenGL game on the simulator (2026-12-15):** the simulator answers no screenshot request for GZDoom
+  (its log: "OpenGL preview: Failed to create RTV" every frame), and PrintWindow of the game window is black. What
+  works: the game's own desktop mirror (both eyes side by side) grabbed from the screen after putting the window on
+  top WITHOUT activating it (SetWindowPos topmost + SWP_NOACTIVATE, 0.6 s, then back): no keyboard focus is taken.
+  `tools/episode_sim.py` in the weapons repo does this.
+- **Frame times on the simulator:** set to a headset's native size (3840x3552 an eye) its own copy costs ~105 ms a
+  frame with an OpenGL game; at 2016x2112 still ~18 ms. Judge a change by the game's GPU time in the frame-timing
+  summary, not by the fps. When SteamVR starts on the same PC mid-run the GPU time jumps (480 ms a frame): throw that
+  run away.
+- **Ashes Nomad** (an add-on on top of Afterglow): loads `AshesAfterglow1_16.pk3` + `AshesNomad.pk3`, starts at MAP01
+  "The Canal Blockage" in an open yard (good for putting test models in view). **Ashes Blackwater** starts at MAP12
+  "Lost Paradise"; that map is black under OpenGL (any engine), the title map and MAP11 draw (2026-12-15).
+- The Ashes 2063 Enriched MAP01 start is a closed room facing a wall: models placed ahead of the player end up behind it.
+
 ## Moving the player without the keyboard
 
 - A tiny event-handler pk3 can push the player (`pmo.Vel.XY = Actor.AngleToVector(pmo.angle, speed)` in `WorldTick`,
