@@ -34,3 +34,14 @@ including the disproved readings, is in `profiles/prince-of-persia-2008.json`.
 
 - Where the music volume is stored (not in the game's registry keys).
 - Whether ESC or TAB pauses on a normal camera build.
+
+## Added 2026-12-17 (fresh reinstall on another PC)
+
+- **The first start after an install runs Microsoft's DirectX setup with admin rights.** Its licence page does not
+  take clicks sent by a normal program (Windows blocks them): a person clicks "I accept", Next, Finish once.
+- The Ubisoft launcher's "Launch the game!" button takes a posted BM_CLICK (7 s after the Steam start).
+- On the first start after that install, the animated title (logo over the tree) did not answer pad START, SPACE /
+  RETURN scancodes or an injected SPACE within about a minute; not yet known whether it needs longer, another key, or
+  a first-start step.
+- A game data change can black out the whole window from the first frame while the game keeps running and reading
+  input: if the window is black, ask the person what they see before assuming the screen grab is wrong.
