@@ -14,6 +14,10 @@ Read this before launching. Full detail with confidence tags: `profiles/mad-max.
 4. ~90 s to a playable world.
 
 ## Controls that work (keyboard, scancode SendInput)
+- 2026-12-17: **Route `title-to-on-foot.json`** (Menu-o-matiC `run`): waits for PRESS ANY BUTTON, Enter, waits for RESUME GAME highlighted, 2 s pause (an Enter straight away was swallowed once), Enter, 80 s for the world (60 s was too short once: the R was lost and Max stayed in the buggy), R out of the buggy, 4 s, NUMPAD6 (the VR mod's 3D). Two full replays reached the world.
+- 2026-12-17: **Do not use x64dbg hardware breakpoints on Mad Max**: attaching worked, but the first hardware write breakpoint ended the game (STATUS_SINGLE_STEP not handled). Reading and writing its memory from outside (ReadProcessMemory / WriteProcessMemory) is fine.
+- 2026-12-17: Walking with VR Bench: its left stick (input.json, `stick` on the left hand) walks Max through the VR mod's pad (Max walked about 25 m in 10 s); keyboard W/A/S/D would also move the simulator's head.
+
 
 - 2026-11-27: Direct start with `/windowed /widthW=1280 /heightW=720 /motionblur=0`: the title came up within ~60 s; Enter at PRESS ANY BUTTON, then RESUME GAME was already highlighted (orange) and Enter loaded the world in under 90 s. R got Max out of the buggy onto his feet. A normal window close message ended the game in under 6 s.
 - 2026-11-27: Max's world position (his feet) is readable at fixed two-step pointer chains from the exe (see the mod's notes); his whole-body box is about 2.4 m tall with margin, the eye about 1.65-1.70 m above the feet.
@@ -52,3 +56,7 @@ same route gave about 157.
   the game window went black; started directly, it did not (2026-10-15). Fixed in our build the same day, so a
   normal Steam start works again; the direct start stays useful as a control.
 - 2026-12-05: with the VR mod's pad switch on, the motion controllers are the game's Xbox pad (Darkness layout): A passes the title and selects, the menu button held = START (pause), Quest X = B (back). A normal window close (WM_CLOSE) quits the game cleanly in a few seconds.
+
+## Tool ideas
+
+- 2026-12-17: a `memdiff` helper (snapshot all writable memory, narrow by changed / unchanged, correlate with a number from a log) was written by hand for this game's camera; worth a home among the tools if a second game needs it.
