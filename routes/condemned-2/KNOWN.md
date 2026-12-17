@@ -50,3 +50,21 @@ mouse path is described upstream as unfinished.
   (Continue game highlighted), A = load; about 35 s to Rock Bottom on the fast PC.
 - A normal window screenshot from outside (PrintWindow, full content) works on the game's own window and shows both
   eyes side by side.
+
+## Added 2026-12-17
+
+- **With headset output on, the menus can be driven with no window focus at all** through VR Bench's pretend
+  controllers (the mod turns them into a pad): the left menu button held 1 s = START, A = OK, left stick = lines.
+  START seven times about 4.5 s apart, then A, A loads the latest save; about 35 s to the level.
+- The pause menu's bottom line is "Quit to Main Menu"; it asks once more (A = yes, progress since the checkpoint is
+  lost, nothing is written).
+- The game carries ONE weapon: a script line giving another weapon is ignored while the slot is full; empty it first
+  (`msg Player (RESETINVENTORY)`).
+- Every frame is drawn in two tiles (Xbox 360 predicated tiling): a draw-order tool sees the final composite and the
+  menus/HUD twice per frame.
+- Y (check) brings up the health bar.
+
+## Tool ideas
+
+- 2026-12-17: a "look for a named object" helper that reads an object's position through the game's server interface,
+  to find where something spawned went.
