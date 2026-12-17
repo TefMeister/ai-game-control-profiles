@@ -535,3 +535,8 @@ So the person can keep using the PC while a session drives the game. All of this
 ## Launch
 
 - 2026-12-17: 2026-12-17 (EVP check-up): player.json added (the mod logs no health; its ready line is the gun-in-hand line). robot_boot_slot.sh 1 = Load Game slot 1 'Village - Church' (LEMI, typewriter house, no enemies): three clean starts in a row, about 82 s to play. Enhanced VR Presence's Weapon tab now puts any of the twelve guns in hand (Visceral RE8 b252); given guns come with 0 rounds.
+
+## 2026-12-17 (late): the robot start and the gun log
+
+- The robot start (`robot_boot_slot.sh 1`) can stop on the chapter card ("Continue"): its last A press does not always land. The state file then says `gun: 0`; one more A press (`puppet.py tap a`) goes into play.
+- The mod's "gun:" log line is written once per gun per scene: switching back to a gun already seen gives no new line. Read the state file's `gun` instead.
