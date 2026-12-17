@@ -336,3 +336,22 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 - Tools: `dk_parts.py catch` (left grip at the well + B, pull down, push back) and `dk_parts.py eject grip|free` (B
   with the left hand on the front grip or free) in the game repo's build-scripts.
 - Tool idea (2026-12-03): a "look from below" head pose for pictures of the magazine well.
+
+## Learned 2026-12-17 (fingers and the Darkness heads on the pretend headset, VR build b087)
+
+- **The pretend hands jump from place to place:** a hand "moved" by rewriting its place every 10 ms still reads 2 to 5
+  times the asked speed inside the game. For anything about how fast a hand came, move it with a steady-speed loop
+  (`dk_fingers.py smooth` in the game repo's build-scripts) and compare slow against fast, never trust the number.
+- **A level is in play when the bridge's `fingers.frames` climbs past 50** (the player's hand step runs): a ready
+  check that needs no picture and no fixed wait. `heads.seen0` climbing = the Darkness is out; press the left Y
+  (0.15 s) every 15 s until it does (the scripted darkening takes 30 to 90 s after the boat film).
+- The left head (the 47-bone one) is reached by the pretend left hand at 0.35 m left, 0.05 m above the eyes, 0.45 m
+  ahead (`dk_head_sweep.py` finds it again when it has moved).
+- Turning the pretend head turns Jackie's body and the heads with it: a head cannot be brought into view that way
+  while a hand rests in it. Test values that act on both heads with nothing touched (`heads.test_look`,
+  `heads.test_tint`) give clean before / after pictures straight ahead.
+- The build script started from Git Bash as `cmd //c home_build_darkness.bat` does nothing and says nothing; start it
+  as `cmd.exe //c "<full Windows path>"`, and check the new program's fingerprint before launching.
+
+### Tool ideas
+- 2026-12-17: `dk_place.py` could end on the `fingers.frames` check and the Y loop itself (a `--darkness` switch).
