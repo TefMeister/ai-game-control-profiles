@@ -635,3 +635,10 @@ Only game facts: no paths, machine names or people.
   connector's pad is not a walk until the box is cured. For the real headset: `launch.py headset` (recon of
   2026-12-09f in the game repo) starts the game and stops at the main menu; three of three starts were clean.
 - The mod's own settings file sets the draw distance since 2026-12-11 (`r.ViewDistanceScale 2`, Tefa's word, worn).
+
+## Learned 2026-12-17 (pretend headset)
+
+- In VR the connector moves nothing: its pad (stick and buttons, START too), its keys (`/api/input/key` only taps, whatever `eventType` says) and the pawn's `AddMovementInput` all left James still for 25 minutes. Switch VR Bench on BEFORE the start (`vrbench.py start` with the game's exe path; the project name is not enough), then one right trigger pull through VR Bench passes PRESS ANY BUTTON TO PLAY and VR Bench's left stick walks James. The right stick turns the view and the turn stays.
+- The play prompt after Continue fooled a session again: a still camera facing the big map, 1.45 m behind the pawn, and frame times that look normal. Check that James moves before timing anything.
+- Object scans through the connector (`objects_by_class`, as the pad-box check does) cause 100-200 ms frames; keep them out of timed stretches.
+- Tool ideas: State-o-matiC "still at the play prompt" (the camera does not follow the pawn); a `vrbench.py` stick/trigger command so sessions need no own helper.
