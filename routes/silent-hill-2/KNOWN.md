@@ -642,3 +642,13 @@ Only game facts: no paths, machine names or people.
 - The play prompt after Continue fooled a session again: a still camera facing the big map, 1.45 m behind the pawn, and frame times that look normal. Check that James moves before timing anything.
 - Object scans through the connector (`objects_by_class`, as the pad-box check does) cause 100-200 ms frames; keep them out of timed stretches.
 - Tool ideas: State-o-matiC "still at the play prompt" (the camera does not follow the pawn); a `vrbench.py` stick/trigger command so sessions need no own helper.
+
+## Learned 2026-12-18 (night, pretend headset)
+
+- A script run by the injector cannot `print()` into `log.txt` and `io.open` gives nothing; scripts do not share plain globals (required libraries are shared). A script's way into the mod's log is `uevr.params.functions.dispatch_custom_event("sh2vr_say", text)` (b093 on).
+- The bundled `scripts/main.lua` stops loading at its `reticule.registerCustomTargetCallback` call (line 3755; the library has no such function): nothing below it runs, and the log says nothing. Line markers sent as custom events show how far a script loads.
+- The connector's `set_position` works across the town: from the town start to a house window 208 m away the level streamed in within 6 s and James stood on the ground (z 106). The house window Tefa vaults: x -9806, y 31141 <-> 31310.
+- On the pretend headset James could not be turned: VR Bench's right stick and the simulator's head yaw both left his facing and his walking direction where they were (19 degrees), so a vault that needs him square to the obstacle did not start on Quest A (six tries). VR Bench's left stick walks him.
+- The connector's own screenshot tool answers with a long text of the picture: use the simulator's capture instead.
+- `r.Lumen.Reflections.Temporal 0` breaks the whole picture at once (pink and white sparkles, black blocks); put back to 1 it is clean within a second. With live switches of the reflections made in the five minutes before, one save load never left its loading screen (once).
+- Tool ideas: a `vrbench.py` button command (A, B, sticks) so sessions need no own helper; a way to turn James on the pretend headset.
