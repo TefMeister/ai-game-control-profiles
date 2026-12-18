@@ -652,3 +652,23 @@ Only game facts: no paths, machine names or people.
 - The connector's own screenshot tool answers with a long text of the picture: use the simulator's capture instead.
 - `r.Lumen.Reflections.Temporal 0` breaks the whole picture at once (pink and white sparkles, black blocks); put back to 1 it is clean within a second. With live switches of the reflections made in the five minutes before, one save load never left its loading screen (once).
 - Tool ideas: a `vrbench.py` button command (A, B, sticks) so sessions need no own helper; a way to turn James on the pretend headset.
+
+## Learned 2026-12-18 / 19 (real headset lying still, nobody wearing it)
+
+- The connector's screenshot reads only the flat window, which shows nothing useful in VR. The mod's own `eyeshot`
+  (save `sh2vr_eyeshot.txt` in the UEVR profile, read `sh2vr_eyeshot.bmp` beside it) gives both eyes as the game drew
+  them, before the upscale and before the menu's own drawing. The game calls DLSS once per eye, each call with its own
+  double-wide picture of which only that eye's half is drawn.
+- Escape opens the pause menu in VR and `ReturnToGame` on `InGameMenuWidget_BP_C` closes it. `GameplayStatics.SetGamePaused`
+  pauses with NO menu on screen (the console's `pause` does nothing). The two are different to the renderer.
+- A menu screen up in the first minutes after the game's start (about 170 s after the main menu changes to the DLSS
+  size) can show a colour mess in the right eye with the full Lumen reflections on; later it does not. A test that
+  needs a clean picture: wait 3 minutes after loading in, or wait 4 minutes at the main menu before loading.
+- The player can be placed with the connector's position call; the room of the newest save's start: a metre before
+  the gap in the wall is (-8404, 30819).
+- The connector's console-variable listing answers 500 when asked for more rows than it has: ask with a smaller limit.
+  Its `query=` word filters by name; `filter=`, `search=`, `prefix=` are ignored.
+- A crashed game leaves `CrashReportClient.exe` up; the next launch right after closing it failed once (nothing
+  started, the log untouched): wait a few seconds, then start again.
+- Some console variables are written back by the game every few seconds (and the mod holds some of its own): a switch
+  set through the connector may not take. Read it back, or judge by a result that changes both ways.
