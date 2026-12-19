@@ -672,3 +672,18 @@ Only game facts: no paths, machine names or people.
   started, the log untouched): wait a few seconds, then start again.
 - Some console variables are written back by the game every few seconds (and the mod holds some of its own): a switch
   set through the connector may not take. Read it back, or judge by a result that changes both ways.
+
+## Learned 2026-12-19 (evening: cutscenes on the real headset, the puddle on the pretend one)
+
+- A cutscene can be skipped by a HELD Space: key down by PostMessage, the same key down again every 50 ms with the
+  repeat bit, key up after 3 s (`cutwatch.py` in the game repo's recon of 2026-12-19k). Taps never skip.
+- New Game by posted keys (`newgame.py`, recon 2026-12-04b) works on the real headset too; the opening cutscene ends
+  about 220 s after its start.
+- The mod's `eyeshot` waits for a double-wide picture over 2000 wide: on the pretend headset it never fires. Use the
+  simulator's capture there.
+- The pretend headset's head turn moves the game's camera rotation (the camera manager reads yaw and pitch from it):
+  a test placed "where the view looks" follows the simulator's head.
+- Pictures taken a few seconds apart can differ all over in brightness (the game's exposure); compare a spot by eye
+  in crops, or toggle the thing twice, rather than trusting a whole-picture difference.
+- The town start: head yaw 215, pitch -22 on the simulator looks at a bright road puddle with the real power lines
+  above it.
