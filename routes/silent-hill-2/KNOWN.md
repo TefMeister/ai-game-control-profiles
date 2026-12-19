@@ -700,3 +700,4 @@ Only game facts: no paths, machine names or people.
 - `east-city-window-vault` save: an enemy reaches James within about 12 s of the load (killed him, n=1): move him at once.
 - The restroom behind the main menu: its lamp changes strength in bursts, so a still-head flicker measure there swings
   from 0.4 to 1.2 with nothing changed; it cannot rank lighting settings.
+- 2026-12-20 (Tefa): this game's unattended tests need the REAL headset on the desk (he keeps it connected); the pretend headset passed b123's cutscene freeze while the real one showed the view jumping 1.45 m back.
