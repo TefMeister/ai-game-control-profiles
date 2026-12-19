@@ -687,3 +687,16 @@ Only game facts: no paths, machine names or people.
   in crops, or toggle the thing twice, rather than trusting a whole-picture difference.
 - The town start: head yaw 215, pitch -22 on the simulator looks at a bright road puddle with the real power lines
   above it.
+
+## Learned 2026-12-19 (late: the last-frame freeze, the pretend headset)
+
+- The town-start street cutscene's trigger is a line of three boxes across the street at y 40890
+  (`EastCity_GC20_TiggerCutscene_BP_C` 0/1/2 at x -4068, -2768, -1730), not at (-2799, 40156): James put at
+  (-2768, 41500, z 95) by the connector and walked south (pad left stick x -1 with the view at yaw 0) sets it off in
+  about 6 s. Placed already past the line, nothing fires. The cutscene moves James 7.3 m on its first cut.
+- While the game's world is paused (`SetGamePaused`), the mod's own eye picture (sh2vr_eyeshot) waits on the game's
+  tick and only comes after; the OpenXR Simulator's own capture (`screenshot_request.json`, about 0.4 s) works paused.
+  At the main menu the eyeshot repeats one frame.
+- `east-city-window-vault` save: an enemy reaches James within about 12 s of the load (killed him, n=1): move him at once.
+- The restroom behind the main menu: its lamp changes strength in bursts, so a still-head flicker measure there swings
+  from 0.4 to 1.2 with nothing changed; it cannot rank lighting settings.
