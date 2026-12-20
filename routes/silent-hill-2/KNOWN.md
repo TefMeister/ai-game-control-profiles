@@ -737,3 +737,12 @@ Only game facts: no paths, machine names or people.
   show there.
 - Render-graph switches set through the connector's cvar call hold (read back after 6 s): `r.RDG.ParallelExecute.PassMin`,
   `PassMax`, `r.RHICmdMinDrawsPerParallelCmdList`.
+
+## Tool ideas (2026-12-20, Gold Digger)
+
+- `launch.py` (recon 2026-12-09f): after the start, look in the mod log for `Could not create openxr system:
+  XR_ERROR_FORM_FACTOR_UNAVAILABLE` and stop with "the headset is not available (asleep or not streaming): wake it or
+  start with `sim`". On 2026-12-20 a real-headset start ran flat for 6 minutes before it was noticed.
+- The game's own crash reports (`%LOCALAPPDATA%/SilentHill2/Saved/Crashes/UECC-*`) hold a minidump each:
+  `gd.py fold <folder>/UEMinidump.dmp` gives the crash place (exe + offset) in one line. Now on the crashes shelf
+  (their CrashContext.runtime-xml).
