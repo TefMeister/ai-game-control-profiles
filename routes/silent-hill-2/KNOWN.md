@@ -719,3 +719,21 @@ Only game facts: no paths, machine names or people.
 - VR Bench hands with James's turn at 0: the tracking space's forward (-z) is world +x, its right (+x) is world +y, 1 m =
   100 units; the right controller sat 15 cm right of James and 30 cm up from his location with the hand at (0.15, 1.3, -0.2).
 - The mod (b126 on) writes `camshake:` lines: the game's shake part reads on before and off after, in the menu and in play.
+
+## Learned 2026-12-20 (late, pretend and real headset, b128-b130)
+
+- With VR Bench's input on, the connector's pad stick does NOT move James (VR Bench holds the sticks at 0): walk with
+  VR Bench's LEFT thumbstick instead (forward = east, x -1 = south at James's turn 0).
+- The first-encounter save (`first-encounter-autosave-a`): the Lying Figure starts about 4.6 m from James and kills him
+  while he stands still. Before any unattended work there: freeze the enemy (`SetActorTickEnabled` false) and move it
+  away; the death screen reads "YOU DIED", Enter reloads the autosave.
+- The flower shop's right door leaf swings back shut by itself within a few seconds of being pushed open; the left
+  leaf stays open. No link between the two leaves.
+- The real headset lying on the desk with nobody wearing it goes to sleep: the mod says `headset off` and the game
+  draws one flat picture. Frame times then mean nothing for VR.
+- After the console `quit`, the game's processes take more than 15 s to go: wait until the process list is empty
+  before touching saves.
+- The pretend headset's street sits at the 90 Hz cap (11.1 ms) even with the fuller drawing: no frame-time gain can
+  show there.
+- Render-graph switches set through the connector's cvar call hold (read back after 6 s): `r.RDG.ParallelExecute.PassMin`,
+  `PassMax`, `r.RHICmdMinDrawsPerParallelCmdList`.
