@@ -704,3 +704,18 @@ Only game facts: no paths, machine names or people.
 - 2026-12-20 (pretend headset): on `town-start-big-map` after placing James at (-2768, 41500), the pad's LEFT stick (x -1) walks him south (-y) into the street cutscene trigger; forward (y +1) walks east. Writing the controller's ControlRotation did not change that.
 - 2026-12-20: the game's own HUD fade panel (`GameplayFade_WidgetBP_C`, child of `GameplayHud_Widget_C`) is a full-screen dark sheet; in VR it shows as a floating dim box on UEVR's menu plane after cutscenes. The mod keeps it collapsed (b125).
 - 2026-12-20: Continue after the start screens took 4 Enters 8 s apart, then the main menu (CONTINUE highlighted), then 3 more Enters; check with a simulator picture before pressing on.
+
+## Learned 2026-12-20 (evening, pretend headset with VR Bench, b127)
+
+- Doors: each leaf has its own movement part (`SHDoorMovementComponent`, base `SHDoorMovementBaseComponent`), and the part
+  names its leaf (`ManagedDoorMesh`, a StaticMeshComponent; double doors `LeftDoor`/`RightDoor` with `LeftDoorMovement`/
+  `RightDoorMovement`). The leaf's `GetLocalBounds` answers (a 96 x 12 x 228 cm box, the origin at the hinge).
+  `GetCurrentDoorAngle` reads 0 closed, about 90 fully open.
+- `AddPhysicForce(MoveForce)` on the movement part swings the leaf, but only from about 6 a call: 2 and 5 moved nothing,
+  6 x 20 calls swung a closed leaf to 57 degrees, 10 x 30 to 88 in 0.2 s; negative closes it (it stopped at about 10
+  degrees). n=1 each.
+- A door to test on, `town-start-big-map`: the flower shop's double door, leaves at x 3654-3846, y about 49620 (z 17).
+  James set to (3700, 49580, 107) stands 40 cm south of the right leaf.
+- VR Bench hands with James's turn at 0: the tracking space's forward (-z) is world +x, its right (+x) is world +y, 1 m =
+  100 units; the right controller sat 15 cm right of James and 30 cm up from his location with the hand at (0.15, 1.3, -0.2).
+- The mod (b126 on) writes `camshake:` lines: the game's shake part reads on before and off after, in the menu and in play.
