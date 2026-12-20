@@ -24,6 +24,7 @@ Only game facts: no paths, machine names or people.
 - 2026-12-05: 2026-12-05: when the OpenXR Simulator steals the front at launch, Windows can refuse the game the front altogether; one real mouse click on a FREE part of the game window (check nothing else covers it) gives it back, then run the route --from the lost step.
 - 2026-12-05: with a pad plugged in, the first launch screen is an intro video, then the title says PRESS START BUTTON (the route's title checkpoint misses it) and the keyboard warning never comes: Enter, wait ~6 s, Enter, then run --from 5 (autosave warning).
 - 2026-12-17: Menu-o-matiC's own window picture (look) came back black while the game ran off the screen; the game's connector picture (bridge screenshot) works then.
+- 2026-12-21: the pad warning screen: after the intro video press Enter, wait about 6 s, Enter, then run launch_to_main_menu --from 5 — worked first time (Lanes 0.137.4).
 
 ## What failed
 
