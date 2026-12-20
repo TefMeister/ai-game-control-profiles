@@ -701,3 +701,6 @@ Only game facts: no paths, machine names or people.
 - The restroom behind the main menu: its lamp changes strength in bursts, so a still-head flicker measure there swings
   from 0.4 to 1.2 with nothing changed; it cannot rank lighting settings.
 - 2026-12-20 (Tefa): this game's unattended tests need the REAL headset on the desk (he keeps it connected); the pretend headset passed b123's cutscene freeze while the real one showed the view jumping 1.45 m back.
+- 2026-12-20 (pretend headset): on `town-start-big-map` after placing James at (-2768, 41500), the pad's LEFT stick (x -1) walks him south (-y) into the street cutscene trigger; forward (y +1) walks east. Writing the controller's ControlRotation did not change that.
+- 2026-12-20: the game's own HUD fade panel (`GameplayFade_WidgetBP_C`, child of `GameplayHud_Widget_C`) is a full-screen dark sheet; in VR it shows as a floating dim box on UEVR's menu plane after cutscenes. The mod keeps it collapsed (b125).
+- 2026-12-20: Continue after the start screens took 4 Enters 8 s apart, then the main menu (CONTINUE highlighted), then 3 more Enters; check with a simulator picture before pressing on.
