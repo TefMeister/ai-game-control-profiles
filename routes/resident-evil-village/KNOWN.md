@@ -540,3 +540,19 @@ So the person can keep using the PC while a session drives the game. All of this
 
 - The robot start (`robot_boot_slot.sh 1`) can stop on the chapter card ("Continue"): its last A press does not always land. The state file then says `gun: 0`; one more A press (`puppet.py tap a`) goes into play.
 - The mod's "gun:" log line is written once per gun per scene: switching back to a gun already seen gives no new line. Read the state file's `gun` instead.
+
+## 2026-12-21: named saves, keys by message, no health read yet (simulator, robot)
+
+- **Named saves:** visceral-re8-vr `tools/sim/savelib.py` (keep / list / put <name> [slot] / hashes / same). The slots:
+  `data000.bin` = Auto Save, `data00NSlot.bin` = Load Game slot N, `data00-1.bin` = the system file (it changes on EVERY
+  start; the slots do not). `church-lemi` = the typewriter house, the LEMI in hand, no enemies (slot 1 file of 2026-12-01).
+  `robot_boot_slot.sh church-lemi` puts it into slot 1 and loads it: worked twice, slots unchanged by hash.
+- **Keys sent as window messages do NOT reach the game in play on the simulator** (Esc as WM_KEYDOWN to the `via` window
+  opened no pause menu). Only REFramework's overlay key (Insert) works that way. Keyboard checks need real keys.
+- **Player health:** not found yet. `app.PropsManager:get_Player()` is the player's GameObject; its components include
+  `app.HitController` (no readable hit point getter). Watch the log and the process meanwhile.
+- The app is titled "Enhanced Virtual Presence" now (window searches by "Enhanced V").
+
+### Tool ideas (2026-12-21)
+- A player health line in the mod's log (or a probe query) for the death watch: find the hit points from `app.HitController`.
+- The robot start's menu steps are still timed, not seen: a probe read of `app.GUIMainMenu`'s selected row before each A.
