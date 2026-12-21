@@ -740,6 +740,7 @@ Only game facts: no paths, machine names or people.
 
 ## Tool ideas (2026-12-20, Gold Digger)
 
+- DONE 2026-12-21: `launch.py` now stops with exit 3 and "HEADSET NOT AVAILABLE" (a real-headset start with the headset asleep ran flat again that day).
 - `launch.py` (recon 2026-12-09f): after the start, look in the mod log for `Could not create openxr system:
   XR_ERROR_FORM_FACTOR_UNAVAILABLE` and stop with "the headset is not available (asleep or not streaming): wake it or
   start with `sim`". On 2026-12-20 a real-headset start ran flat for 6 minutes before it was noticed.
