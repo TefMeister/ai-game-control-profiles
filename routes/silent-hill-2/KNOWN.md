@@ -13,6 +13,7 @@ Only game facts: no paths, machine names or people.
 
 - 2026-10-24: Keys reach the game both by PostMessage to its window and by SendInput with the window in front.
 - 2026-12-22: sh2vr b163 and later answers on the MCP Game Bridge's named pipe (mcp-game-bridge-<process id>): the mod's tuning values (arms.*, holster.*, fly.*, evp.*) can be listed, read and set while the game runs, with no window focus; the mod repo's tools/sim/bridge.py does it.
+- 2026-12-22: Items by the connector: the pawn's Items component (class SHCharacterPlayItemsComponent) has CollectItem(ItemDataRowName, ItemQuantity, AddNewItemFlag): 'Pistol' 1 gives the handgun (it arrives empty), 'HandgunAmmo' 30 gives rounds. It also has SHDebug_Character_Items_GiveAllWeapons / GiveAllItems / UnlimitedAmmo (not run yet).
 
 ## Save spot
 
@@ -45,6 +46,8 @@ Only game facts: no paths, machine names or people.
 - 2026-11-22: 2026-11-22: the game writes its own Raytracing=On back into GameUserSettings.ini at exit, and re-applies it on a load; our plugin holds ray tracing off from b038 (tuning.cpp). The plugin also switches two injector settings by itself after the picture is up: the frame warp at 10 s (VR_RenderingMethod 0 -> 3) and the ghosting fix at 20 s; config.txt holds only their starting values. A window on top of the game spoils a screen grab: put the game window topmost first (SetWindowPos, no activate).
 - 2026-12-11: 2026-12-11 (pretend headset, b087): the console quit through the connector closes the game in 3-4 s with no box, no dump and no crash folder, but the process ends with 0xC0000409 (the simulator's own close fault), so the collector's run card can read 'crashed'.
 - 2026-12-22: on the pretend headset the simulator's hands ride along with the head: when the head is moved (a fly camera, a pose sweep) a hand's distance to a body spot changes unless the robot pins the hands at room places first.
+- 2026-12-22: The save first-encounter-autosave-a kills James within 40 s of play when nobody plays. Slow the enemy first: write CustomTimeDilation 0.03 on every Character that is not the pawn (it nearly stands still, still takes hits, its body follows a move; at 0 its body does not follow a move and shots miss). An enemy's health: its healthComponent (MaiHealth) field _Health (a Lying Figure: 180; a pistol hit is 50); at 30 it is downed and takes no more shots.
+- 2026-12-22: On the first-encounter street save the game has its Pistol in hand again right after any RequestUnequipWeapon; a lowered gun's shots spread about 15 degrees: put a test target within 60 cm of the gun's line start.
 
 ## What failed
 
