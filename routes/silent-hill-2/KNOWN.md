@@ -51,6 +51,7 @@ Only game facts: no paths, machine names or people.
   folder written, and the session only noticed when it tried to close it. Next time: a State-o-matiC verdict right after the
   attach, and attach only once the warning screen is up.
 
+- 2026-12-22: Turning the VR view from a script with the real headset lying on the desk: nothing worked. Turning James or his controller through the connector, a right-stick push through the connector's pad, the pack told to forget its direction, and the injector's rotation offset turned by 60 degrees (it reads the view's yaw, -15) all left the picture as it was. Move James instead: the view looks along world yaw -15 from wherever he stands.
 ## Learned 2026-11-21 (evening, simulator, The Optimizer's first run)
 
 - Into play with the connector alone (no VR trigger, no window focus script): Enter at the warning (a press during the
@@ -107,6 +108,7 @@ Only game facts: no paths, machine names or people.
   `LastUserConfirmed...` pair). Check the window measures 1280x720 before driving.
 - Turning the headset off while UEVR is attached closes the game (the VR session is lost): finish the test first.
 
+- 2026-12-22: a working "turn the view" for unattended real-headset runs (find what holds the view's yaw; the rotation offset is written back or not used).
 ## Learned 2026-10-29
 
 - Launch for a headset-less run: the exe with XR_RUNTIME_JSON = the OpenXR Simulator's json, SteamAppId and
@@ -747,3 +749,10 @@ Only game facts: no paths, machine names or people.
 - The game's own crash reports (`%LOCALAPPDATA%/SilentHill2/Saved/Crashes/UECC-*`) hold a minidump each:
   `gd.py fold <folder>/UEMinidump.dmp` gives the crash place (exe + offset) in one line. Now on the crashes shelf
   (their CrashContext.runtime-xml).
+
+## Learned 2026-12-22 (real headset on the desk, pretend headset)
+- A good test spot for reflections on the real headset: James at (3565, 49461, 110) by the flower shop: power lines overhead, a mirror-like puddle two metres ahead, wet pavement and the wet road in one picture.
+- The flower shop's double door: James at (3700, 49580, 107); from there the desk-bound view looks along the shop front, the door at the right edge.
+- The mod's eye-picture tool needs a picture at least 1,500 wide: on the pretend headset (1,672 wide at 58 %) it works from build b146 on; its picture is half size (both eyes 836 x 460 there, 1228 x 670 on the real headset).
+- The pretend headset's head is turned by its head_pose_command.json (yaw in radians, + = left); yaw 215 degrees, pitch -22 at the town start looks at the road and its puddles.
+- Closing the game by its window leaves "a crash on the way out" in the live checker every time (as noted 2026-12-11); no crash folder is written in the game's own crash place.
