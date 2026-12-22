@@ -10,6 +10,7 @@ Only game facts: no paths, machine names or people.
 
 - 2026-11-22 (It Never Gets Old VR list): the main menu's words stand in ONE ROW along the bottom. Up/Down, Left and Right (Right through the list's own plugin) walk it; Enter opens the lit word. Settings > a sub-page (Controls etc.): Esc and Tab do NOT go back and the keys only walk the page's own list; BACK sits outside it. Way out: steer the game's arrow onto BACK and click (`menu_mouse_go.py <dx> <dy>` from the bottom-right corner, look, then `--click`; on 3440x1440 dx -612, dy -63 put it on BACK). Never let a click or Enter land on DEFAULTS, just above BACK: it resets the controls.
 - 2026-12-22: main menu in VR on the simulator: a box 'Turn off 360 Controller ...' (Ok) sits over the menu at first; through the live connector the box's button, then New, then Yes on 'Start a new game?' start a new game with no keys. The new game waits in a holding room with a two-button box: Start in Capital Wasteland / Start in Mojave Wasteland.
+- 2026-12-22 (later): main menu through the live connector: press the controller box's Ok, wait a few seconds, then the button by its label New with NO menu named, then Yes. Naming the menu in that call right after the box crashed the game in the main menu's click handler (n=1). The loading screen stays on the menu stack the whole time on the main menu: it is not a sign of loading.
 
 ## Controls
 
@@ -54,6 +55,7 @@ Only game facts: no paths, machine names or people.
 - 2026-11-19: the leftmost ~40 pixels of the simulator's eye picture show a stale strip of an older frame: crop it off before measuring anything.
 - 2026-11-19: the game's lists cut off whatever hangs outside their box (clipwindow): a font whose letters sit lower in the row loses the bottom of the last word. A font's two placing numbers in its .fnt (the line height at the start and each letter's 'top above the line') move a line of text up when raised.
 - 2026-12-22: picking the Capital Wasteland start plays the opening film: the game's main loop stands still while it plays (the connector gets no answer for minutes; its hang read names the film player). Wait it out or skip it with a real key; do not take it for a freeze.
+- 2026-12-22 (later): quitting from play on the simulator (the console's quit) freezes the game for good inside the VR mod's own code; a force-close is the only way out. Nothing is saved by it.
 
 ## What failed
 
@@ -81,6 +83,7 @@ Only game facts: no paths, machine names or people.
 - 2026-11-19 (later): a bigger eye picture IS possible: the simulator's capture photographs its preview window, so window_width 3400, window_height 1400, zoom_scale 2.6 in its settings (game closed; put them back after) gives 1468 x 1209 per eye. A shrunken 8-bit picture shows one-level bands for any gentle fade: judge rings and noise only at full size.
 - 2026-11-19 (later still): the game's final brightness step is the shader ISHDRBLENDINSHADER (three variants); a replacement .pso in Shaders/Loose of a mod placed above the others is taken by Shader Loader, and a change there shows in the VR picture after the upscaler (a dither added there cured the sky's rings on the simulator).
 - 2026-11-19: a loudness reading of what the PC plays (silent / sounding, with the game closed first as the control) settles 'is the menu music off' without ears; State-o-matiC has no sound sign yet. A recorded 'quit from the main menu' route (six Downs, check, held Enter) is still to be made in Menu-o-matiC, whose key presses may be too short for this game.
+- 2026-12-22: for State-o-matiC: after New + Yes the game window stayed black for two minutes while the game ran in the holding cell (frames counting up, a start box probably waiting). A black window with a live frame counter is 'a box or a black room', not 'frozen': read the menus through the connector before judging. Also: a main menu always reports 'loading' on this game.
 
 ## 2026-11-25: launched and run OFF the screen (flat list, profile "rung-05 interface flat", PC1)
 
