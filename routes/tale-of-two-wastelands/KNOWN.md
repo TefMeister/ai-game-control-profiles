@@ -9,6 +9,7 @@ Only game facts: no paths, machine names or people.
 - 2026-11-19: the main menu's background is the file textures/interface/main/main_background.dds (1920 x 1080; a 16:9 picture is stretched sideways on a 21:9 screen) and its music is Music/Special/MainTitle.mp3; the highest mod in the list that carries each one wins. The menu overhaul (MAPMO) sets the menu music volume itself (fMainTitleMusicSound in its config), over fMainMenuMusicVolume in the INI: a silent MainTitle.mp3 is what keeps the menu quiet. Quit on the main menu closes the game at once, no question.
 
 - 2026-11-22 (It Never Gets Old VR list): the main menu's words stand in ONE ROW along the bottom. Up/Down, Left and Right (Right through the list's own plugin) walk it; Enter opens the lit word. Settings > a sub-page (Controls etc.): Esc and Tab do NOT go back and the keys only walk the page's own list; BACK sits outside it. Way out: steer the game's arrow onto BACK and click (`menu_mouse_go.py <dx> <dy>` from the bottom-right corner, look, then `--click`; on 3440x1440 dx -612, dy -63 put it on BACK). Never let a click or Enter land on DEFAULTS, just above BACK: it resets the controls.
+- 2026-12-22: main menu in VR on the simulator: a box 'Turn off 360 Controller ...' (Ok) sits over the menu at first; through the live connector the box's button, then New, then Yes on 'Start a new game?' start a new game with no keys. The new game waits in a holding room with a two-button box: Start in Capital Wasteland / Start in Mojave Wasteland.
 
 ## Controls
 
@@ -33,6 +34,7 @@ Only game facts: no paths, machine names or people.
 - 2026-11-21: a JIP main loop callback in mode 2 (SetGameMainLoopCallback ... 1 1 2, registered from a gr_ script-runner file) runs every frame on the main menu before any save is loaded. The main menu's list items are numbered from the bottom: lb_item_hotrect:0 is Quit, the highest number is Continue. A script variable named 'fW' does not compile ('Invalid variable name', jip_ln_nvse.log): give every variable a long, unique prefix. `[verified-live, n=1]`
 - 2026-11-21: menu keys made by a script (xNVSE TapKey, HoldKey for 6 frames) are seen by IsKeyPressed but never move a menu's highlight; only real key presses (SendInput scancodes from outside) do. `[verified-live, n=3 runs]` A menu list finds its chosen item by the item's y (Vanilla UI Plus: highlighted = y equals the list's _highlight_y) and Up/Down step by y: items placed side by side must each keep a different y, or all count as chosen at once. `[verified-live, n=1]`
 - 2026-11-21: the saves folder (Documents/My Games/FalloutNV/Saves) is shared by every list; a profile can be given its own subfolder with SLocalSavePath=Saves\<name>\ in its Fallout.ini and FalloutPrefs.ini ([General]). A save names its plugins: renaming a plugin makes the game say "This save relies on content that is no longer present" (Yes/No box; No = back to the menu, nothing loaded). `[verified-live, n=1]`
+- 2026-12-22: level-up and SPECIAL screens can be worked through the live connector by clicking the row's right arrow and the Continue / Done button; rows of the SPECIAL screen and the main menu share one name, so a click by name hits the FIRST row (Luck; on the main menu Quit): use the button's label instead. The level-up counter text lags one click behind.
 
 ## Save spot
 
@@ -51,6 +53,7 @@ Only game facts: no paths, machine names or people.
 - 2026-11-19: the VR mod re-writes 33 graphics settings into the game every frame (water reflections, ripples and depth haze off among them), so setting them from the console or the INI does nothing.
 - 2026-11-19: the leftmost ~40 pixels of the simulator's eye picture show a stale strip of an older frame: crop it off before measuring anything.
 - 2026-11-19: the game's lists cut off whatever hangs outside their box (clipwindow): a font whose letters sit lower in the row loses the bottom of the last word. A font's two placing numbers in its .fnt (the line height at the start and each letter's 'top above the line') move a line of text up when raised.
+- 2026-12-22: picking the Capital Wasteland start plays the opening film: the game's main loop stands still while it plays (the connector gets no answer for minutes; its hang read names the film player). Wait it out or skip it with a real key; do not take it for a freeze.
 
 ## What failed
 
