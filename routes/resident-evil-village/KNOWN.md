@@ -565,3 +565,7 @@ So the person can keep using the PC while a session drives the game. All of this
 - A gun put in the hand empty has its slide or bolt held back by the game until it counts as loaded.
 - After a shot the bolt-action rifle's bolt is run once by the game's own after-shot motion.
 - The pump shotguns do not share one shell joint: one has "Bullet", the other "ShotgunCartridge_FK_0".
+- 2026-12-22 (Visceral RE8 b308): after `robot_boot_slot.sh` read `evp.py state gun` BEFORE any extra A press: the church save stands at the typewriter, and an A in play opens its save screen ("Traveler Records"). Close it with the LEFT controller's X (`puppet.py tap x`); B does not close menus in this layout. Nothing is saved unless A is pressed again.
+- 2026-12-22: the robot's start began a NEW GAME once in four starts (the storybook film; a stick step in the main menu went one too far). Seen by `gun: 0` and the film in `gameshot.py`'s picture. Close the game at once by its own close (`tools/close-game.sh`): the autosave comes only after the film; the save folder was unchanged by hash (`savelib.py hashes`). The boot script copies the saves away first in any case.
+- 2026-12-22: B is managed by the mod from b308 (a tap = B let go before 0.25 s, a hold opens the weapon tablets): robot taps of B must be 0.12 s (`puppet.py tap b 0.12`), a 0.25 s press is a hold.
+- 2026-12-22: `tools/sim/q_meshes.lua` through `probe.py file` lists every model the scene has loaded, with its material's path and box (the list lands in the mod's data folder as meshes_out.txt).
