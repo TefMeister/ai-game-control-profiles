@@ -756,3 +756,12 @@ Only game facts: no paths, machine names or people.
 - The mod's eye-picture tool needs a picture at least 1,500 wide: on the pretend headset (1,672 wide at 58 %) it works from build b146 on; its picture is half size (both eyes 836 x 460 there, 1228 x 670 on the real headset).
 - The pretend headset's head is turned by its head_pose_command.json (yaw in radians, + = left); yaw 215 degrees, pitch -22 at the town start looks at the road and its puddles.
 - Closing the game by its window leaves "a crash on the way out" in the live checker every time (as noted 2026-12-11); no crash folder is written in the game's own crash place.
+
+## Learned 2026-12-22b (real headset on the desk, builds b152 to b155)
+- The headset on the desk can be aimed from a script: `sh2vr_turn.txt` in the profile with a number of degrees (+ = right) holds the VR view turned while the file is there (build b152 on); `dev-archive/tools/lookat.py YAW --jpg FILE` turns and takes both eyes' picture, `lookat.py off` ends it.
+- With the view turned, James's body stays facing the old way and his jacket hangs in the picture: `SetActorHiddenInGame` true on the pawn through the connector hides it (`recon/2026-12-22b-aim-and-glass/hide.py 1`, `0` to show).
+- From James at (3565, 49461): turn +90 looks straight at the flower shop's panes with the posters; turn -90 at the road; no turn at the mirror-like puddle two metres ahead with wires overhead.
+- With the view turned at the panes the frame time sits at the headset's cap (13.90 ms): useless for cost tests. Unturned at the same spot it is about 15.2 ms; the town start about 14.3 ms.
+- State-o-matiC answers "frozen: the window does not answer Windows" for this game on the real headset while it runs fine: use the mod's heartbeat line (`alive: ... pawn yes`) instead.
+- The console `quit` through the connector closed the game in under 90 s four times today; a crash reporter window can stay behind and must be closed before the next start.
+- Tool idea: State-o-matiC should not call a VR game frozen when only its flat window is not answering (a fresh log line or a moving frame counter says it lives).
