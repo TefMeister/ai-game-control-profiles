@@ -765,3 +765,29 @@ Only game facts: no paths, machine names or people.
 - State-o-matiC answers "frozen: the window does not answer Windows" for this game on the real headset while it runs fine: use the mod's heartbeat line (`alive: ... pawn yes`) instead.
 - The console `quit` through the connector closed the game in under 90 s four times today; a crash reporter window can stay behind and must be closed before the next start.
 - Tool idea: State-o-matiC should not call a VR game frozen when only its flat window is not answering (a fresh log line or a moving frame counter says it lives).
+
+## Learned 2026-12-22c (pretend headset with VR Bench: hands, cuffs, reloads by the robot)
+
+- The robot's hands can be played from a steps file (glides, rolls, buttons): the mod repo's `dev-archive/tools/sim/robot.py`;
+  ready files for each gun's reload are in `dev-archive/recon/2026-12-22c-hands-and-reloads/`.
+- Weapon spots for the robot (room metres, head at 0, 1.7, 0): right hip (0.20, 1.35, -0.10) pistol, right shoulder
+  (0.15, 1.60, 0.10) shotgun, left shoulder (-0.15, 1.60, 0.10) rifle; the left hand's ammo spot (-0.20, 1.35, -0.10).
+  Hand into the spot first, the grip 0.5 s later.
+- A holster draw is sometimes refused by the game ("input mode 14" in the mod's log), several times in a row, then
+  fine again: try again a few seconds later; do not read one refusal as a broken holster.
+- The mod's eye picture on the simulator: only the RIGHT half is a real eye view (the left half reads as coloured
+  blocks); the right hand with a long gun sits low and right of that view, the left hand is the one to photograph.
+- The game's camera manager is not the headset: its place read 167 cm from the shoulders. A bare component with the
+  injector's motion-controller state set to hand 2 follows the headset.
+- On the simulator James's shoulders sat 80 cm below the headset and 90 degrees off its facing (the arm copy rides
+  the capsule). Robot hand poses at face height therefore bend the wrists past 110 degrees: judge sleeves and cuffs
+  with the mod's `headanchor` key on.
+- The pack's Lua `print` lines do not reach the injector's log.txt: a Lua module's state can only be read through
+  what it sends to the plugin.
+- The pack's pump counted only with the real left controller within 6 cm of the shotgun's pump bone
+  (`shotgun_pump_grab_dist`); since b162 the mod's two-handed hold counts instead.
+
+## Tool ideas (2026-12-22c)
+
+- VR Bench: a ready "reload round" command per game (draw, empty, reload, fire) built from steps files like robot.py's.
+- eyeshot on the simulator: say plainly that the left half is not a view, or crop to the right eye.
