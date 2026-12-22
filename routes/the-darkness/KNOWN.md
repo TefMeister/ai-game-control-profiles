@@ -362,3 +362,6 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 - **The pistol asked for right after the level starts drops out of the hand within a minute** (n=3 over two days). Ask again and watch `gun.model_a` for 20 s before any test; the second one stays.
 - A window picture in NY3_Mansion after the darkening is near black (mean 3 of 255): numbers through the bridge, not pictures, for anything on the gun.
 - `dk_moves.py <build folder>` plays the slide and the magazine frame by frame the way the Enhanced VR Presence app does, with no app open, and checks 19 readouts.
+- **Reaching a gun:** a weapon number already carried: `holster.want N`. A gun NOT carried yet comes into the hand by itself when given (`give.select 1`, `give.item N`), but only the first such pickup of a level did (2026-12-22, n=2 levels): after it, another gun of the same number (every pistol-class gun is number 1) brings the first 1911 back, and one pickup went into the second inventory instead.
+- The two Otherworld rifles (give table 6, 7) draw the assault rifle's model.
+- `dk_two_all.py` runs every gun through: known, placed, lined up, front grip dock, two-hand aim. About 12 s a gun.
