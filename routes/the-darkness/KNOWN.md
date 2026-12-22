@@ -355,3 +355,10 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 
 ### Tool ideas
 - 2026-12-17: `dk_place.py` could end on the `fingers.frames` check and the Y loop itself (a `--darkness` switch).
+
+## Learned 2026-12-22 (Moves on the pretend headset, VR build b088)
+
+- **Start the robot's hands only AFTER the level is live.** With the hands already running, the menu route into a level did not take (the doorway never opened; n=1); stopped, the same route worked at once.
+- **The pistol asked for right after the level starts drops out of the hand within a minute** (n=3 over two days). Ask again and watch `gun.model_a` for 20 s before any test; the second one stays.
+- A window picture in NY3_Mansion after the darkening is near black (mean 3 of 255): numbers through the bridge, not pictures, for anything on the gun.
+- `dk_moves.py <build folder>` plays the slide and the magazine frame by frame the way the Enhanced VR Presence app does, with no app open, and checks 19 readouts.
