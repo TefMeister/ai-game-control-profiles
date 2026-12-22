@@ -556,3 +556,12 @@ So the person can keep using the PC while a session drives the game. All of this
 ### Tool ideas (2026-12-21)
 - A player health line in the mod's log (or a probe query) for the death watch: find the hit points from `app.HitController`.
 - The robot start's menu steps are still timed, not seen: a probe read of `app.GUIMainMenu`'s selected row before each A.
+
+## 2026-12-22: the right grip is the game's aim; an empty gun's bolt (simulator, robot)
+
+- The right grip is handed to the game as its AIM button (the VR layer sends it as the left trigger). On the scoped
+  rifle the scope picture comes up and the camera moves about 8 cm forward while the grip is held; the body's place does
+  not move. Both controllers' places in the world jump with the camera: measure hand moves in the room, not the world.
+- A gun put in the hand empty has its slide or bolt held back by the game until it counts as loaded.
+- After a shot the bolt-action rifle's bolt is run once by the game's own after-shot motion.
+- The pump shotguns do not share one shell joint: one has "Bullet", the other "ShotgunCartridge_FK_0".
