@@ -365,3 +365,11 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 - **Reaching a gun:** a weapon number already carried: `holster.want N`. A gun NOT carried yet comes into the hand by itself when given (`give.select 1`, `give.item N`), but only the first such pickup of a level did (2026-12-22, n=2 levels): after it, another gun of the same number (every pistol-class gun is number 1) brings the first 1911 back, and one pickup went into the second inventory instead.
 - The two Otherworld rifles (give table 6, 7) draw the assault rifle's model.
 - `dk_two_all.py` runs every gun through: known, placed, lined up, front grip dock, two-hand aim. About 12 s a gun.
+
+## Learned 2026-12-22 (every gun reached, VR builds b089 to b091)
+
+- **Any carried gun into the hand:** `holster.want_uid <uid>` (the uid is in `holster.inv`). The number route (`holster.want N`) only ever finds the first gun of a number, and every pistol-class gun is number 1.
+- **Give names for the rest:** table 15 the .50, 16 the SO2, 17 the Mauser, 18 the WW1 rifle. The .50, the SO2 and the revolvers only draw in the New York levels (NY3_Mansion), the Mauser and the WW1 rifle only in the Otherworld (OW1_Trench).
+- A second pistol picked up while one is held moves the first to the left hand's inventory (the game's dual wield); it is still carried.
+- A gun asked for in the first 20 s of a level may read "no gun seen yet"; wait, then ask again.
+- `dk_two_all.py g<N>` gives a gun and takes it by its new uid; it also checks the handle (dock, pull, rack) and the magazine (dock) on each gun that has them. About 25 s a long gun.
