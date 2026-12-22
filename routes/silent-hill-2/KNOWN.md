@@ -796,3 +796,13 @@ Only game facts: no paths, machine names or people.
 
 - VR Bench: a ready "reload round" command per game (draw, empty, reload, fire) built from steps files like robot.py's.
 - eyeshot on the simulator: say plainly that the left half is not a view, or crop to the right eye.
+
+## Learned 2026-12-22d (pretend headset: photographing what the hand holds)
+
+- From the pretend head the gun in James's hand is a sliver at the bottom of the view however high the robot's hand
+  goes (his arms ride the body, about 80 cm under the head), and looking down shows the jacket.
+- What works: the robot's right hand at R=0.10,1.62,-0.42 and the simulator's HEAD moved beside it: x -0.12, y 1.66,
+  z -0.47 m, yaw -90 degrees (looking right), pitch 0: the gun fills the middle of the right eye from its left side.
+- Put the head back to 0 / 1.7 / 0, yaw 0 before any holster, pouch or reload step: those spots are measured from the head.
+- The street save with the first Lying Figure: slowing the enemies (time dilation 0.03) the moment the level is up kept
+  James unhurt for a three-minute run.
