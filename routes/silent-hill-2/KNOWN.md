@@ -806,3 +806,13 @@ Only game facts: no paths, machine names or people.
 - Put the head back to 0 / 1.7 / 0, yaw 0 before any holster, pouch or reload step: those spots are measured from the head.
 - The street save with the first Lying Figure: slowing the enemies (time dilation 0.03) the moment the level is up kept
   James unhurt for a three-minute run.
+
+## Learned 2026-12-23 (real headset on the desk, then the pretend headset: guns in the hand)
+
+- Real headset on the desk, controllers asleep: the right hand sits at the tracking origin, about 1.5 m ahead of and a
+  little above the eye; a held gun is seen muzzle-first. Good for "is it there" (two pictures, drawn and put away,
+  and count the pixels that differ), not for how it looks.
+- A long gun (60 cm) from its left side on the pretend headset: the robot's hand at R=0.10,1.62,-0.42, the simulator's
+  head at x -0.45, y 1.66, z -0.62 m, yaw -90. Head back to 0 / 1.7 / 0, yaw 0 before any holster step.
+- The right shoulder spot for the robot: R=0.15,1.60,0.10. A grip held 0.9 s there is a long press.
+- Every console `quit` ends the game with exit code 0xC0000409 (11 of the last 12 runs): the run counts as closed.
