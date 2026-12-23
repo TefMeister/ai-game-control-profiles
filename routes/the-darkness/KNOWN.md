@@ -373,3 +373,10 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 - A second pistol picked up while one is held moves the first to the left hand's inventory (the game's dual wield); it is still carried.
 - A gun asked for in the first 20 s of a level may read "no gun seen yet"; wait, then ask again.
 - `dk_two_all.py g<N>` gives a gun and takes it by its new uid; it also checks the handle (dock, pull, rack) and the magazine (dock) on each gun that has them. About 25 s a long gun.
+
+## Learned 2026-12-23 (VR build b092)
+
+- **A carried gun's uid does not last.** The game makes the items anew when its two hands shuffle: read `holster.inv` right before
+  `holster.want_uid`. In NY3_Mansion the rounds tell the pistols apart: SO2 12/12, .50 8/8, revolver 6/6, 1911 7/7.
+- Five gives in a row (`give.item` 15, 16, 11, 8, 12) all land since b090; wait for `give.waiting` 0 between them.
+- The game bridge's own picture (`shot <file> 0.5`) works in a level: dark, but the gun and the hand can be seen.
