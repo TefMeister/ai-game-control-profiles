@@ -819,3 +819,14 @@ Only game facts: no paths, machine names or people.
 - The left shoulder spot for the robot: R=-0.15,1.60,0.10 (the RIGHT hand reaches across). A real-headset start with the
   headset asleep runs flat and the start script says so (HEADSET NOT AVAILABLE): close the game, use the pretend one.
 - The robot's left hand on a lever under a long gun held at R=0.15,1.30,-0.20: L=0.15,1.26,-0.27, then y 1.15 and back.
+
+## Learned 2026-12-23, afternoon (pretend headset, a whole run of the guns)
+
+- The game's combat state is readable through the connector (`GetCombatInputMode` on the pawn's `Combat` part): 0 = free. 14 = reloading:
+  every holster draw is refused while it stays. Look at it first when a draw "does not work".
+- A trigger pull with empty hands makes James take his melee weapon (the iron pipe): the game's own way, not a fault.
+- The gun's side for a picture: the right hand across the view, R=0.14,1.56,-0.42 turned 90 degrees, 45 cm in front of the eyes.
+- The inventory opens and closes with the pad's Y; a menu needs about 1.4 s before the next button counts.
+- The engine keeps the number of rounds of each gun apart: a run that shoots spends them, so copy the state file first.
+- Tool ideas: one step player for all games (a text file of hand places and buttons, with a photo at a named step); a watcher
+  that writes a line at each change of the combat state, the animation and the weapon in hand (both exist for this game).
