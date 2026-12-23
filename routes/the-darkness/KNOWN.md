@@ -380,3 +380,12 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
   `holster.want_uid`. In NY3_Mansion the rounds tell the pistols apart: SO2 12/12, .50 8/8, revolver 6/6, 1911 7/7.
 - Five gives in a row (`give.item` 15, 16, 11, 8, 12) all land since b090; wait for `give.waiting` 0 between them.
 - The game bridge's own picture (`shot <file> 0.5`) works in a level: dark, but the gun and the hand can be seen.
+
+## Learned 2026-12-23, later (guns shot empty, VR builds b093 to b095)
+
+- A second gun of a kind already carried: with `give.select` 1 it replaces the first (no spare magazine), with 0 it adds one spare
+  magazine to the long guns. Two gives of the assault rifle with 0 = 20 rounds and two magazines.
+- A long gun shot to 0 with a spare magazine fills itself; with none the game takes the next weapon by itself.
+- A pistol, revolver or SMG with 0 rounds cannot be kept in the hand by asking for it: give it again first.
+- Free camera (`fly`): bring the pretend head home BEFORE switching it off, or the body walks after the head (in NY3_Mansion off
+  the pier, into the water).
