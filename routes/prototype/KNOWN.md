@@ -13,6 +13,8 @@ Only game facts: no paths, machine names or people.
 - 2026-12-03: 2026-12-03: the game reads the KEYBOARD through DirectInput and imports XInput by number: keys sent by window message (behind other windows) do not reach it; SendInput with the game in front does. The number pad is unbound (mod hotkeys).
 - 2026-12-17: the mod's numpad-dot key (culling and markers off/on) is pressed with the key name numpaddot; the mod's log says HEADPOSE markers: ON/OFF.
 
+- 2026-12-23: gamepad, read from the game's files: A jump, X attack, B grab, Y special attack, left bumper power menu, right bumper disguise powers, right trigger sprint, right stick click default camera, Start pause, Back web of intrigue, D-pad the last four powers. The game asks for a pad on every update, so one may be plugged in (or pretended) at any time, also after the title.
+
 ## Save spot
 
 - 2026-12-03: 2026-12-03 Build PC: one slot, 'Memory in Death' / Day 18 street, EASY; continue_from_main_menu.json loads the FIRST slot.
