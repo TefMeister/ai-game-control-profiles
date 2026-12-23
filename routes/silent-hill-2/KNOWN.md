@@ -816,3 +816,6 @@ Only game facts: no paths, machine names or people.
   head at x -0.45, y 1.66, z -0.62 m, yaw -90. Head back to 0 / 1.7 / 0, yaw 0 before any holster step.
 - The right shoulder spot for the robot: R=0.15,1.60,0.10. A grip held 0.9 s there is a long press.
 - Every console `quit` ends the game with exit code 0xC0000409 (11 of the last 12 runs): the run counts as closed.
+- The left shoulder spot for the robot: R=-0.15,1.60,0.10 (the RIGHT hand reaches across). A real-headset start with the
+  headset asleep runs flat and the start script says so (HEADSET NOT AVAILABLE): close the game, use the pretend one.
+- The robot's left hand on a lever under a long gun held at R=0.15,1.30,-0.20: L=0.15,1.26,-0.27, then y 1.15 and back.
