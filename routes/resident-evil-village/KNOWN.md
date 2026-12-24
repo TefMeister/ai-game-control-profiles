@@ -573,3 +573,11 @@ So the person can keep using the PC while a session drives the game. All of this
 - 2026-12-23: the start script stopped in the main menu once in three starts (the first A was not taken). A picture shows Continue lit: stick up once (Load Game), A, stick down once (slot 1), A, A, and STOP pressing A as soon as a gun is in hand.
 - 2026-12-23: "B Close" in the game's menus is a gamepad's B: with VR controllers it is the LEFT controller's X. The right B does nothing there.
 - 2026-12-23: Ethan's own arm reaches 0.549 m from the shoulder; further out the VR mod stretches it.
+
+## 2026-12-24: the church save on the real headset, robot hands
+
+- `REAL=1 robot_boot_slot.sh church-lemi` with `PUPPET_HEAD=real puppet.py run` (the mod's `tools/sim`): from launch into play in about 100 s,
+  first try, the menus by the same timed steps as on the simulator.
+- The room's zero point is at the real headset (its place read 0.001, -0.001, -0.002), not 1.7 m under it: hands written for the
+  simulator hang 1.7 m too high without the shift that `PUPPET_HEAD=real` does.
+- The game window repaints and can be pictured from behind other windows while the headset runs.

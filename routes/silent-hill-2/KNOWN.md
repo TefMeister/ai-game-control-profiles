@@ -830,3 +830,13 @@ Only game facts: no paths, machine names or people.
 - The engine keeps the number of rounds of each gun apart: a run that shoots spends them, so copy the state file first.
 - Tool ideas: one step player for all games (a text file of hand places and buttons, with a photo at a named step); a watcher
   that writes a line at each change of the combat state, the animation and the weapon in hand (both exist for this game).
+
+## 2026-12-24: the real headset awake on the desk, robot hands (no simulator)
+
+- Works like the pretend headset, with one difference: the room's zero point is at the headset itself, not on the floor 1.7 m below
+  it, so hand places written for the simulator must be shifted by where the real headset is (the VR injector's connector tells: its
+  head pose). The headset turned out 0.5 degrees off and within 1 mm of zero after the game started.
+- Frame times there (Balanced upscaling, card at 96 %): 14.5 ms at the town's start, 16.5 ms in the puddle street by the flower shop, 15
+  to 17 ms in the prison armory.
+- The connector's call recorder changes how the game behaves (a fault that came at every try stopped with it on): read values instead.
+- `quit` through the connector closes the game in about 12 s; Windows then notes a crash of the closed game, harmless, every time.
