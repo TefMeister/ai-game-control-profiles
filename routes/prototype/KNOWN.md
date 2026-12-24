@@ -7,8 +7,8 @@ Only game facts: no paths, machine names or people.
 
 - 2026-12-03: 2026-12-03: pause menu = map + LOGS, KEYBOARD, OPTIONS, SAVE, QUIT (the greyed ones are skipped by Down). OPTIONS opens on AUDIO; Q switches to VIDEO. Music: MUSIC row, Left x14 (no lit handle = zero), Esc, SAVE. VIDEO has no blur or screen-effect switch. A first launch with no profile plays an intro video before the title (Enter skips).
 - 2026-12-17: the title can say PRESS START BUTTON even with no pad plugged in (none found by XInput); the keyboard warning still follows: Enter, ~6 s, Enter, then run --from 3. The load list now holds two saves: 01 EASY (the test save) and 02 NORMAL, and the cursor starts on 02: press Up before running --from 13.
-- 2026-12-24: **the whole way with pretend Quest buttons (mod b020 or later), no real mouse or keyboard, no window needed in front**: `prototype-vr/dev-archive/tools/to_play.sh` starts the game and loads save 01; `pt.py` is the driver under it. By hand: title = menu held 0.9 s (Start), A, A (two warnings), stick down 0.08 s to CONTINUE, A, stick up 0.08 s to save 01, A, A (yes), ~14 s, A (continue), A, A (the film). One menu row = the stick for 0.08 s; 0.2 s moves two. Back = Quest X (the game's B).
-- 2026-12-24: quit from play: menu held 0.9 s, four rows down (QUIT; greyed rows are skipped), A, one row down to QUIT TO DESKTOP (two when RESTORE CHECKPOINT is listed: look), A, one row down, A. Use the thumb-rest D-pad (`rest+rs:0,-1:0.08`): it is never turned by the held view.
+- 2026-12-24: **the whole way with pretend Quest buttons (mod b020 or later), no real mouse or keyboard**. The game's window MUST be in front (corrected the same day: behind another window it throws every press away and the title drifts into its trailer; `infront.py set` puts it there, `to_play.sh` does it by itself): `prototype-vr/dev-archive/tools/to_play.sh` starts the game and loads save 01; `pt.py` is the driver under it. By hand: title = menu held 0.9 s (Start), A, A (two warnings), stick down 0.08 s to CONTINUE, A, stick up 0.08 s to save 01, A, A (yes), ~14 s, A (continue), A, A (the film). One menu row = the stick for 0.08 s; 0.2 s moves two. Back = Quest X (the game's B).
+- 2026-12-24: quit from play: menu held 0.9 s, four rows down (QUIT; greyed rows are skipped), A, one row down to QUIT TO DESKTOP (two when RESTORE CHECKPOINT is listed: look), A, one row down, A. Use the thumb-rest D-pad (`rest+rs:0,-1:0.08`): it is never turned by the held view. Script: `prototype-vr/dev-archive/tools/quit_game.sh`. In every menu the screen's B (back) is Quest X; Quest B is the attack button and does nothing there.
 
 ## Controls
 
@@ -31,6 +31,7 @@ Only game facts: no paths, machine names or people.
 - 2026-12-21: the pad warning screen: after the intro video press Enter, wait about 6 s, Enter, then run launch_to_main_menu --from 5 — worked first time (Lanes 0.137.4).
 - 2026-12-24: Alex heals when he is let alone for a while (the bar grew by a third in half a minute); running sideways for ten seconds gets him out of the first fight. Pausing (menu held) stops the clock while you think.
 - 2026-12-24: with a REAL headset the connector's `head` command does nothing (the headset wins); turn the view with the right stick, or use the simulator.
+- 2026-12-24: every quit after a headset session, Virtual Desktop as well as the simulator, ends in a crash AFTER the game has closed (5 of 5; saves untouched). The game's own quit is still the right way out.
 
 ## What failed
 
