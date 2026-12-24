@@ -389,3 +389,18 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 - A pistol, revolver or SMG with 0 rounds cannot be kept in the hand by asking for it: give it again first.
 - Free camera (`fly`): bring the pretend head home BEFORE switching it off, or the body walks after the head (in NY3_Mansion off
   the pier, into the water).
+
+## Learned 2026-12-24 (the three deep check fixes, VR builds b095 and b096, pretend headset)
+
+- Asking for the weapon that is already in the hand (`holster.want N`) PUTS IT AWAY. Ask only while `holster.held` is not N.
+- `dk_two_all.py` has no help text: any word it does not know starts the whole check, and it first gives every gun. After it the
+  pistol number (1) can be another pistol than the 1911: a 1911 check needs a fresh start of the level.
+- NY3_Mansion: three seconds of running forward goes off the pier. Jackie drowns and the game plays a film with more than one
+  Jackie and a camera that flies round him, over and over: every reading of the hands or the body is worthless from there on.
+- The game bridge's own `shot` and a grab of the window were both black tonight; the simulator's own picture (left eye) was right.
+- The pretend headset cannot switch ONE controller off.
+
+### Tool ideas
+
+- VR Bench: a switch that makes one controller "not seen" (for "the left controller is out of the headset's sight").
+- A run script should stop by itself when the camera has left the body (the picked body changes address several times a second).
