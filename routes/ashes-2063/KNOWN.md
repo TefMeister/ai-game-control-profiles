@@ -19,6 +19,11 @@ the stock engine with none of our files (fine for testing the tools, useless for
    Enriched`). A screenshot of the first window just shows the title art, which looks like a stuck title card.
 4. On a slow PC the level is ready about 15-25 s after launch.
 
+## Firing and reloading from a script (flat, 2026-12-24, n=1)
+
+- With the game window in front: a left mouse button down/up event fires, the `r` key reloads; the pointer need not move. Three guns with
+  bursts of pictures take about 35 s in all, start and close included. A magazine dropping from a pistol is below the edge of the picture.
+
 ## Leaving
 
 - The console (grave key), then `quit`: closes cleanly (exit code 0), once the game window is in front.
