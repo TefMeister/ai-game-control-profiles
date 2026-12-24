@@ -581,3 +581,9 @@ So the person can keep using the PC while a session drives the game. All of this
 - The room's zero point is at the real headset (its place read 0.001, -0.001, -0.002), not 1.7 m under it: hands written for the
   simulator hang 1.7 m too high without the shift that `PUPPET_HEAD=real` does.
 - The game window repaints and can be pictured from behind other windows while the headset runs.
+- 2026-12-25: left Y opens the case (inventory), left X closes it; the left menu button opens the pause menu (X closes it); A at the typewriter opens the save list (X closes it).
+- 2026-12-25: how many of the game's own screens are open: `app.GUIManager.exclusiveArrayLastIndex` (0 in play, 1 with the case, the pause menu or the save list). Read it before and after every menu key instead of a picture.
+- 2026-12-25: with an Xbox pad connected (Virtual Desktop makes one while the headset is connected) praydog's VR mode loses the menu button: it reaches only `via.hid.GamePad.get_MergedDevice` for one frame, the game reads `get_LastInputDevice`. Copying Start (32768) across for 3 frames opens the pause menu.
+- 2026-12-25: throwables by item number: ri3044 = 1042576120, ri3058 = 1131327709, ri3096 = 3652020516, ri3118 = 1617108900 (`app.WeaponThrowableCore`); melee: ri3022 = 2292458104 (the knife), ri3034, ri3112, ri3123. What an item is, without adding it: `createItemCore(id, 1, 0, 0)` and its type name.
+- 2026-12-25: a gun given by script lands in a free quick slot, so the left hip holster is not empty after the first given gun.
+- 2026-12-25: a save at the church typewriter into an empty row: A, stick down once, A saves at once; the pause menu's Restart then loads that newest save (`tools/sim/saveround.py`, `restart_save.py`).
