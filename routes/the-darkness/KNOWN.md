@@ -404,3 +404,12 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 
 - VR Bench: a switch that makes one controller "not seen" (for "the left controller is out of the headset's sight").
 - A run script should stop by itself when the camera has left the body (the picked body changes address several times a second).
+
+## Learned 2026-12-24 (the loading scenes and the trenches, pretend headset)
+
+- **OW1_Trench kills a player who stands still.** The level starts lying in a trench with a soldier in front; one to one and a half minutes after it
+  is live he shoots, and Jackie dies again after every return. Tefa: move to the LEFT to get out of his line. Do that first
+  whenever this level is needed alive.
+- **Each death shows a short death scene** (a face, a cross with birds, white flashes; "Skip" top right). Handy for looking at the
+  scenes' colours without playing: stand still and wait.
+- `dk_place.py ... --scene` starts a level without the black loading picture, so the level's own loading scene may show.
