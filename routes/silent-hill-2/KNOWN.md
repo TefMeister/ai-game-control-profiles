@@ -853,5 +853,10 @@ Only game facts: no paths, machine names or people.
 - Running: a press of the sprint button while walking (option "toggle"); standing still ends it. `IsSprinting` on the movement component tells.
 - The simulator's capture shows the flat menu panel laid over both eye pictures together, so a flat text seems to sit in one eye only.
 
+- In VR the left controller's menu button: a tap opens the inventory (a second tap does not close it, X does), held 0.6 s it opens the pause menu.
+- The gun room's save point works only from the start spot, facing yaw 0: after an automatic save James loads elsewhere, so put him back on
+  the spot first or "use" does nothing there.
+- After a console quit the game needs some 7 s to be gone: put saves back only then.
+
 ## Tool ideas (2026-12-25)
 - A "long session" helper for any game: a steps file played round after round with one line a round (memory, frame time, crashes).
