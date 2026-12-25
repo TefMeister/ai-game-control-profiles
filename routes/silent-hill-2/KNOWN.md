@@ -840,3 +840,18 @@ Only game facts: no paths, machine names or people.
   to 17 ms in the prison armory.
 - The connector's call recorder changes how the game behaves (a fault that came at every try stopped with it on): read values instead.
 - `quit` through the connector closes the game in about 12 s; Windows then notes a crash of the closed game, harmless, every time.
+
+## Learned 2026-12-25 (real and simulated headset, two unattended nights' worth of runs)
+
+- The game runs on behind other windows once its idle throttling is switched off, and keys posted to its window work there; the
+  connector's own key press pulls the game to the front, posting does not.
+- The inventory closes with Escape or the pad's B. "Use" at the prison gun room's start opens the save menu; the save menu takes the
+  weapon out of the hand first, and afterwards gives one back only while an enemy is near.
+- James's start there is about (-54356, 40897, -18145); an automatic save made later in the room loads him by the barred window.
+- Killing James for a test: `ReceiveDamage` on his combat component with a damage class. A deadly blow leaves him 1 health, the second kills.
+  "You died" waits for any button; about 10 s later he stands in the last automatic save. `ApplyDamage` of the engine does nothing.
+- Running: a press of the sprint button while walking (option "toggle"); standing still ends it. `IsSprinting` on the movement component tells.
+- The simulator's capture shows the flat menu panel laid over both eye pictures together, so a flat text seems to sit in one eye only.
+
+## Tool ideas (2026-12-25)
+- A "long session" helper for any game: a steps file played round after round with one line a round (memory, frame time, crashes).
