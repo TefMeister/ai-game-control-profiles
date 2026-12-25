@@ -598,8 +598,9 @@ So the person can keep using the PC while a session drives the game. All of this
 - **A film makes throw tests pass falsely:** in the New Game film nothing can be thrown. Check that the save is in play before believing a "nothing happened".
 - Is any screen up: `app.GUIManager.exclusiveArrayLastIndex` > 0. In the Duke's shop: `get_isEnableShopEventFlow` (switched by `enterShopEvent` /
   `leaveShopEvent`). The shop's wall `GUIShopBg` is a model, not a drawn screen: create it in one frame, show it 0.6 s later, both in one go throws.
-- **The map button does nothing in a save that owns no map** (`app.MapManager.hasMapIDs` empty, the church save). Do not call `addMap` with the units' name
-  numbers: the game crashed within seconds `[n=1]`.
+- **The map button (pad left, pressed by a script) does nothing in the church save**, though the story's switch for it, `IsPermitSubMenu` (2089514165), is on
+  `[measured 2026-12-25]`; why is not known. The game's own way for its scripts does open the screen: `createGUI(0x2fcffe1c, false)`, the pause, `order.show(false)`. Is the map / files screen up: `app.GUIManager.isShowingGUIGroup(0x2fcffe1c)`. Do not call `addMap` with the units' name numbers (it
+  wants a `MapID`): the game crashed within seconds `[n=1]`.
 - `puppet.py tap <key> <s>` returns only after the release: for a look while a key is held use `set rt=1`, then `set rt=0`.
 - **How a run ended:** Steam's `logs/gameprocess_log.txt`: 0 = clean, -1073741819 = crash, 143 = stopped by a Git Bash signal from outside.
 - **Closing on the simulator:** the process's "main window" is the preview; closing that crashes the game. Post the close to the window of class `via`.
