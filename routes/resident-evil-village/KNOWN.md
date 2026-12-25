@@ -587,3 +587,20 @@ So the person can keep using the PC while a session drives the game. All of this
 - 2026-12-25: throwables by item number: ri3044 = 1042576120, ri3058 = 1131327709, ri3096 = 3652020516, ri3118 = 1617108900 (`app.WeaponThrowableCore`); melee: ri3022 = 2292458104 (the knife), ri3034, ri3112, ri3123. What an item is, without adding it: `createItemCore(id, 1, 0, 0)` and its type name.
 - 2026-12-25: a gun given by script lands in a free quick slot, so the left hip holster is not empty after the first given gun.
 - 2026-12-25: a save at the church typewriter into an empty row: A, stick down once, A saves at once; the pause menu's Restart then loads that newest save (`tools/sim/saveround.py`, `restart_save.py`).
+
+## 2026-12-25: the main menu asked instead of guessed, screens, bombs, the close (simulator, robot)
+
+- **⚠️ Never push the stick blind in the main menu.** Two pushes meant as one started a NEW GAME (2026-12-22 and again 2026-12-25). Ask the game first:
+  `app.GUIManager.exclusiveTarget` is the screen that has the input (`app.GUITitle`, `app.GUIMainMenu`, `app.GUISaveLoad`, `app.GUIDialog`); the main menu's
+  `<lastIndex>` is the lit line (0 New Game, 1 Load Game, 2 Continue), the save list's `lastIndex` is the slot (0 = Auto Save). Load Game opens by the menu's own
+  `onLoadGame()`. Press A only after the lit line was read back. The tool: visceral-re8-vr `tools/sim/mainmenu.py`, used by `robot_boot_slot.sh`
+  `[verified-live 2026-12-25, n=3 starts]`.
+- **A film makes throw tests pass falsely:** in the New Game film nothing can be thrown. Check that the save is in play before believing a "nothing happened".
+- Is any screen up: `app.GUIManager.exclusiveArrayLastIndex` > 0. In the Duke's shop: `get_isEnableShopEventFlow` (switched by `enterShopEvent` /
+  `leaveShopEvent`). The shop's wall `GUIShopBg` is a model, not a drawn screen: create it in one frame, show it 0.6 s later, both in one go throws.
+- **The map button does nothing in a save that owns no map** (`app.MapManager.hasMapIDs` empty, the church save). Do not call `addMap` with the units' name
+  numbers: the game crashed within seconds `[n=1]`.
+- `puppet.py tap <key> <s>` returns only after the release: for a look while a key is held use `set rt=1`, then `set rt=0`.
+- **How a run ended:** Steam's `logs/gameprocess_log.txt`: 0 = clean, -1073741819 = crash, 143 = stopped by a Git Bash signal from outside.
+- **Closing on the simulator:** the process's "main window" is the preview; closing that crashes the game. Post the close to the window of class `via`.
+- A magazine seated but not racked counts 0 on the game's own display.
