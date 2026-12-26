@@ -901,3 +901,11 @@ Only game facts: no paths, machine names or people.
   headset happens to lie: world heading -131 degrees that day), stick right = +90 degrees from it. `follow_real.py` (game repo, recon
   2026-12-26-oblivion-parts) learns the direction with a one-second push and follows a recorded path.
 - The lookout car park has a railing along y = 48359 near x = 54354: a path that drifts 40 cm south of y = 48400 gets James stuck in its corner.
+
+## Learned 2026-12-26 afternoon (real headset, frame time by place)
+
+- On the real headset the graphics card is the limit outdoors, no processor thread: lookout car park 15.2 to 16 ms, town start 14.3,
+  Martin street 14.2, the room after the garage 13.9 (the headset's pace). Timing a setting indoors shows nothing: use the car park.
+- A timing that reads exactly 13.90 has hit the headset's pace: the saving may be larger than it shows.
+- Two settings that make the game slower or stutter when flipped live: `r.LumenScene.Radiosity 0` and
+  `r.Lumen.ScreenProbeGather.IntegrationTileClassification 0`.
