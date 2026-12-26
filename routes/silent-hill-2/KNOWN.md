@@ -891,3 +891,13 @@ Only game facts: no paths, machine names or people.
 - scout.py / follow.py (the mod repo's recon 2026-12-26) belong in Move-o-matiC: "find a way and write it down", "run that way again", for any VR game on the pretend headset.
 - The live checker's "window does not answer / answers again" note comes every few seconds on this game under the pretend headset: it should say it once.
 - obs-rec: a `start` while the automatic working video runs is refused, and a `stop` then ends the working video instead; and the first `start` after that failed at full size (OBS: "Starting the output failed") until `done` and a second `start`.
+
+## Learned 2026-12-26 (real headset on the desk, the car-park path)
+
+- Walking James with the real headset lying on the desk and the game window kept BEHIND other windows: the connector's pad does nothing
+  (10 minutes of stick pushes, he never moved; the pad reaches the game only while its window is in front). VR Bench's robot stick works
+  there (`vrbench.py start <exe>` before the game, the real headset, no simulator).
+- The view cannot be turned there, so steer by the ANGLE OF THE STICK: a straight push walks along the view's own direction (wherever the
+  headset happens to lie: world heading -131 degrees that day), stick right = +90 degrees from it. `follow_real.py` (game repo, recon
+  2026-12-26-oblivion-parts) learns the direction with a one-second push and follows a recorded path.
+- The lookout car park has a railing along y = 48359 near x = 54354: a path that drifts 40 cm south of y = 48400 gets James stuck in its corner.
