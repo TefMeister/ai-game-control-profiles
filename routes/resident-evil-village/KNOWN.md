@@ -605,3 +605,18 @@ So the person can keep using the PC while a session drives the game. All of this
 - **How a run ended:** Steam's `logs/gameprocess_log.txt`: 0 = clean, -1073741819 = crash, 143 = stopped by a Git Bash signal from outside.
 - **Closing on the simulator:** the process's "main window" is the preview; closing that crashes the game. Post the close to the window of class `via`.
 - A magazine seated but not racked counts 0 on the game's own display.
+
+## 2026-12-26: a three-hour robot run on the church save (simulator)
+
+- Ethan can be put elsewhere without walking: `set_Position` on the player's transform, then `via.physics.CharacterController:warp()`
+  (`tools/sim/worldround.py move <metres ahead> [metres right]`; it refuses when a ray finds a wall on the way or no floor) `[verified-live 2026-12-26, n=4]`.
+- The typewriter house of the church save: a wooden door (`sm81_133_WoodDoor_00_Door_Dynamic`) 2.1 m to Ethan's right at the save's start; beyond it a roofed porch with a
+  railing 0.9 m high, the snowy yard after it. Twenty minutes on the porch with no enemy `[n=1]`.
+- The game's physics answers rays for the building's shell, the door and the railing on layer 2 (mask: every bit but the first); the desk in the house does not answer.
+- B from a pretend controller: under 0.25 s is a tap (the magazine drops), longer is a hold (the weapon cards open). A quarter-second press is a hold.
+- A holster spot keeps a hand that is inside until 1.4 times its size: test its reach with the hand coming from outside.
+- A gun given by script has an empty magazine; the test command `rounds:<n>` fills only what is carried. To shoot: drop the magazine (B tap), a fresh one from the pouch,
+  into the well, rack. Six test shots empty the LEMI.
+- RG at the right hip with the hip's own gun not in the case does nothing; RG at the right shoulder puts the LEMI away and draws it again.
+- Tool idea: `zoneround.py` reads the well's distance once more after the magazine has gone in and calls that a miss; take the reading before the state changes.
+- Tool idea: `worldround.py scan` looks from head and hand height only, so it misses a railing 0.9 m high; add rays at 0.3 to 1.1 m.
