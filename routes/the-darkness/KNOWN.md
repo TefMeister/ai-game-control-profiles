@@ -434,3 +434,11 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 - **Every Darkness power and Darkness level 5 by a switch:** start with `DK_POWERS=1` or set the bridge's `give.powers 1` (testing only). In NY3_Mansion on the pretend headset it wrote three times in the level's first second and then stayed; no crash. Whether each power can be picked and used was not looked at yet.
 - `dk_vr_headset_mansion.ps1` in the build folder: the real headset, X (left hand) on the main menu jumps to NY3_Mansion with all 14 guns and the powers. `dk_ammo.py 2` then gives the long guns two spare magazines each.
 - **The save is one file per kind** (`Chapter1`, `Chapter2`, `Checkpoint`, `_profile`) in the Documents folder of the port; `Checkpoint` is rewritten the moment a level goes live, also after a level jump. Named copies are kept beside it in `_named-saves`.
+
+## Learned 2026-12-26 evening (every gun reloads by hand, VR build b108, pretend headset)
+
+- **OW1_Cannon is the quiet Otherworld level**: the Mauser and the WW1 rifle draw there and nothing attacked a still player for four minutes. Use it for Otherworld gun tests, never OW1_Trench (a dead player holds no gun, and every gun readout is nonsense).
+- **Hand reload, every gun:** left grip at the left hip takes ammunition; magazine guns push it up into the well (B drops the old one), the combat shotgun, WW1 rifle, Mauser and revolver take it on reaching their loading spot; after running dry a rack: left grip + left trigger on the slide / handle / bolt and pull back, or on the pump and pull back then forward. The revolver needs none.
+- **Reserve for tests:** the bridge's `reload.set_mags N` gives a rifle or shotgun N spare magazines; pistols, SMG, revolver and Mauser need a second gun of their kind (`give.select 0`, then `give.item N`; take the wanted gun again afterwards).
+- `dk_reload_all.py g3 g5 g2 g4 g1 g8 g15 g16` runs the whole reload per gun; an automatic gun fires two or three rounds per tap.
+- The no-damage cheat through the pause menu's doorway did not go in from the pretend controllers (`dk_god.py`).
