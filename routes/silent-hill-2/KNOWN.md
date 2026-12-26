@@ -860,3 +860,34 @@ Only game facts: no paths, machine names or people.
 
 ## Tool ideas (2026-12-25)
 - A "long session" helper for any game: a steps file played round after round with one line a round (memory, frame time, crashes).
+
+## Learned 2026-12-26 (pretend headset: steering James, a first-visit run)
+
+- The pretend head steers James: the left stick forward walks him where the head looks. Head yaw 0 degrees = the game's +X,
+  90 = -Y, 180 = -X, -90 = +Y (town start: 5.2 m in 4 s of walking each way). So a heading towards a place is
+  atan2(-dy, dx); the mod repo's recon 2026-12-26 has scout.py (finds a way, writes it down) and follow.py (runs it again).
+- From the town start the road south (-Y) is closed after 39 m by a guard rail over a canal; the way on is east: from about
+  (3900, 43350) the road runs some 130 m on and downhill to about (12970, 33690, -223). Calm, nothing hurt James in 2 minutes.
+- Standing or running the first 40 m at the town start there is next to no stutter on the pretend headset (13 frames of
+  16 ms or more in 2,900): too short and too light to test loading stutter.
+- The stutter recorder (sh2vr_hitchlog.txt, a number in it = the long frame in ms) counted 0 graphics programs made in
+  10 minutes of standing and running at the town start: programs are not what the long frames there are made of.
+- The game's very beginning has its own named save now, `very-beginning-car-park` (James just outside the restroom at the lookout car
+  park): made with the game's own function `MakeFullSave(SlotIndex, Title, GrabScreenShot, AllowAsyncOperation)` on
+  `Default__GameBaseStatics` (WorldContextObject = the pawn); the save loads James where he stood. `CreateAutoSave` and `SaveGame` are there too.
+  The mod repo's `saveswap.py keep <slot> <name> "<what>" live` keeps a save the run itself made.
+- The lookout car park: from the restroom door (55927, 48400, 3210) west to a fence at (51180, 50537), then the long road east along
+  y 50536 to x 60400: 159 m, calm, nothing hurts James. Heavier than the town start (12 to 14 ms a frame standing, pretend headset).
+- New Game: when the button at PRESS ANY BUTTON TO PLAY comes late (the cutscene's first cut 8.5 s after the load screen) the game crashed
+  2 of 2 on the mod's b199; under 2 s after, clean 5 of 5. Until cured, press quickly, and say which timing a test used.
+- After a crash, stop every start script of that run before the next start: a New Game script still pressing Enter chose CONTINUE in the
+  next start of the game (cured in newgame.py: it stops when the game is gone).
+- The mod's stutter recorder writes 600 long-frame lines a run at most; a load uses them all. Put its switch file in only once in play, or
+  read its 30-second summary lines.
+- Lowering the engine's streaming time limits (`s.AsyncLoadingTimeLimit`, `s.LevelStreamingActorsUpdateTimeLimit` 2.5 -> 1.5, registration
+  granularity 8 -> 1) made the car park clearly slower (42 % of frames over 14 ms instead of 8 %): do not use.
+
+## Tool ideas (2026-12-26)
+- scout.py / follow.py (the mod repo's recon 2026-12-26) belong in Move-o-matiC: "find a way and write it down", "run that way again", for any VR game on the pretend headset.
+- The live checker's "window does not answer / answers again" note comes every few seconds on this game under the pretend headset: it should say it once.
+- obs-rec: a `start` while the automatic working video runs is refused, and a `stop` then ends the working video instead; and the first `start` after that failed at full size (OBS: "Starting the output failed") until `done` and a second `start`.
