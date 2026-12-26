@@ -413,3 +413,18 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 - **Each death shows a short death scene** (a face, a cross with birds, white flashes; "Skip" top right). Handy for looking at the
   scenes' colours without playing: stand still and wait.
 - `dk_place.py ... --scene` starts a level without the black loading picture, so the level's own loading scene may show.
+
+## Learned 2026-12-26 (the holster slots, the wheel on B, the hidden left gun; VR builds b101 to b105, pretend headset)
+
+- **The game pairs every pistol**: with one in the right hand it keeps another gun of the same item number in a second item list ("inv2", its number + 512: #513) as the left gun. `holster.inv` shows both lists; a test that reads only the first list sees a pistol "vanish".
+- Other characters' guns go through the same pairing at the level's start (an SMG, number 4, magazine 30).
+- A test that sets `holster.place_ms` to 0 must put 10000 back itself, also when it stops half way: with 0 a gun picked on the wheel waits for no holster and every "waits for a holster" check fails.
+- `dk_slots.py` ends with the 1911's magazine OUT (its quick-B check). A check of "B drops the magazine" run after it on the same pistol reads "no eject": start from a gun with its magazine in.
+- The first weapon asked for within seconds of the level going live can fail to come into the hand (once in nine runs: the assault rifle from the wheel). Wait about 20 s, or ask twice.
+- A picture of the open gun wheel: the simulator's own left-eye picture shows it; the wheel hangs 0.45 m in front of the standing head.
+- The frame rate standing still on the pier, pretend headset, with the recorder on: 61 to 66 eye pairs a second (119 to 134 game frames), read 80 s after the level is live.
+- Two full passes of the hand checks need a fresh start of the level each: after `dk_pair.py` the bag holds copies of each pistol.
+
+### Tool ideas
+- 2026-12-26: `dk_place.py --ready` that waits until the first weapon stays in the hand (take, wait, take again), so no check starts on the level's first seconds.
+- 2026-12-26: one runner that starts the level and runs `dk_refill.py`, `dk_pair.py`, `dk_dc.py`, `dk_slots.py` in the right order with a fresh start where needed.
