@@ -620,3 +620,12 @@ So the person can keep using the PC while a session drives the game. All of this
 - RG at the right hip with the hip's own gun not in the case does nothing; RG at the right shoulder puts the LEMI away and draws it again.
 - Tool idea: `zoneround.py` reads the well's distance once more after the magazine has gone in and calls that a miss; take the reading before the state changes.
 - Tool idea: `worldround.py scan` looks from head and hand height only, so it misses a railing 0.9 m high; add rays at 0.3 to 1.1 m.
+
+## 2026-12-26 (evening): robot run on the pretend headset, the church save
+
+- The mod's grip zones measure the PALM, about 5 cm beside the wrist joint. A robot hand steered by the wrist onto a small zone lands in a bigger neighbour; steer by the mod's own distance (`zones_state.json`, `hand_cm`) `[verified-live 2026-12-26]`.
+- The VR mode's `re8vr.right_hand_position_offset` and `right_hand_rotation_offset` hand out a VIEW of its numbers, not a copy: keep `Vector4f.new(...)` / `Quaternion.new(...)` copies before writing new ones. The right value on OpenXR is about 0.04 0.07 0.02.
+- The game's own quick-slot cross never came up for the robot (right stick in four directions, weapon changes by the holsters).
+- A long gun's magazine no longer leaves by B in the mod (from b319): the left hand docked on it, LG held, the left trigger.
+- The robot's shake (`puppet.py set wobble=0.012`) moves the hand's place only, it does not turn it.
+- Tool idea: `puppet.py` `save` loses the race when `glide` and `set` write at the same moment (a traceback, the glide stops); a short retry would cure it.
