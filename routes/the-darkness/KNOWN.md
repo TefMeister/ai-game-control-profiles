@@ -428,3 +428,9 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 ### Tool ideas
 - 2026-12-26: `dk_place.py --ready` that waits until the first weapon stays in the hand (take, wait, take again), so no check starts on the level's first seconds.
 - 2026-12-26: one runner that starts the level and runs `dk_refill.py`, `dk_pair.py`, `dk_dc.py`, `dk_slots.py` in the right order with a fresh start where needed.
+
+## Learned 2026-12-26 afternoon (every Darkness power, VR build b106)
+
+- **Every Darkness power and Darkness level 5 by a switch:** start with `DK_POWERS=1` or set the bridge's `give.powers 1` (testing only). In NY3_Mansion on the pretend headset it wrote three times in the level's first second and then stayed; no crash. Whether each power can be picked and used was not looked at yet.
+- `dk_vr_headset_mansion.ps1` in the build folder: the real headset, X (left hand) on the main menu jumps to NY3_Mansion with all 14 guns and the powers. `dk_ammo.py 2` then gives the long guns two spare magazines each.
+- **The save is one file per kind** (`Chapter1`, `Chapter2`, `Checkpoint`, `_profile`) in the Documents folder of the port; `Checkpoint` is rewritten the moment a level goes live, also after a level jump. Named copies are kept beside it in `_named-saves`.
