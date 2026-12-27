@@ -99,3 +99,17 @@ the newest save. **In play the pad's sticks did almost nothing from behind** (4 
 focus), and this profile has no bGamepadEnable line, so it is open whether the pad is off for play in this list or the
 game ignores it while not in front. The window close (WM_CLOSE by message) in play ended the game within seconds,
 nothing saved; Mod Organizer closed by itself after it.
+
+## 2026-12-27: a desk start that works (VR on the OpenXR Simulator, about a minute to play)
+
+`[verified-live 2026-12-27, n=8 starts]` unless said otherwise.
+- Order: VR Bench on for FalloutNV.exe, XR_RUNTIME_JSON set to the simulator's 32-bit file, then Mod Organizer with the test profile and its
+  `moshortcut://` for the game. The newest save loads by itself; the live connector's "wait until loaded" returns after 40 to 60 s.
+- Start the list's `tools/desk_windows.ps1` beside it: the flat window is black and as big as the monitor; the script keeps it small at the back.
+- Quiet spot for measuring: Capital Wasteland, player at (-11700, -16000, 13400), noon, god mode: two leafy trees and two pines in view, no enemies met.
+- **Never spawn a tree** through the connector (n=1, crashed at once); walk to one that is there already.
+- **Judge speed by the time the main thread works, not by the frame counter:** the simulator holds everything at 90. Connector: the sampling
+  profile, minus the samples that wait. One start in three read far too high: two starts at least for a number that decides something.
+- Never measure while another game runs in another window: both fall to about 30 frames a second.
+- The first picture after a start can be black while the headset picture is live: take a second one.
+- The console's quit ended the game in 6 s seven times out of eight today; once it froze (known from 2026-12-22): wait half a minute, then force-close.
