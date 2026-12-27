@@ -629,3 +629,9 @@ So the person can keep using the PC while a session drives the game. All of this
 - A long gun's magazine no longer leaves by B in the mod (from b319): the left hand docked on it, LG held, the left trigger.
 - The robot's shake (`puppet.py set wobble=0.012`) moves the hand's place only, it does not turn it.
 - Tool idea: `puppet.py` `save` loses the race when `glide` and `set` write at the same moment (a traceback, the glide stops); a short retry would cure it.
+
+## 2026-12-27 (robot run, pretend headset)
+
+- An empty revolver only clicks when the trigger is pulled: no bullet is made, so a shot counter stays. Load it by the robot's hands first (the breech round test), then shoot.
+- The bomb-at-the-left-hip check must be the FIRST test after a fresh start: any gun given before it takes the left hip's quick slot and the check then fails by its own rule.
+- The reload suite's first argument is a file name, not a folder.
