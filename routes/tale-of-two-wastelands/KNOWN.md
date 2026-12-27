@@ -112,4 +112,6 @@ nothing saved; Mod Organizer closed by itself after it.
   profile, minus the samples that wait. One start in three read far too high: two starts at least for a number that decides something.
 - Never measure while another game runs in another window: both fall to about 30 frames a second.
 - The first picture after a start can be black while the headset picture is live: take a second one.
-- The console's quit ended the game in 6 s seven times out of eight today; once it froze (known from 2026-12-22): wait half a minute, then force-close.
+- The console's quit is never clean here: seven times out of eight the game was gone in 6 s but by crashing on its way out (a crash log
+  and a dump each time, in the memory clean-up; known from 2026-12-22), once it froze: wait half a minute, then force-close. Nothing is
+  saved either way, so a crash log dated at the quit is not a new crash.
