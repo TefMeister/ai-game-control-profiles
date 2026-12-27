@@ -54,6 +54,10 @@ Only game facts: no paths, machine names or people.
 - 2026-12-27: the engine's own whole-frame graphics-card time can be read from the running game (a 32-bit count in the exe's data, 1e-07 s units; the mod repo's recon 2026-12-26c `gputime.py`). It keeps falling when the frame is held at the headset's pace, so use it for every A/B of a setting; frame time x card load under-reads big savings.
 - 2026-12-27: named save `very-beginning-car-park`, standing for 25 minutes twice with nobody playing: James was not hurt. Calm enough for long still measurements.
 
+- 2026-12-27: the game's helper threads write the NEXT frame's drawing lists while the current frame is still being finished. Anything that groups graphics commands by frame must follow each command list to the moment it is handed to the card (the queue's ExecuteCommandLists), not cut at the present call: a cut at present mixed two frames.
+- 2026-12-27: Direct3D clock marks (timestamp queries) put into the game's own command lists are accepted in play on the pretend headset (about an hour, no crash); the mod's step timer (sh2vr_gputimer.txt in the profile, build 200 and later) writes a table of every drawing step's time.
+- 2026-12-27: named saves standing unattended for 15 minutes each with nobody hurt: town-start-big-map, martins-street-savepoint, room-after-garage (pretend headset).
+
 ## What failed
 
 - 2026-11-06: UEVR attached about a minute after the Steam launch with the headset connected but not worn: UEVR's log stopped
