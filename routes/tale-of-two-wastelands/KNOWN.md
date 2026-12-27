@@ -115,3 +115,19 @@ nothing saved; Mod Organizer closed by itself after it.
 - The console's quit is never clean here: seven times out of eight the game was gone in 6 s but by crashing on its way out (a crash log
   and a dump each time, in the memory clean-up; known from 2026-12-22), once it froze: wait half a minute, then force-close. Nothing is
   saved either way, so a crash log dated at the quit is not a new crash.
+
+## 2026-12-27 evening: levelling, saving and hits through the live connector
+
+`[verified-live 2026-12-27, n=2 starts]` unless said otherwise.
+- **Save and load:** the console command refuses `save` and `load`; use the connector's test-save tool. Its save says "failed" after a minute although the game wrote it: the game
+  writes into its own Saves folder under the profile's name, the tool looks in the profile's `saves` folder. Copy the `.fos` AND the `.nvse` across, then its load works. It refuses while a menu is open,
+  and its load waits for ever while a screen pops up after the load: close the screen and it answers.
+- **Level up:** `player.AdvLevel` opens the level-up page at once. Close it by the connector's "close" when the points do not matter.
+- **Points by hand:** skill row `LUM_SkillList/<Skill>/LUM_Template_RightArrow`, then `LUM_ButtonRect/LUM_ContinueButton`; SPECIAL screen `CGM_ItemList/CGM_Attribute/CGM_Template_RightArrow`,
+  `CGM_ButtonRect/CGM_DoneButton`. With rows of the same name the click takes the first (Unarmed, Luck). A perk is found by its text.
+- A perk given by console while the level-up page is open does not change that page's list.
+- **Hits on order:** `<ref>.FireWeapon <weapon>` on a restrained actor shoots at once, grenades too (`WeapGrenadeFrag`, `WeapGrenadePlasma`); a raider told to throw did not in 15 s.
+- An armor's full condition: `GetHealth <armor's editor id>` as an expression; big numbers come back rounded, so ask for one or two at a time.
+- Test jumps: one cell at a time is safe, two at once crash the VR mod. Places to jump to by name: Jacobstown, Goodsprings, RobberCamp, Campground01, HiddenValley, OasisTrees. A fresh jump in the flat
+  profile brings 12 add-on messages first.
+- `TogglePipBoyLight 1` did not switch the light on (n=1).
