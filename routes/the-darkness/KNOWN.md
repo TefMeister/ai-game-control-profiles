@@ -442,3 +442,7 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 - **Reserve for tests:** the bridge's `reload.set_mags N` gives a rifle or shotgun N spare magazines; pistols, SMG, revolver and Mauser need a second gun of their kind (`give.select 0`, then `give.item N`; take the wanted gun again afterwards).
 - `dk_reload_all.py g3 g5 g2 g4 g1 g8 g15 g16` runs the whole reload per gun; an automatic gun fires two or three rounds per tap.
 - The no-damage cheat through the pause menu's doorway did not go in from the pretend controllers (`dk_god.py`).
+
+- **2026-12-27: NY3_Mansion goes from daylight to night by itself**: sunset about a minute after the level is live, dark by about two minutes (seen on four level starts). Anything that needs daylight (a picture, a daylight measurement) has to be done in the first minute; the dark needs only a wait. One start in five put the player on the boat ride (the arrival) instead of on the beach.
+- 2026-12-27: the game window's own picture is still pure black on the pretend headset; the OpenXR Simulator's capture works (left eye, or both eyes as a red/cyan picture; never the right eye alone).
+- 2026-12-27: a magazine taken from the hip and dropped leaves that gun with its magazine out until it is loaded again (the reload state is kept per gun), also across weapon switches. A test that needs a gun that fires should run before any test that only takes magazines, or restart the level.
