@@ -446,3 +446,13 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 - **2026-12-27: NY3_Mansion goes from daylight to night by itself**: sunset about a minute after the level is live, dark by about two minutes (seen on four level starts). Anything that needs daylight (a picture, a daylight measurement) has to be done in the first minute; the dark needs only a wait. One start in five put the player on the boat ride (the arrival) instead of on the beach.
 - 2026-12-27: the game window's own picture is still pure black on the pretend headset; the OpenXR Simulator's capture works (left eye, or both eyes as a red/cyan picture; never the right eye alone).
 - 2026-12-27: a magazine taken from the hip and dropped leaves that gun with its magazine out until it is loaded again (the reload state is kept per gun), also across weapon switches. A test that needs a gun that fires should run before any test that only takes magazines, or restart the level.
+
+- **2026-12-27: check the game is on the pretend headset before trusting a start.** If VR Bench's start is refused (for
+  instance while the game played before is still letting go), the game starts on the real headset's runtime and takes no
+  pretend presses: every `pad` line in its log reads `buttons=0x0000` and the level jump is not taken. Close it and start again.
+- 2026-12-27: a helper script that imported `dk_try.py` used to switch VR Bench off when it ended, under a game kept running
+  (`dk_place.py --keep`): sticks and presses then did nothing while the head still moved. Fixed the same day (`dk_try.arm()`).
+- 2026-12-27: the simulator's own capture shows both eyes only while its red/cyan preview is on; that preview costs frame
+  rate, so switch it off before measuring. The window picture (`take_shot`) came back all black twice in NY3_Mansion.
+- 2026-12-27: the body-turn check: put the pretend head 60 degrees to the side (yaw 1.047, radians, + = left) and read
+  `body.off` / `body.turned`; a left stick push of 0.5 back for a second is a safe walk on the mansion's beach.
