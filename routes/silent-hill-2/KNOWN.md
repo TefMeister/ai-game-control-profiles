@@ -918,3 +918,10 @@ Only game facts: no paths, machine names or people.
 - A timing that reads exactly 13.90 has hit the headset's pace: the saving may be larger than it shows.
 - Two settings that make the game slower or stutter when flipped live: `r.LumenScene.Radiosity 0` and
   `r.Lumen.ScreenProbeGather.IntegrationTileClassification 0`.
+
+## Learned 2026-12-27 (pretend headset at the real headset's pixel count, full-size pictures)
+
+- The pretend headset draws near the real headset's size with `OpenXR_ResolutionScale=1.420000` in the VR injector's config.txt, written with the game closed (2044 x 2249 an eye; 1.46 is refused: both eyes side by side may be 4096 across). Put 1.000000 back afterwards. The car park then reads 14 to 15 ms a frame, like the real headset.
+- The simulator's own capture only photographs its preview window, and with Windows' display scaling on it shrinks that window (1769 x 728) and sets `zoom_scale` back to 1.0 at every start, whatever settings.json said: single dots cannot be judged there. Use the mod's own picture tool instead: `1.0 out` in sh2vr_eyeshot.txt (build b202 on) saves the finished left-eye picture at full size; the mod repo's recon/2026-12-26c-breakdown/outshot.py does it, with `--pitch` and `--move` (the head swinging, the picture taken as it passes the middle).
+- The frame time's base wanders between about 14.0 and 15.2 ms at the car park within one run for no known reason: compare only A/B/A readings taken close together.
+- Tool ideas: a State-o-matiC or VR Bench "full-size eye picture" that works for any UEVR game the same way (the picture handed back by the upscaler); the simulator's zoom and window size should survive a start.
