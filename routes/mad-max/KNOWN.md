@@ -33,9 +33,14 @@ Read this before launching. Full detail with confidence tags: `profiles/mad-max.
 - Numpad hotkeys need **NumLock on**, or they arrive as navigation keys.
 - Settings live in `settings.ini` beside the exe (read at start; edit with the game closed, back it up first).
   Music=0, MotionBlur=0 are set. HQDof=0 does NOT remove the cockpit near blur.
-- 2026-12-28: the pad's sticks work with another window in front (left stick walks Max, right stick turns the camera).
-- 2026-12-28: in the parked car the pad's right stick does not turn the camera (9 s at full stick). R gets Max out when the game
-  window is in front (often on the second press); getting back in failed three times (R or pad Y near the front wheel or the door).
+- 2026-12-28 (corrects two lines of the same day): **the game takes the pad only while its window is the active one**; with
+  another window in front the sticks, triggers and buttons do nothing. The active game also takes every mouse movement, wherever
+  the pointer is. The VR mod since build 19 lifts both: the pad always works, the desktop's mouse and keyboard only count in front.
+- **Pad:** A = title and menu select; **hold Y (about 1.6 s)** = into the car while FACING the door (the prompt shows), and out of it;
+  right trigger = throttle, left trigger = brake; right stick turns the camera on foot, in the parked and in the moving car (a half
+  turn in about 1.8 s).
+- **Start without touching the desktop:** `title-to-seated-by-pad.json`, with the pretend pad plugged in first (`backstage.py pad serve`;
+  the route does that itself only when it starts the game too). Never press R by keyboard: it brings the game in front and leaves it there.
 
 ## Widening the game's view (Video Mode)
 
