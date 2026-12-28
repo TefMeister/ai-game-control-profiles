@@ -15,6 +15,8 @@ Read this before launching. Full detail with confidence tags: `profiles/mad-max.
 - 2026-12-28: the world is up about 3 minutes after the launch (title about 40 s, then the load). Getting out of the buggy: R, with the game in front; the press is often lost the first time, so check and press again. A key sent to the window in the background does nothing, and Y, B or X on a pretend Xbox pad (short or held 1.6 s) did not get Max out either.
 
 ## Controls that work (keyboard, scancode SendInput)
+- 2026-12-28, pad on foot: **LB held = aim, Max draws the shotgun into his right hand** (about 0.6 s); X = punch; B = quick draw / dodge (a shot can follow, it
+  costs a shell); LT held = fighting stance, he turns on the spot; Y held = get out of the car. All of it worked with the game behind other windows.
 - 2026-12-17: **Route `title-to-on-foot.json`** (Menu-o-matiC `run`): waits for PRESS ANY BUTTON, Enter, waits for RESUME GAME highlighted, 2 s pause (an Enter straight away was swallowed once), Enter, 80 s for the world (60 s was too short once: the R was lost and Max stayed in the buggy), R out of the buggy, 4 s, NUMPAD6 (the VR mod's 3D). Two full replays reached the world.
 - 2026-12-17: **Do not use x64dbg hardware breakpoints on Mad Max**: attaching worked, but the first hardware write breakpoint ended the game (STATUS_SINGLE_STEP not handled). Reading and writing its memory from outside (ReadProcessMemory / WriteProcessMemory) is fine.
 - 2026-12-17: Walking with VR Bench: its left stick (input.json, `stick` on the left hand) walks Max through the VR mod's pad (Max walked about 25 m in 10 s); keyboard W/A/S/D would also move the simulator's head.
