@@ -63,6 +63,9 @@ Pause (Esc) -> Down x7 to CAPTURE MODE (verify) -> Enter -> R (Video Mode) -> cl
 (CONTINUE). Click points are client coordinates at 784x561. In 2026-10-15 this gave 116.9 degrees; in 2026-09-08 the
 same route gave about 157.
 - 2026-12-28: without any menu: `dropzone/global/global_cameras.blo` beside the exe is loaded in place of the game's own camera list (each camera has a `fov`, degrees up and down). The same file straight in `dropzone/` is ignored. It decides the view while driving; on foot the camera-shake clips (`animations/cameras/sk999/sk999_cmbt_shake_*.ban`) carry an angle of their own that wins.
+- 2026-12-28: a camera set wider than 90 degrees up and down shows 180 minus that angle while the game glides to the next camera (130 becomes 50): set the
+  `time` of the `CCameraTransition` records to 0 in the same file and it cuts instead. Camera clips (`dropzone/animations/cameras/sk999/<name>.ban`) work the same way.
+- 2026-12-28: D-pad down opens AND closes the binoculars (B does not close them); up, left and right do nothing at the save spot.
 
 ## Leaving
 
