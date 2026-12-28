@@ -456,3 +456,15 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
   rate, so switch it off before measuring. The window picture (`take_shot`) came back all black twice in NY3_Mansion.
 - 2026-12-27: the body-turn check: put the pretend head 60 degrees to the side (yaw 1.047, radians, + = left) and read
   `body.off` / `body.turned`; a left stick push of 0.5 back for a second is a safe walk on the mansion's beach.
+
+## Learned 2026-12-28 (hands, the body and shots on the pretend headset)
+
+- **Seeing the hands:** both held low in front, the head pitched -40 (from the side) or -75 (from above); from behind the sleeve hides them.
+- **Seeing the body from outside:** the fly camera (`evp.json` kept saying fly), the head put back to z 0.2, y 1.2, pitch -20 shows Jackie's back.
+  His coat covers the legs from every side tried.
+- NY3_Mansion is bright for about a minute after it is live: pictures of the body go first. Later ones need brightening.
+- **A value the bridge "does not know" although the build has it = its table is full:** the bridge's `info` now says `vars_refused`.
+- The bridge serves one caller at a time: keep one connection and do every `get` and `set` through it.
+- A gun already carried and full answers "0 given" to `give.item`: ask for it by its number (`holster.want_uid`) instead.
+- With the pretend controller held level (pitch 0) a pistol's barrel points DOWN; the scripts that shoot ahead pitch the hand up 60.
+- The simulator's own picture works at night; a picture of its window sometimes comes out black.
