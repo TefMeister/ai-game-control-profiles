@@ -480,3 +480,4 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 - A firing test runs the gun dry, and a dry gun looks like a gun that does not fire: refill first.
 - The reload button swaps pistols in some states; the journal's pages turn with either stick; the weapon wheel opens round the hand that pressed (since b139).
 - For level shots with the scripts that take the hand's pitch in degrees, 85 is level.
+- 2026-12-28: the window tool measures 2240 x 1260 for this game on a screen set to 175 percent: that IS the 1280 x 720 window, not a wrong size.
