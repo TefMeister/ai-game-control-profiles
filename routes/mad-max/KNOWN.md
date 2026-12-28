@@ -34,6 +34,8 @@ Read this before launching. Full detail with confidence tags: `profiles/mad-max.
 - Settings live in `settings.ini` beside the exe (read at start; edit with the game closed, back it up first).
   Music=0, MotionBlur=0 are set. HQDof=0 does NOT remove the cockpit near blur.
 - 2026-12-28: the pad's sticks work with another window in front (left stick walks Max, right stick turns the camera).
+- 2026-12-28: in the parked car the pad's right stick does not turn the camera (9 s at full stick). R gets Max out when the game
+  window is in front (often on the second press); getting back in failed three times (R or pad Y near the front wheel or the door).
 
 ## Widening the game's view (Video Mode)
 
