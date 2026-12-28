@@ -41,6 +41,12 @@ Read this before launching. Full detail with confidence tags: `profiles/mad-max.
   turn in about 1.8 s).
 - **Start without touching the desktop:** `title-to-seated-by-pad.json`, with the pretend pad plugged in first (`backstage.py pad serve`;
   the route does that itself only when it starts the game too). Never press R by keyboard: it brings the game in front and leaves it there.
+  Its `title` picture only sometimes matches (the title's background changes from start to start; stuck twice on 2026-12-28). What always
+  worked (10 starts): from about 35 s after the launch press A every 3 s until the car is there; RESUME GAME stands first, and A is
+  harmless while it loads.
+- **Only the first pad counts.** A second pretend pad is number two and the game ignores it: unplug the one used for the start first.
+- **The buggy is right-hand drive:** the prompt to get in shows only at the driver's door (the side where Max gets out), with his body
+  facing the car; looking at it is not enough, and the passenger's door does nothing.
 
 ## Widening the game's view (Video Mode)
 
@@ -61,6 +67,9 @@ same route gave about 157.
 - 2026-11-27: One launch went past the title straight into LOAD GAME's autosave list with no key sent by us (the mouse pointer was resting over the menu from earlier work). On that list F = DELETE SAVE GAME. Esc backed out safely. Move the pointer off the game window before the title, and screenshot before every key there.
 
 - The car is the save spot's starting state; nothing hostile nearby.
+- **A cliff about 280 m north-east of the save spot** (near -2700, 6815), with deadly gas below: driving blind for 15 s from the start ended
+  in GAME OVER there (2026-12-28). CONTINUE (A) puts Max back in the car at the save spot. A drive script should brake when the car is
+  more than about 170 m out or loses 4 m of height in half a second, and back up when it stands still: wrecks and a fence stand near the start.
 - Window is 784x561 client area, desktop untouched.
 - **Direct start** (for headset-link tests): run `MadMax.exe` from its folder with a `steam_appid.txt` holding
   `234140` beside it (Steam running). Started through Steam's launcher, the Steam overlay loops our headset link and
