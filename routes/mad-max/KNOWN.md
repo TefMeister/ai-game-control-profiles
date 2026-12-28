@@ -17,6 +17,12 @@ Read this before launching. Full detail with confidence tags: `profiles/mad-max.
 ## Controls that work (keyboard, scancode SendInput)
 - 2026-12-28, pad on foot: **LB held = aim, Max draws the shotgun into his right hand** (about 0.6 s); X = punch; B = quick draw / dodge (a shot can follow, it
   costs a shell); LT held = fighting stance, he turns on the spot; Y held = get out of the car. All of it worked with the game behind other windows.
+- 2026-12-28, more of the pad on foot: **D-pad down = binoculars** (they come up in his right hand, then the zoomed view; again D-pad down puts them away);
+  D-pad up = the canteen's icon only (health was full); A held with the stick = sprint; RB = a kick; left stick click = the region's info panel; right stick
+  click and A alone = nothing seen. No crouch button found. Getting in from the save spot in first person: look about 95 degrees left, then steps of 0.13 s until the prompt "[HOLD] ENTER VEHICLE" shows (a dark round button at 43 % across, 92 % down); a longer step glides past the spot and Y then does nothing. Hold Y 1.8 s.
+- 2026-12-28: **the VR mod's own test pad** (`tools/testpad.py` in the mod's source, shared memory `madmax_vr_test_pad`) gives the sticks and buttons to the
+  game alone. Use it instead of a Windows-wide pretend pad: that one is heard by every program, and a terminal in front opened three empty tabs from its
+  presses the same day.
 - 2026-12-17: **Route `title-to-on-foot.json`** (Menu-o-matiC `run`): waits for PRESS ANY BUTTON, Enter, waits for RESUME GAME highlighted, 2 s pause (an Enter straight away was swallowed once), Enter, 80 s for the world (60 s was too short once: the R was lost and Max stayed in the buggy), R out of the buggy, 4 s, NUMPAD6 (the VR mod's 3D). Two full replays reached the world.
 - 2026-12-17: **Do not use x64dbg hardware breakpoints on Mad Max**: attaching worked, but the first hardware write breakpoint ended the game (STATUS_SINGLE_STEP not handled). Reading and writing its memory from outside (ReadProcessMemory / WriteProcessMemory) is fine.
 - 2026-12-17: Walking with VR Bench: its left stick (input.json, `stick` on the left hand) walks Max through the VR mod's pad (Max walked about 25 m in 10 s); keyboard W/A/S/D would also move the simulator's head.
@@ -62,7 +68,7 @@ same route gave about 157.
 
 - Quickest clean exit: a normal window close message; the process is gone in ~2-4 s.
 - Menu route: Esc, Down x3 to EXIT TO MAIN MENU (verify), Enter, Enter; then Down x7 to EXIT GAME (verify), Enter.
-- 2026-12-28: the first window close is sometimes not taken while the world is still loading; a second one a few seconds later was (3 times).
+- 2026-12-28: the first window close is sometimes not taken while the world is still loading; a second one a few seconds later was (3 times). The same once in play: ask again every few seconds until the process is gone.
 
 ## Hazards
 
