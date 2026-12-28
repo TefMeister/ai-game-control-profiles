@@ -12,6 +12,7 @@ Read this before launching. Full detail with confidence tags: `profiles/mad-max.
    Title reads PRESS ANY BUTTON: Enter.
 3. Main menu: RESUME GAME is highlighted (orange). **NEW GAME is directly below it: verify the highlight.** Enter.
 4. ~90 s to a playable world.
+- 2026-12-28: the world is up about 3 minutes after the launch (title about 40 s, then the load). Getting out of the buggy: R, with the game in front; the press is often lost the first time, so check and press again. A key sent to the window in the background does nothing, and Y, B or X on a pretend Xbox pad (short or held 1.6 s) did not get Max out either.
 
 ## Controls that work (keyboard, scancode SendInput)
 - 2026-12-17: **Route `title-to-on-foot.json`** (Menu-o-matiC `run`): waits for PRESS ANY BUTTON, Enter, waits for RESUME GAME highlighted, 2 s pause (an Enter straight away was swallowed once), Enter, 80 s for the world (60 s was too short once: the R was lost and Max stayed in the buggy), R out of the buggy, 4 s, NUMPAD6 (the VR mod's 3D). Two full replays reached the world.
@@ -32,6 +33,7 @@ Read this before launching. Full detail with confidence tags: `profiles/mad-max.
 - Numpad hotkeys need **NumLock on**, or they arrive as navigation keys.
 - Settings live in `settings.ini` beside the exe (read at start; edit with the game closed, back it up first).
   Music=0, MotionBlur=0 are set. HQDof=0 does NOT remove the cockpit near blur.
+- 2026-12-28: the pad's sticks work with another window in front (left stick walks Max, right stick turns the camera).
 
 ## Widening the game's view (Video Mode)
 
@@ -39,11 +41,13 @@ Pause (Esc) -> Down x7 to CAPTURE MODE (verify) -> Enter -> R (Video Mode) -> cl
 -> click FIELD OF VIEW (85,174) -> click the > arrow (272,189) about 45 times -> Enter (BEGIN SESSION) -> Enter
 (CONTINUE). Click points are client coordinates at 784x561. In 2026-10-15 this gave 116.9 degrees; in 2026-09-08 the
 same route gave about 157.
+- 2026-12-28: without any menu: `dropzone/global/global_cameras.blo` beside the exe is loaded in place of the game's own camera list (each camera has a `fov`, degrees up and down). The same file straight in `dropzone/` is ignored. It decides the view while driving; on foot the camera-shake clips (`animations/cameras/sk999/sk999_cmbt_shake_*.ban`) carry an angle of their own that wins.
 
 ## Leaving
 
 - Quickest clean exit: a normal window close message; the process is gone in ~2-4 s.
 - Menu route: Esc, Down x3 to EXIT TO MAIN MENU (verify), Enter, Enter; then Down x7 to EXIT GAME (verify), Enter.
+- 2026-12-28: the first window close is sometimes not taken while the world is still loading; a second one a few seconds later was (3 times).
 
 ## Hazards
 
