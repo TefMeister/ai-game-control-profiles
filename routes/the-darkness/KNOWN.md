@@ -468,3 +468,15 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 - A gun already carried and full answers "0 given" to `give.item`: ask for it by its number (`holster.want_uid`) instead.
 - With the pretend controller held level (pitch 0) a pistol's barrel points DOWN; the scripts that shoot ahead pitch the hand up 60.
 - The simulator's own picture works at night; a picture of its window sometimes comes out black.
+
+## Learned 2026-12-28 evening (guns, wheel, journal and frame rate on the pretend headset, VR builds b121 to b150)
+
+- NY3_Mansion's opening is loud and scripted for about 14 seconds: measure sounds and hands after it.
+- NY1_Chinatown starts in the station, at the foot of the stairs: left stick forward for 3 to 4 seconds and you stand in the open street,
+  the heaviest place seen so far (a good spot for a frame-rate check). Enemies shoot there: type the no-damage cheat first
+  (`cmd_forced(godmode)` through the pause menu, needs the developer menu switched on at the start). Killed = back at the foot of the stairs after a load.
+- The rate counter that counts drawn hands stands still in films, loads and deaths: a window that reads 0 is one of those, not a freeze.
+- The pretend headset never goes over 90 pictures a second: a build that reads 90 may have room left, look at the threads' and the card's load.
+- A firing test runs the gun dry, and a dry gun looks like a gun that does not fire: refill first.
+- The reload button swaps pistols in some states; the journal's pages turn with either stick; the weapon wheel opens round the hand that pressed (since b139).
+- For level shots with the scripts that take the hand's pitch in degrees, 85 is level.
