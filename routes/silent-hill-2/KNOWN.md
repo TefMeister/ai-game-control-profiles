@@ -14,6 +14,8 @@ Only game facts: no paths, machine names or people.
 - 2026-10-24: Keys reach the game both by PostMessage to its window and by SendInput with the window in front.
 - 2026-12-22: sh2vr b163 and later answers on the MCP Game Bridge's named pipe (mcp-game-bridge-<process id>): the mod's tuning values (arms.*, holster.*, fly.*, evp.*) can be listed, read and set while the game runs, with no window focus; the mod repo's tools/sim/bridge.py does it.
 - 2026-12-22: Items by the connector: the pawn's Items component (class SHCharacterPlayItemsComponent) has CollectItem(ItemDataRowName, ItemQuantity, AddNewItemFlag): 'Pistol' 1 gives the handgun (it arrives empty), 'HandgunAmmo' 30 gives rounds. It also has SHDebug_Character_Items_GiveAllWeapons / GiveAllItems / UnlimitedAmmo (not run yet).
+- 2026-12-29: the flashlight on the pretend headset: post the key F to the game's window (quietkey.py), 28 of 28; its light is the field LightMain of the Flashlight_BP_C in the level, 13.4 on and 0 off with the mod.
+- 2026-12-29: walking on the pretend headset: VR Bench switched on BEFORE the start (vrbench.py start <exe>), then its left stick; without it neither its stick nor the connector's pad moves James (the garage, 100 s lost).
 
 ## Save spot
 
@@ -57,6 +59,7 @@ Only game facts: no paths, machine names or people.
 - 2026-12-27: the game's helper threads write the NEXT frame's drawing lists while the current frame is still being finished. Anything that groups graphics commands by frame must follow each command list to the moment it is handed to the card (the queue's ExecuteCommandLists), not cut at the present call: a cut at present mixed two frames.
 - 2026-12-27: Direct3D clock marks (timestamp queries) put into the game's own command lists are accepted in play on the pretend headset (about an hour, no crash); the mod's step timer (sh2vr_gputimer.txt in the profile, build 200 and later) writes a table of every drawing step's time.
 - 2026-12-27: named saves standing unattended for 15 minutes each with nobody hurt: town-start-big-map, martins-street-savepoint, room-after-garage (pretend headset).
+- 2026-12-29: New Game, waiting 9 s or more at 'press any button to play', could end the game at the first frame of the opening scene (the engine's own end-of-frame loop; about 3 in 10 on the pretend headset). Guarded in the mod since b211: the log says 'endwalk: ... walked past' for each time.
 
 ## What failed
 
