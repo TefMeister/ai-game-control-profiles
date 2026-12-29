@@ -60,6 +60,7 @@ Only game facts: no paths, machine names or people.
 - 2026-12-27: Direct3D clock marks (timestamp queries) put into the game's own command lists are accepted in play on the pretend headset (about an hour, no crash); the mod's step timer (sh2vr_gputimer.txt in the profile, build 200 and later) writes a table of every drawing step's time.
 - 2026-12-27: named saves standing unattended for 15 minutes each with nobody hurt: town-start-big-map, martins-street-savepoint, room-after-garage (pretend headset).
 - 2026-12-29: New Game, waiting 9 s or more at 'press any button to play', could end the game at the first frame of the opening scene (the engine's own end-of-frame loop; about 3 in 10 on the pretend headset). Guarded in the mod since b211: the log says 'endwalk: ... walked past' for each time.
+- 2026-12-29: our own snapshots (sh2vr_eyeshot.txt) made the right eye black for one frame each, up to b211: never take one while light is judged on such a build. Cured in the source after b211 (a compute step).
 
 ## What failed
 
@@ -126,6 +127,7 @@ Only game facts: no paths, machine names or people.
 - Turning the headset off while UEVR is attached closes the game (the VR session is lost): finish the test first.
 
 - 2026-12-22: a working "turn the view" for unattended real-headset runs (find what holds the view's yaw; the rotation offset is written back or not used).
+- 2026-12-29: does the picture flash? record the window (obs-rec.py), then flashscan.py (each frame against its neighbours, 32 x 18 tiles) and snapscan.py (stretches of one clip compared); starts.py lists every start of a day with its length and what the crash guards logged. All in the project's dev-archive/recon/2026-12-29-b210-alone.
 ## Learned 2026-10-29
 
 - Launch for a headset-less run: the exe with XR_RUNTIME_JSON = the OpenXR Simulator's json, SteamAppId and
