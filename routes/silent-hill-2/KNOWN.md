@@ -930,3 +930,18 @@ Only game facts: no paths, machine names or people.
 - Two starts in a row ran at 19 to 21 ms a frame with the card only 78 % busy (2026-12-27 11:05 to 11:15): something else on the PC; check the frame against the card load before trusting a timing run.
 - CORRECTION 2026-12-27 12:20: the game takes its menu levels from GameUserSettings.ini (the GFXSettings line), not from PlayerProfile.sav; the profile is written FROM the ini at a start. profile_set.py changes both since then. Check a menu change took by comparing console variables (cvardiff.py), not by the file.
 - Outside tools on the pretend headset (2026-12-27): OFXR-Bridge's tray app writes its live numbers to its status.json in the local app data (drawn and shown frames a second, delay): read that instead of a picture. Cheeky Foveated DLSS is off until its data/cheeky.txt says `disableMod=0`; its OpenXR layer installs PC-wide and its uninstaller needs a Yes click.
+
+## Learned 2026-12-28 and 29 (real headset, the whole road and town)
+
+- A start counts as up only after 150 s: ten crashes in the level-streaming code all came 136 to 141 s after the program's start, wherever James stood.
+- After a load the main menu's Continue takes about 80 s to play; `alive:` with `pawn yes` in the mod's log is play, the menu says `pawn none`.
+- The town's outer parts load only after the big-map cutscene; asked by name (`Class /Script/Engine.Level`) they answer "loaded" but not "visible" before it.
+- A jump by coordinates of more than 100 m can freeze the game for some seconds; walk or jump in steps.
+- The garage on the road to town: James at (21022, 30818, -339), a station wagon and a narrow window; named save `road-sawmill-gate` starts just past it.
+- The kitchen with the cupboard glass: (-8122, 29859), view yaw -81. The flower shop's corner pane: (3910, 50083), yaw -38.
+- The picture size (`r.ScreenPercentage`) falls back to 58 at a load until the settings file is written again.
+- The mod's own eye pictures (`eyeshot`) can probably be SEEN in the headset as a faint flashing when taken in bursts: none while a person judges light.
+- Building the mod while the game runs slows the game to about 30 pictures a second, even at low priority: not while a person plays.
+- Tools in the mod repo, recon folders of 2026-12-28: `startreal.sh` (real headset, named save), `roadwalk.py`, `glasstest.py` (sets of settings, picture against picture),
+  `flashwatch.py` (only looks: a series now and after every change of the quality rows).
+- Tool idea: a "hands off" switch that all of a session's tools obey while a person is playing (no pictures, no builds, no settings).
