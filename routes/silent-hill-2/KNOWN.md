@@ -950,3 +950,14 @@ Only game facts: no paths, machine names or people.
 - Tools in the mod repo, recon folders of 2026-12-28: `startreal.sh` (real headset, named save), `roadwalk.py`, `glasstest.py` (sets of settings, picture against picture),
   `flashwatch.py` (only looks: a series now and after every change of the quality rows).
 - Tool idea: a "hands off" switch that all of a session's tools obey while a person is playing (no pictures, no builds, no settings).
+
+## Learned 2026-12-29 (pretend headset: making an enemy, the room after the first enemy)
+
+- NO god mode through the connector: `SHDebug_Character_Health_GodMode`, `..._CantTouchThis` and `..._NotEverybodyHurts` on the health part did nothing that could be shown, and a woken mannequin killed James in 18 s with "god" toggled. `ReceiveDamage` on the health part with no damage object does not hurt him either, so it proves nothing as a test. What works for an unattended look: write the health part's `HealthValue` back to 100 a few times a second (the mod repo's recon 2026-12-29c `guard.py`), proven by lowering it by hand first.
+- A woken mannequin (its controller's `EnableBehaviorTree`) with James within a few metres taunts, screams and attacks by itself, 20 to 25 a hit; out of reach it walks back to its spawner. Asleep (`DisableBehaviorTree`) it stands dead still.
+- The connector cannot hand a CLASS to the game: a function with a class parameter (`BeginDeferredActorSpawnFromClass`) and a write to a class field are both refused ("Unsupported property type: ClassProperty"); soft class references too. Its memory write (POST `explorer/memory`, address + hex bytes) can write the pointer instead; a class's address comes from `explorer/type`. Its Lua has no struct maker (`StructObject`), only `call_function` / `process_event`.
+- Blueprint classes answer `explorer/type` only by their whole name: `BlueprintGeneratedClass /Game/.../X.X_C`. In Git Bash a `/Game/...` argument is turned into a Windows path: set `MSYS2_ARG_CONV_EXCL="*"` first.
+- The connector's `screenshot` hands back the picture as text; save it to a file and look at the file (recon 2026-12-29c `mq.shot`, `look.py` turns the pretend head and saves one picture per direction, `sheet.py` puts them on one sheet, `rays.py` maps a room's heights and walls with rays).
+- The room after the first enemy (med box on the desk): desk top at z 90 around -10055 30700, floor 14, the squeeze gap at -9968 30330; James put at -9990 30520 111 stands inside it. `first-encounter-autosave-a` starts 9 m east of it; a jump there by coordinates is fine.
+- After James dies: any button at "You died" (a posted Enter), about 10 s later he stands at the autosave again and everything made by hand is gone.
+- Tool ideas: a "keep him alive" switch in the mod itself for unattended runs (health held, one log line per hit), so no outside guard is needed; `look.py` / `rays.py` / `sheet.py` belong in the toolkit for every UEVR game on the pretend headset.
