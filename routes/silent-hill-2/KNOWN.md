@@ -961,3 +961,17 @@ Only game facts: no paths, machine names or people.
 - The room after the first enemy (med box on the desk): desk top at z 90 around -10055 30700, floor 14, the squeeze gap at -9968 30330; James put at -9990 30520 111 stands inside it. `first-encounter-autosave-a` starts 9 m east of it; a jump there by coordinates is fine.
 - After James dies: any button at "You died" (a posted Enter), about 10 s later he stands at the autosave again and everything made by hand is gone.
 - Tool ideas: a "keep him alive" switch in the mod itself for unattended runs (health held, one log line per hit), so no outside guard is needed; `look.py` / `rays.py` / `sheet.py` belong in the toolkit for every UEVR game on the pretend headset.
+
+## Learned 2026-12-29 (afternoon, pretend headset: waking, taking, shooting, saving)
+
+- A load test in 8 seconds: `SHGameInstance.ReloadGame` saves the state and comes back from it. From one save to another in 23 seconds: `BackToMainMenu`, swap the slot files, `ContinueGame`. Some faults show only at a fresh start of the program (about 100 s), so end with one.
+- After a death the screen says "YOU DIED, press any button to play": A goes on.
+- The pretend headset's buttons reach the game only with VR Bench switched on BEFORE the start.
+- A loose item: A takes it, X leaves the close-up; in a fight there is no close-up, one A takes the thing at once.
+- The game's camera manager is not the head (it stands about 1 m behind James and does not turn with the head).
+- `GetItemCount` / `CollectItem` take `ItemDataRowName` (`Pistol`, `HandgunAmmo`, `Syringe`).
+- The mannequin hurt by the dev command dies standing; shot with bullets it falls.
+- After a crash the game's crash reporter window stays open and can hold the mod's file: close it before installing.
+- Once the game froze at the splash while UEVR hooked in (120 s, then its own error); the next start went through.
+- The robot's step files are written for the head looking straight ahead: set the head to 0 first, or the hand finds the back instead of the hip.
+- `BeginDeferredActorSpawnFromClass`, then `bSaveGame` off, then `FinishSpawningActor`: the thing never goes into a save.
