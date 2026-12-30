@@ -975,3 +975,7 @@ Only game facts: no paths, machine names or people.
 - Once the game froze at the splash while UEVR hooked in (120 s, then its own error); the next start went through.
 - The robot's step files are written for the head looking straight ahead: set the head to 0 first, or the hand finds the back instead of the hip.
 - `BeginDeferredActorSpawnFromClass`, then `bSaveGame` off, then `FinishSpawningActor`: the thing never goes into a save.
+
+## Learned 2026-12-30
+
+- From mod build b217 on the picture size (`r.ScreenPercentage`) is held at the value in `sh2vr_devcvars.txt`: a test that changes it writes it in that FILE (the last line of a name counts); set through the connector or the console it is put back within a second.
