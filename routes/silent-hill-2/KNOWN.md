@@ -979,3 +979,9 @@ Only game facts: no paths, machine names or people.
 ## Learned 2026-12-30
 
 - From mod build b217 on the picture size (`r.ScreenPercentage`) is held at the value in `sh2vr_devcvars.txt`: a test that changes it writes it in that FILE (the last line of a name counts); set through the connector or the console it is put back within a second.
+- Walking or looking round by script on the real headset: `sh2vr_turn.txt` "<yaw> 0 <degrees to each side> <degrees a second>" turns the view steadily (b218 on); the controllers asleep, James's sleeves
+  hang in the view between a turn of about 120 and 270 degrees: look the other way.
+- The finished left-eye picture is the first 2112 columns of the snapshot "out", whatever the picture size; what lies right of it is not an eye.
+- The flashlight in the prison save is ON after a load; F switches it off. The town saves have none.
+- `menuload.py` (another named save without a restart, about 25 s) works on the real headset too.
+- The crash some time after a start comes at the first turn of a 61.6 s clock after James is in play (counted from the injector log's first line).
