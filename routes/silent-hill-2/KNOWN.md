@@ -985,3 +985,6 @@ Only game facts: no paths, machine names or people.
 - The flashlight in the prison save is ON after a load; F switches it off. The town saves have none.
 - `menuload.py` (another named save without a restart, about 25 s) works on the real headset too.
 - The crash some time after a start comes at the first turn of a 61.6 s clock after James is in play (counted from the injector log's first line).
+- Places with a small bright opening in a dark room, good for looking at the bounced light: James at (-8066 30840 105) turn 10 (garage gap), (-9168 30989 102) turn 114 (boarded window with blinds); both near the save `room-after-garage`.
+- With the controllers asleep James's sleeve hangs in the view: hide his figure (SetActorHiddenInGame on the player) for a picture test.
+- A setting taken out of a settings file keeps its last value in the running game: write the old value first, then take the line out.
