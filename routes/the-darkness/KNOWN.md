@@ -481,3 +481,9 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 - The reload button swaps pistols in some states; the journal's pages turn with either stick; the weapon wheel opens round the hand that pressed (since b139).
 - For level shots with the scripts that take the hand's pitch in degrees, 85 is level.
 - 2026-12-28: the window tool measures 2240 x 1260 for this game on a screen set to 175 percent: that IS the 1280 x 720 window, not a wrong size.
+
+## Learned 2026-12-31 (heat and frame rate on the pretend headset, VR builds b150 to b153)
+
+- Measure with the drawing method the headset build uses (`rtv`). With `rov` the graphics card is the only limit and every place reads about 45.
+- After the no-damage cheat goes in, wait two seconds before moving the stick, or the walk does not happen. Look at a picture before calling a place the street: the start of NY1_Chinatown is the foot of the station stairs, white tiles left and right.
+- 5 seconds of left stick forward from there ends in the open street, beside a rolled-down shutter on the left.
