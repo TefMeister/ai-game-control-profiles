@@ -91,6 +91,8 @@ this page is the short, growing list of what works, read before the game starts.
   (murmur3_32, UTF-16LE, seed 0xFFFFFFFF) of its short name, e.g. `ri3046` (the LEMI); checked on all 7 guns a save owned.
   Through the REFramework MCP: `app.InventoryManager.createItemCore(id, 1, 0, 0)`, then that item's `get_work()`, then
   `activeInventory.addItem(work, false, false, false)`. `createAndAddItem(id, ...)` gives ammo but returns null for guns.
+  **Better since 2026-12-31: `addItem(work, false, true, true)`**: a free place in the case, stacks merged, refused when there is no room (the way above piles
+  everything up in the first cell).
   Back the save folder up first.
 - **Putting each gun in hand by script:** `app.PlayerWeaponChange.set_RequestedItem(ItemCore)`, the weapon change reached
   through the player's `app.PlayerUpdaterFPS` (`get_playerWeaponChange`); `getComponent(PlayerWeaponChange)` on the player
@@ -635,3 +637,11 @@ So the person can keep using the PC while a session drives the game. All of this
 - An empty revolver only clicks when the trigger is pulled: no bullet is made, so a shot counter stays. Load it by the robot's hands first (the breech round test), then shoot.
 - The bomb-at-the-left-hip check must be the FIRST test after a fresh start: any gun given before it takes the left hip's quick slot and the check then fails by its own rule.
 - The reload suite's first argument is a file name, not a folder.
+
+## 2026-12-31 (robot run on praydog's pd-upscaler build, a clean copy, pretend headset)
+
+- `inv:addExtendLevel()` makes the case one size bigger (45, 77, 104, 126 cells); 12 of the 16 guns fit in the biggest `[verified-live 2026-12-31, n=1]`.
+- The main menu has a player object (`pl9000`) and an inventory of its own: a check for "in play" asks for `pl1000` or the `app.PlayerUpdaterFPS` part. What is given in the menu is gone after the load.
+- After a load the chapter card waits for A; the player object is there already behind it, and pictures of it look like a still scene.
+- The OpenXR Simulator hands out a picture of the eye its `view_mode` shows, whichever eye is asked for: set `both` in its settings.json before the game starts to compare the eyes.
+- pd-upscaler 76298bd runs on the simulator with `VR_RenderingTechnique_V2=2`, five clean starts in a row; Y opens the case there, Y closes it.
