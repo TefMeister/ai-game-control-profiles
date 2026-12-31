@@ -988,3 +988,8 @@ Only game facts: no paths, machine names or people.
 - Places with a small bright opening in a dark room, good for looking at the bounced light: James at (-8066 30840 105) turn 10 (garage gap), (-9168 30989 102) turn 114 (boarded window with blinds); both near the save `room-after-garage`.
 - With the controllers asleep James's sleeve hangs in the view: hide his figure (SetActorHiddenInGame on the player) for a picture test.
 - A setting taken out of a settings file keeps its last value in the running game: write the old value first, then take the line out.
+
+## Learned 2026-12-31 (pretend headset)
+- Taking a thing the game offers, with VR Bench switched off: the simulator's own controller A does nothing in play; the connector's `POST /api/input/key {"key":"e","eventType":"tap"}` takes it (1 of 1). Its gamepad call wants `{"buttons":{"a":true},"duration":0.3}`; a list of names is accepted and presses nothing.
+- VR Bench's A does take a thing and opens a drawer, the way a player's does (5 of 5 on 2026-12-31): switch it on with `vrbench.py start <the game's exe>` BEFORE the game starts, `vrbench.py stop` after.
+- The first health drink of a game opens the game's look at it (Zoom, Rotate, Back). It is in the bag only after Back (Quest X, `press.py x`).
