@@ -993,3 +993,17 @@ Only game facts: no paths, machine names or people.
 - Taking a thing the game offers, with VR Bench switched off: the simulator's own controller A does nothing in play; the connector's `POST /api/input/key {"key":"e","eventType":"tap"}` takes it (1 of 1). Its gamepad call wants `{"buttons":{"a":true},"duration":0.3}`; a list of names is accepted and presses nothing.
 - VR Bench's A does take a thing and opens a drawer, the way a player's does (5 of 5 on 2026-12-31): switch it on with `vrbench.py start <the game's exe>` BEFORE the game starts, `vrbench.py stop` after.
 - The first health drink of a game opens the game's look at it (Zoom, Rotate, Back). It is in the bag only after Back (Quest X, `press.py x`).
+
+## Learned 2027-01-01 (pretend headset: walking by the head, a vault by script, sounds by montage)
+- From mod build b241 on, moving the pretend HEAD walks James (the mod's own roomscale walk): head steps of 60 cm, one a second, take him along a street; he stops at walls and kerbs, and the first 25 cm of any head move are a lean that leaves him standing. The head's yaw (radians, + = left) turns the view and him.
+- A vault by script: the house window vault of EastCity_13 (its spot at -9879 31225): James set at -9806 31080 (street side), walked 60 cm to the sill by the head, the head turned to face the window, then the interact key E POSTED to the game's window (the mod repo's quietkey.py, letters since today): 5 of 5. The connector's own key press started the vault only 1 time of 3.
+- James at -9813 31319 is the far side of that window (outdoors, beside the house); -9865 30240 is a dark roofed room near the mannequin room's door.
+- Any of James's animations can be played through the connector: PlayAnimMontage on the pawn with the montage's address (search its name, class AnimMontage). Its sound notifies fire as in play, so sound hooks can be tested without a swing.
+- The game's animation sounds are blueprint notifies (AnimNotify_AkEvent_C, parent AnimNotify_SHAkEvent) with the sound in the field `Event`; ProcessNotify is called from the blueprint. A hook that skips ProcessNotify kills the game at once (the script machine); emptying `Event` before the call and putting it back after is safe (24 of 24).
+- James's melee attack animations play only whooshes, grunts and cloth by notify; no impact sound is a notify.
+- Looking a console setting up by name costs about half a millisecond in this game with the VR injector; listing every mesh part of the loaded town costs 4 to 5 ms. Keep the result, never do either every second.
+
+## Tool ideas (2027-01-01)
+- vaulttrace.py / the per-frame view recorder belong in the toolkit for every UEVR game: "record every frame's view around a scripted move and name the frames that jump".
+- eyepop.py (two-eye pictures before and after a change, against a control) the same: an "A/B of the two eyes over time".
+- The live checker should say the game is gone when its log stops and the process has left (the b244 crash was noticed by the log's end, 50 s before its DONE line).
