@@ -663,3 +663,20 @@ So the person can keep using the PC while a session drives the game. All of this
 - Three starts of the church save by `robot_boot_slot.sh church-lemi` in a row, all into play first try, about 100 s each; the game's own close worked each time.
 - Tool idea: the robot's look into the scope (`scopeglass.py`) gives the same picture whatever the glass shows when the glass is dark; it should print the
   glass's mean brightness as a number beside the picture.
+
+## 2027-01-01, afternoon (robot run, pretend headset, the church save, grip zones shaped with nodes)
+
+- **The screen the game names stays "GUISaveLoad" all through play after a load** (`app.GUIManager` exclusiveTarget is stale): it is no sign of a list
+  being up. "In play" = the mod's own log line `ready: the player is here` of this start, or a gun number in the mod's state file.
+- **The typewriter's SAVE list is the same screen class as Load Game.** Driving the Load Game steps a second time once the save has loaded walks the
+  typewriter's list instead, and A on a line there saves at once. `mainmenu.py` now refuses when the player is there. The list closes with the left X.
+- One start loaded the save two seconds after the A on its line with no "Load selected saved data?" question ever seen as the screen on top; the menu
+  driver called that "not in play". It now looks at the mod's log before saying so.
+- **Two sets of robot hands fight.** A second `puppet.py run` (here: left behind by a test sweep of the helper window, which has a button for it) writes
+  the same pretend controllers from another command file: the left hand jumped between its asked place and the hip every second or so, picked the spare
+  pistol up, and lost menu presses. Before a start: exactly one `puppet.py run` in the process list.
+- `evp.room_map()` (the room worked out by moving the pretend head) gave noise again: the camera did not follow the head (went 0.000 m). The room
+  measured with the left hand (`rackround.hand_map()`) is the one to use; it warns when the hand went anything but 0.30 m for its 0.30 m glide.
+- A key of a hand move that TURNS the hand turns it about the hand's target, so the controller's measuring point swings round it: 2 cm for 20 degrees.
+  A test that measures a place uses a key that only shifts.
+- The church save by `robot_boot_slot.sh church-lemi`: into play in about 100 s; the game's own close worked.
