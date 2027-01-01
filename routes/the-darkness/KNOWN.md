@@ -495,3 +495,15 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 - A street frame has about fifteen lights, each drawn as a shadow pass and a lit pass over the whole picture, then four full-screen draws for the glow.
 - NY3_Mansion's first 20 seconds are its opening: the rate climbs from the mid 70s to 90 while it runs. Measure daylight between 20 and 60 s after the level is live.
 - The card timer (`dk_card.py arm`) needs the game started with the pass ledger's path set; its files come a few frames after the request.
+
+## Learned 2027-01-01, later (the outer picture shaded more coarsely, test copy b155, pretend headset)
+
+- The walk into the Chinatown street is one command now: `dk_street.py <test folder>` (the no-damage cheat, the wait, five seconds forward).
+- The player's place can change by itself after that walk (seen twice in one run: the draws a frame went 2,321, then 2,592, then 1,702 and stayed). Compare two readings only when their draw counts are the same.
+- A picture of the game's window taken with the window grabber comes out black on this build (it catches the pretend headset's preview window). Use the pretend headset's own capture; it gives 898 x 421.
+- The live checker's "wait until ready" has no ready line for this game: wait for `dk_place.py`'s own "level: live".
+- In the street the graphics card's time follows the number of pixels filled, not how finely they are shaded: a coarser shading rate gains about 6 %.
+
+### Tool ideas
+- 2027-01-01: a way to hold the player on one spot for a measurement (the place drifted between readings).
+- 2027-01-01: a picture straight out of the drawing layer at full size, so two ways of drawing can be compared by number.
