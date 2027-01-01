@@ -487,3 +487,11 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 - Measure with the drawing method the headset build uses (`rtv`). With `rov` the graphics card is the only limit and every place reads about 45.
 - After the no-damage cheat goes in, wait two seconds before moving the stick, or the walk does not happen. Look at a picture before calling a place the street: the start of NY1_Chinatown is the foot of the station stairs, white tiles left and right.
 - 5 seconds of left stick forward from there ends in the open street, beside a rolled-down shutter on the left.
+
+## Learned 2027-01-01 (the graphics card's time per pass on the pretend headset, test copy b154)
+
+- The street recipe worked first time: level live, 6 s, the no-damage cheat, 2.5 s, left stick forward 5 s, then a picture from the pretend headset's own capture: the rolled-down shutter is on the left, a lit shop front ahead.
+- Standing there the game draws about 73 eye pairs a second at the 2x3 inner picture and about 86 at 1x1 (there the processor is the limit).
+- A street frame has about fifteen lights, each drawn as a shadow pass and a lit pass over the whole picture, then four full-screen draws for the glow.
+- NY3_Mansion's first 20 seconds are its opening: the rate climbs from the mid 70s to 90 while it runs. Measure daylight between 20 and 60 s after the level is live.
+- The card timer (`dk_card.py arm`) needs the game started with the pass ledger's path set; its files come a few frames after the request.
