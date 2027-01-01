@@ -1022,3 +1022,16 @@ Only game facts: no paths, machine names or people.
 - startsim.sh should take a switch that turns VR Bench on before the start, so the robot's hands and buttons work in the same run (today a second start is needed).
 - wallfade.py's walk (calibrate the room's directions with two 60 cm steps, then walk a world direction until James stops) is a general "walk James to the next obstacle" helper: move it into the toolkit.
 - A "final picture brightness" reading from the simulator's capture as a script (today only through the MCP screenshot), for fades and blacks.
+
+## Learned 2027-01-01c (pretend headset with the robot's hands: weapons against a door, a load with a gun drawn)
+- The free door SingleDoor_Mist_BP_C_0 stands SIDE-ON to the street: its leaf runs along world X (hinge -11902 39461, handles -11997 39461), its faces look along world Y. James at -11992 39462 stands in the leaf's line and blocks it (nothing pushes it from there). Stand at -11950 39391 113 (south) or -11950 39531 113 (north): he faces world +X, so a push is the robot's hand going SIDEWAYS (room +x from the south, -x from the north). The door swings both ways and mostly falls shut again within seconds.
+- The start script takes BENCH=1 (the mod repo's recon/2026-12-26c-breakdown/startsim.sh): VR Bench on before the start, the old hand file cleared; quit.sh switches it off.
+- The mod repo's tools/sim/draw.py: its plain 0.4 s press is the mod's LONG press (right hip = the revolver, right shoulder = the sawn-off); add the word `short` for the pistol and the shotgun; `right back` draws the melee weapon (the plank on this save). The same call again puts the weapon back.
+- A door's angle while the robot pushes: the mod repo's tools/sim/doorangle.py <door actor name> <seconds> (GetCurrentDoorAngle five times a second).
+- A load in 8 seconds with a gun in hand works through the connector: ReloadGame on the game instance (search SHGameInstance_BP_C, the object under /Engine/Transient) with bSaveOnDisk false, Title, GrabScreenShot false, Movie null, UnskipableLen 0. After it the arm rig is a new actor and a weapon that was put away is gone from the level until drawn again.
+- The connector's type lookup by a short name answers 404; the UEVR MCP's get_type with the whole name (Class /Script/SHProto.X) works.
+- The game's melee hit check (AnimNotify_MeleeAttackCheck) is native with no readable fields; a melee weapon's attack table rows hold only slide and camera numbers, no hit shape.
+
+## Tool ideas (2027-01-01c)
+- doorangle.py and "stand squarely in front of a leaf" (work the spot out from the leaf's hinge and handle places) belong in the toolkit for any game with physical doors.
+- draw.py should read the spots from the mod's settings file instead of its own copy.
