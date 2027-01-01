@@ -645,3 +645,21 @@ So the person can keep using the PC while a session drives the game. All of this
 - After a load the chapter card waits for A; the player object is there already behind it, and pictures of it look like a still scene.
 - The OpenXR Simulator hands out a picture of the eye its `view_mode` shows, whichever eye is asked for: set `both` in its settings.json before the game starts to compare the eyes.
 - pd-upscaler 76298bd runs on the simulator with `VR_RenderingTechnique_V2=2`, five clean starts in a row; Y opens the case there, Y closes it.
+
+## 2027-01-01 (robot run, pretend headset, the rifle scope of the old scope release beside the mod)
+
+- The old scope plugin takes its test keys from a file, no keyboard and no focus: a line with the key's number in `reframework/data/re_scope_vr_keys.txt`
+  (it eats the file about four times a second). `107` (numpad +) reads the scope's own source picture back into the log (lines `HDR probe`, brightest point
+  and 8 x 6 block averages) and saves it as `flicker-spike-N-src.ppm` in `reframework/data`, six times a run at most.
+- **Never send `110` (numpad .) in a test:** it tells the plugin to take the NEXT picture of that size as its source, and it then latched a wrong 8-bit one for
+  the rest of the run. A clean start and the rifle drawn gives the right one ("MIRROR SOURCE latched: 1920x1088 fmt=26").
+- Harness words go in `reframework/data/re_scope_cmd.txt`, one a line: `clonetm ev 3` pins the scope camera's brightness value, `clonenear 0.6` its near cut,
+  `cloneaim fwd 0.4` pushes its eye along the barrel.
+- A camera's picture target taken away (`RenderOutput:set_RenderTarget(nil)`) sends that camera's view to the game's own screen: the quickest way to SEE what a
+  second camera draws. Put the kept holder back afterwards.
+- The game darkens a camera's picture by two to the power of minus its own ToneMapping EV before it writes it, also into a float target.
+- `via.render.RenderOutputID` is a set of bits: Primary 1, Secondary 2, Tertiary 4, Quateary 8, All 15 (so the value 3 is Primary and Secondary, not "third").
+- A projection's depth numbers in this game: far / (near - far) and near x far / (near - far) (the main camera: -1.000003 and -0.010000 for 1 cm and 4000 m).
+- Three starts of the church save by `robot_boot_slot.sh church-lemi` in a row, all into play first try, about 100 s each; the game's own close worked each time.
+- Tool idea: the robot's look into the scope (`scopeglass.py`) gives the same picture whatever the glass shows when the glass is dark; it should print the
+  glass's mean brightness as a number beside the picture.
