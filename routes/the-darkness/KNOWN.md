@@ -507,3 +507,11 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 ### Tool ideas
 - 2027-01-01: a way to hold the player on one spot for a measurement (the place drifted between readings).
 - 2027-01-01: a picture straight out of the drawing layer at full size, so two ways of drawing can be compared by number.
+
+## The Darkness speaking (2027-01-01)
+
+- **Where it speaks, every time:** NY1_Chinatown, in the first seconds of walking from the station stairs into the street (seen on three starts in a row, about 4 s long). So the level jump to `NY1_Chinatown` plus the walk of `dk_street.py` is the fast way to a speech; it happens once per level start.
+- **Anywhere, for as long as wanted:** the VR port's live value `fx.voice_force 1` holds the game's speech screen effect up (no sound); back to 0 lets it fall again. `fx.voice_seen` is the game's own amount (0 to 1), `fx.voice_spoken` counts real speeches that ended.
+- The game's data names speech for these levels too (not visited): NY1_Orphanage, NY2_GunHill, OW1_Trenches, NY3_Pier, OW2_GermanHQ.
+- The street's draw count can change by itself while standing still (2,300 to 2,500 draws, later 1,702): read the draw count of every measurement before comparing two.
+- `tasklist | grep "darknessrecomp\|python" | head` can hide the game behind the python lines: grep for the game alone.
