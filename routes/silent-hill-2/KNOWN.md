@@ -1007,3 +1007,18 @@ Only game facts: no paths, machine names or people.
 - vaulttrace.py / the per-frame view recorder belong in the toolkit for every UEVR game: "record every frame's view around a scripted move and name the frames that jump".
 - eyepop.py (two-eye pictures before and after a change, against a control) the same: an "A/B of the two eyes over time".
 - The live checker should say the game is gone when its log stops and the process has left (the b244 crash was noticed by the log's end, 50 s before its DONE line).
+
+## Learned 2027-01-01b (pretend headset: walls, fences, doors, weapons in hand)
+- The mod's two-eye picture tool (eyeshot.py) photographs the game's picture BEFORE a camera fade is laid over it: a black screen reads as a normal picture there. A fade is checked with the pretend headset's own screenshot (the OpenXR Simulator's capture).
+- The chain-link fence at the end of the first street (James stops at -9418 37667) stops James but NOT the game's sight line (LineTraceSingle, visibility, drawn triangles): lines pass through chain-link.
+- A solid wall to test against: the dark room at -9570 31159 (James put there faces a wall 55 cm ahead, world +X); from -9770 31177 in the same room a desk stops him 2 m before that wall.
+- A free, unlocked door near the first street: SingleDoor_Mist_BP_C_0 at -11878 39461 (z 13), its leaf at -11902 39461. James put at -11992 39462 113 stands 90 cm in front of it, facing it.
+- On the save by the mannequin room the weapon manager's RequestEquipWeapon answers true for "WoodenPlank" and "Pistol" (positional arguments), but the VR mod takes a weapon away again that was not drawn from a holster: for a weapon in hand, draw it with the robot's hand (VR Bench switched on BEFORE the start).
+- The player's health cannot be set through the connector's ready call (no health field found on the pawn): a death for a reload test needs another way.
+- The pretend head's command file can be written 20 times a second for a smooth glide (2 cm every 50 ms = 40 cm/s); the simulator removes the file each time it reads it, and renaming another file onto it is refused while it reads: write the file itself and try again.
+- With the pretend head at yaw 0 on that save, the room's +x is the world's +Y and the room's forward (-z) is the world's +X.
+
+## Tool ideas (2027-01-01b)
+- startsim.sh should take a switch that turns VR Bench on before the start, so the robot's hands and buttons work in the same run (today a second start is needed).
+- wallfade.py's walk (calibrate the room's directions with two 60 cm steps, then walk a world direction until James stops) is a general "walk James to the next obstacle" helper: move it into the toolkit.
+- A "final picture brightness" reading from the simulator's capture as a script (today only through the MCP screenshot), for fades and blacks.
