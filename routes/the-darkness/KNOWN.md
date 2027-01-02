@@ -515,3 +515,10 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 - The game's data names speech for these levels too (not visited): NY1_Orphanage, NY2_GunHill, OW1_Trenches, NY3_Pier, OW2_GermanHQ.
 - The street's draw count can change by itself while standing still (2,300 to 2,500 draws, later 1,702): read the draw count of every measurement before comparing two.
 - `tasklist | grep "darknessrecomp\|python" | head` can hide the game behind the python lines: grep for the game alone.
+
+## Heat and frame-rate measuring (2027-01-02)
+
+- **Before any frame-rate or heat reading, check nothing halves the pictures:** an OpenXR frame-generation add-on left running for another game hooks into this one too (seen: exactly 45.0 pairs a second on the pretend headset's 90). For one start, the add-on's own off switch as an environment value: `XRFG_DISABLE_OFXR_BRIDGE=1`.
+- The VR port's live value `cores.dump 1` writes every thread with its load, kind and name to the game's log (lines with `[CORES] thread`), with nothing else changed.
+- Watts are the number to compare between two ways; the degrees climb through a whole sitting and follow the order of the readings.
+- `dk_heat.py --settle 20 --window 120 --rounds 1 "none:" "way: name=value name=value"`: the live values are put back at the end by itself.
