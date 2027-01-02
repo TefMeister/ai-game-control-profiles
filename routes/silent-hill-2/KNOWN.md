@@ -1051,3 +1051,14 @@ Only game facts: no paths, machine names or people.
 - draw.py should read the spots from the mod's settings file instead of its own copy.
 - 2027-01-02: The main street west of the town start (James around -10500..-15600, 40300..40420) has three Lying Figures and a Creeper; an unattended walk there took James from 100 to 13 health in 22 minutes, with the enemies slowed to 0.03 and after one call of the god-mode toggle. What was done next (no hit in the six minutes after: one observation, not proof): CustomTimeDilation 0 on every Character that is not the pawn, and the pawn's Health component field HealthValue written back to 100. Do both BEFORE the first run there, and look at the mod's 'watch: health' line after every batch.
 - 2027-01-02: The wide road's middle for mist tests: James at -10500 40420 92, the road's axis is world yaw 200 (180 looks into the shop fronts). The doorway under the little roof: James at -8980 31482 107, the view along yaw 172 (the headset on the desk sits lower than a worn one).
+
+## Learned 2027-01-02d (real headset on the desk: the strip fill's proof run)
+- The finished picture of the left eye is about 2120 columns wide as the mod's frame burst sees it; a burst takes at most 48 pictures and a width that is a multiple of 4 (a bigger ask: "no burst came", and the log says why).
+- `sh2vr_turn.txt` holding `80 0` turns the view from the camera's yaw 120 at the wide-road spot to look along the road (200); stripeshake.py refuses to start while that file is there.
+- The wide road, 20 minutes unattended with `mq.py slow 0` (repeat it after every run: figures load as James walks, 3, then 4, then 6 at the doorway) and `guard.py` running: no drop of health.
+- The start at `town-start-big-map` on the real headset takes about 95 s to "paused no"; OFXR's status.json shows app_fps and output_fps only once the game is in play.
+- Closing by the console `quit` leaves Windows' "crash on the way out" note (0xC0000409) every time: the known harmless one (F-328).
+
+## Tool ideas (2027-01-02d)
+- stripeshake.py, stillmist.py and gputime.py should take `--file <name>:<text>` like doorway.py does, so a switch file is put and taken away by the run itself.
+- bandlook.py / fadelook.py (the mod repo's recon/2027-01-02-strip-fill): "is a change in the shown picture, and where" and "does it fade or go at once" are general questions; move them into the toolkit.
