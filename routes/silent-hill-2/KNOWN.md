@@ -1049,3 +1049,4 @@ Only game facts: no paths, machine names or people.
 ## Tool ideas (2027-01-01c)
 - doorangle.py and "stand squarely in front of a leaf" (work the spot out from the leaf's hinge and handle places) belong in the toolkit for any game with physical doors.
 - draw.py should read the spots from the mod's settings file instead of its own copy.
+- 2027-01-02: The main street west of the town start (James around -10500..-15600, 40300..40420) has three Lying Figures and a Creeper; an unattended walk there took James from 100 to 13 health in 22 minutes, with the enemies slowed to 0.03 and after one call of the god-mode toggle. What held: CustomTimeDilation 0 on every Character that is not the pawn, and the pawn's Health component field HealthValue written back to 100. Do both BEFORE the first run there, and look at the mod's 'watch: health' line after every batch.
