@@ -522,3 +522,5 @@ checked. The window close (WM_CLOSE by message) ended it within 1 s.
 - The VR port's live value `cores.dump 1` writes every thread with its load, kind and name to the game's log (lines with `[CORES] thread`), with nothing else changed.
 - Watts are the number to compare between two ways; the degrees climb through a whole sitting and follow the order of the readings.
 - `dk_heat.py --settle 20 --window 120 --rounds 1 "none:" "way: name=value name=value"`: the live values are put back at the end by itself.
+- **Hold the pretend headset at the real headset's rate:** start with `OPENXR_SIM_REFRESH_HZ=72` (seen: exactly 72.0). Without it the simulator runs at 90 and a game that is not held there works harder than a player's.
+- Heat readings drift up to 5 W while the chip warms: take the ways in turns, there and back, and compare the pairs.
