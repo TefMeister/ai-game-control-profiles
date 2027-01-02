@@ -142,4 +142,7 @@ nothing saved; Mod Organizer closed by itself after it.
   mountains show gaps and floating pieces: they are made to be seen from the ground. Do not judge them from a flying camera.
 - Looking round without turning the player: the simulator's head command in eight steps of 45 degrees, one picture each, pasted into one sheet.
 - What moves in a still view: eight pictures 0.35 s apart, the mean difference per part of the picture. Near tree 7.5, near grass 3.0, a tin plate 0.2 (grey levels of 255).
-- **Leaving RobberCamp by `coc` can crash TTWVR 1.3.2h3** (enemies near when you leave): see the list's own fault notes. For a long test leave from a quiet place.
+- **Leaving RobberCamp by `coc` can crash TTWVR 1.3.2h3** (TTWVR.dll+0x34C0D7, 4 of 34 trips to Goodsprings): its list of nearby people is up to five pictures old. 0 of 41 with the
+  small add-on `ngo_fresh_list.dll` of the it-never-gets-old-vr repo. Without it: leave from a quiet place.
+- Something to blow up: the truck wreck in Goodsprings, 00120E8C. Stand at -71635, 1335, 8400, angle 60; `placeatme 0005F9CD 1` on the truck is a missile's blast.
+- A frozen game still counts as running: ask it something (`GetPos X`) or look for a new `TTWVR-hang-*.dmp`.
