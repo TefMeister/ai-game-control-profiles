@@ -131,3 +131,15 @@ nothing saved; Mod Organizer closed by itself after it.
 - Test jumps: one cell at a time is safe, two at once crash the VR mod. Places to jump to by name: Jacobstown, Goodsprings, RobberCamp, Campground01, HiddenValley, OasisTrees. A fresh jump in the flat
   profile brings 12 add-on messages first.
 - `TogglePipBoyLight 1` did not switch the light on (n=1).
+
+## 2027-01-02: speed, the horizon, and looking round (TTWVR 1.3.2h3)
+
+`[verified-live 2027-01-02, n=2 starts]` unless said otherwise.
+- **Look which processor core the game's own thread is on before believing a slow reading.** TTWVR 1.3.2h3 gives that thread one core for itself (its log: `[cores] ... on core N`);
+  on an Intel processor with fast and slow cores it took a slow one. Heaviest known spot (Point Lookout, RobberCamp): 81 to 82 pictures a second there, 90.7 on a fast one, switched live.
+- Readings at RobberCamp also fall while enemies fight: 49 to 72 in the first minute, 81 and 82 later in the same start. Switch combat off (`tcai`) and wait a minute.
+- The far mountains of the Mojave: seen from the ground at `GoodspringsCemeteryMapMarker` (`player.moveto`) they close the horizon all round. From 120 m up in the air the same
+  mountains show gaps and floating pieces: they are made to be seen from the ground. Do not judge them from a flying camera.
+- Looking round without turning the player: the simulator's head command in eight steps of 45 degrees, one picture each, pasted into one sheet.
+- What moves in a still view: eight pictures 0.35 s apart, the mean difference per part of the picture. Near tree 7.5, near grass 3.0, a tin plate 0.2 (grey levels of 255).
+- **Leaving RobberCamp by `coc` can crash TTWVR 1.3.2h3** (enemies near when you leave): see the list's own fault notes. For a long test leave from a quiet place.
